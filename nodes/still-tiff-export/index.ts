@@ -11,7 +11,7 @@ export const definition = {
   icon: 'Download',
   runsOn: 'server',
   inputs: {
-    image: { kind: 'data', type: 'object', description: 'Image to export: a still-pipeline image handle.' },
+    image: { kind: 'data', type: 'any', description: 'Image to export: a still-pipeline image handle or a native image reference.' },
   },
   outputs: {
     info: { kind: 'data', type: 'object', description: 'What was written: file paths, sizes and the detail crop list.' },

@@ -10,15 +10,18 @@ import { pageEdges, spread } from '../../lib/nc-smear-kit';
 export const definition = {
   apiVersion: 1,
   label: 'NC Spreads Tape',
+  description: 'Renders the eight New Conditions Vol 1 spreads as one vertical tape, printed in silver and black with page-edge bands between spreads.',
+  category: 'project',
+  tags: ['nc', 'spreads', 'tape', 'print'],
   icon: 'BookOpen',
   runsOn: 'server',
   inputs: {},
-  outputs: { image: { kind: 'data', type: 'image' } },
+  outputs: { image: { kind: 'data', type: 'image', description: 'The tape PNG, spread 08 at the top and 01 at the bottom.' } },
   props: {
-    width: { type: 'int', default: 540, label: 'Tape width = frame width (px)' },
-    edge: { type: 'float', default: 0.18, label: 'Page-edge band (× spread height)' },
-    seed: { type: 'int', default: 7, label: 'Seed' },
-    out: { type: 'string', default: '', label: 'Output (default renders/nc-smear/_work/tape-<width>.png)' },
+    width: { type: 'int', default: 540, label: 'Tape width = frame width (px)', description: 'Tape width in px (minimum 64); each spread is 36:25.' },
+    edge: { type: 'float', default: 0.18, label: 'Page-edge band (× spread height)', description: 'Height of the page-edge band between spreads, as a fraction of spread height.' },
+    seed: { type: 'int', default: 7, label: 'Seed', description: 'Random seed for the page-edge hairlines.' },
+    out: { type: 'string', default: '', label: 'Output (default renders/nc-smear/_work/tape-<width>.png)', description: 'Output PNG path; empty uses renders/nc-smear/_work/tape-<width>.png.' },
   },
 } as const satisfies NodeDefinition;
 

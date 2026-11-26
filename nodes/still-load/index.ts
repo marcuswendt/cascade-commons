@@ -5,18 +5,21 @@ import { runStage } from 'cascade/stage';
 export const definition = {
   apiVersion: 1,
   label: 'Still Load (JPEG, PNG, TIFF, HEIC)',
+  description: 'Loads one JPEG, PNG, TIFF or HEIC photo into the float still pipeline with its orientation applied once. HEIC needs pillow-heif or macOS sips.',
+  category: 'load',
+  tags: ['photo', 'heic', 'jpeg', 'tiff', 'orientation', 'exif', 'still pipeline', 'float'],
   icon: 'Image',
   runsOn: 'server',
   inputs: {
   },
   outputs: {
-    image: { kind: 'data', type: 'any' },
-    preview: { kind: 'data', type: 'image' },
+    image: { kind: 'data', type: 'object', description: 'Still-pipeline image handle (float32 sRGB array on disk, with size and preview) for the other still-* nodes.' },
+    preview: { kind: 'data', type: 'image', description: 'PNG preview of the loaded photo.' },
   },
   props: {
-    src: { type: 'string', default: '', label: 'Image path' },
-    base: { type: 'string', default: '', label: 'Folder that relative paths resolve against' },
-    cacheDir: { type: 'string', default: '', label: 'Cache folder for intermediates (default renders/still-cache)' },
+    src: { type: 'string', default: '', label: 'Image path', description: 'Photo file, absolute or relative to Base. Empty does nothing.' },
+    base: { type: 'string', default: '', label: 'Folder that relative paths resolve against', description: 'Folder that a relative Image path resolves against; empty = the project.' },
+    cacheDir: { type: 'string', default: '', label: 'Cache folder for intermediates (default renders/still-cache)', description: 'Folder for cached intermediates; empty = renders/still-cache.' },
   },
 } as const satisfies NodeDefinition;
 

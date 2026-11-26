@@ -11,7 +11,7 @@ export const definition = {
   icon: 'Maximize2',
   runsOn: 'server',
   inputs: {
-    image: { kind: 'data', type: 'object', description: 'Image to enlarge: a still-pipeline image handle (from still-load or another still/image node).' },
+    image: { kind: 'data', type: 'any', description: 'Image to enlarge: a still-pipeline image handle (from still-load or another still/image node) or a native image reference.' },
   },
   outputs: {
     image: { kind: 'data', type: 'object', description: 'The enlarged image as a still-pipeline image handle, exactly width x height pixels.' },

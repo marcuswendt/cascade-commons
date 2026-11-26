@@ -11,7 +11,7 @@ export const definition = {
   icon: 'Image',
   runsOn: 'server',
   inputs: {
-    image: { kind: 'data', type: 'object', description: 'Image to crop: a still-pipeline image handle.' },
+    image: { kind: 'data', type: 'any', description: 'Image to crop: a still-pipeline image handle or a native image reference.' },
   },
   outputs: {
     image: { kind: 'data', type: 'object', description: 'The cropped image as a still-pipeline image handle.' },

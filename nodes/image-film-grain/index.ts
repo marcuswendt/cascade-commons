@@ -11,7 +11,7 @@ export const definition = {
   icon: 'Sparkles',
   runsOn: 'server',
   inputs: {
-    image: { kind: 'data', type: 'object', description: 'Image to add grain to: a still-pipeline image handle.' },
+    image: { kind: 'data', type: 'any', description: 'Image to add grain to: a still-pipeline image handle or a native image reference.' },
   },
   outputs: {
     image: { kind: 'data', type: 'object', description: 'The grained image as a still-pipeline image handle, same size as the input.' },

@@ -11,7 +11,7 @@ export const definition = {
   icon: 'Download',
   runsOn: 'server',
   inputs: {
-    image: { kind: 'data', type: 'object', description: 'Image to write: a still-pipeline image handle or a native image reference.' },
+    image: { kind: 'data', type: 'any', description: 'Image to write: a still-pipeline image handle or a native image reference.' },
   },
   outputs: {
     info: { kind: 'data', type: 'object', description: 'What was written: file path, pixel size, bits, dpi and byte count.' },

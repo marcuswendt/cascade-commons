@@ -32,7 +32,13 @@ export function lint(name: string, def: Def): string[] {
   if (!def.category || !CATEGORIES.includes(def.category)) out.push('category');
   if (def.tags && !def.tags.every((t) => t === t.toLowerCase() && t.length > 0)) out.push('tags');
   if (Object.entries(def.props ?? {}).some(([, p]) => !(p.description ?? '').trim())) out.push('prop-descriptions');
-  const ports = [...Object.values(def.inputs ?? {}), ...Object.values(def.outputs ?? {})];
+  // `any` is only tolerated on an input that documents the forms it accepts
+  // ("a still handle or a native image reference"): the runtime has no union types.
+  const polymorphic = (p: { description?: string }) => / or /.test(p.description ?? '');
+  const ports = [
+    ...Object.values(def.inputs ?? {}).filter((p) => !(p.type === 'any' && polymorphic(p))),
+    ...Object.values(def.outputs ?? {}),
+  ];
   if (ports.some((p) => p.kind === 'data' && (p.type === 'any' || !p.type))) out.push('untyped-port');
   return out;
 }

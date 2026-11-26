@@ -11,16 +11,19 @@ import type { PhotoSet } from '../../lib/nc-flip';
 export const definition = {
   apiVersion: 1,
   label: 'NC Flip: Photos',
+  description: 'Loads in-situ photos of the printed New Conditions book and centre-crops them to the film size, caching the crops.',
+  category: 'project',
+  tags: ['nc', 'flip', 'photos', 'crop'],
   icon: 'Image',
   runsOn: 'server',
   inputs: {},
-  outputs: { photos: { kind: 'data', type: 'any' } },
+  outputs: { photos: { kind: 'data', type: 'object', description: 'Photo set: crop width, height and a map of shot name to absolute PNG path.' } },
   props: {
-    source: { type: 'string', default: '/Users/marcus/.field-io/cairn/agents/C-THE-BLOCK/work/jann-mockups', label: "Jann's mock-up folder" },
-    names: { type: 'string', default: 'NC_MU88,NC_MU71', label: 'Shots (file names without extension)' },
-    width: { type: 'int', default: 1080, label: 'Crop width (px)' },
-    height: { type: 'int', default: 1350, label: 'Crop height (px)' },
-    out: { type: 'string', default: 'renders/page-nc-flip/photos', label: 'Crop folder' },
+    source: { type: 'string', default: '/Users/marcus/.field-io/cairn/agents/C-THE-BLOCK/work/jann-mockups', label: "Jann's mock-up folder", description: 'Folder holding the source shots (.png or .jpeg).' },
+    names: { type: 'string', default: 'NC_MU88,NC_MU71', label: 'Shots (file names without extension)', description: 'Comma-separated shot names without extension, in use order.' },
+    width: { type: 'int', default: 1080, label: 'Crop width (px)', description: 'Crop width in px.' },
+    height: { type: 'int', default: 1350, label: 'Crop height (px)', description: 'Crop height in px.' },
+    out: { type: 'string', default: 'renders/page-nc-flip/photos', label: 'Crop folder', description: 'Folder the cached crops are written to; an existing crop is reused.' },
   },
 } as const satisfies NodeDefinition;
 

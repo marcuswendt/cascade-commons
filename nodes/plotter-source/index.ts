@@ -9,19 +9,22 @@ import { C, WORK, abs, canvas, exists, fbm, hash1, savePng, vn } from '../../lib
 export const definition = {
   apiVersion: 1,
   label: 'Plotter Source',
+  description: 'Loads the picture a plotter node traces: an image file, one frame of a video (needs ffmpeg), or a procedural stand-in (a veined grey rock or a lit sphere).',
+  category: 'load',
+  tags: ['plotter', 'source', 'video frame', 'rock', 'sphere', 'procedural', 'new conditions'],
   icon: 'Image',
   runsOn: 'server',
   inputs: {},
   outputs: {
-    image: { kind: 'data', type: 'image' },
+    image: { kind: 'data', type: 'image', description: 'The source picture as a PNG on white, at the file size or the procedural size.' },
   },
   props: {
-    path: { type: 'string', default: '', label: 'Image or video file (project-relative or absolute; empty = procedural)' },
-    procedural: { type: 'string', control: 'select', options: ['rock', 'sphere'], default: 'rock', label: 'Procedural stand-in' },
-    seed: { type: 'int', default: 3, label: 'Seed (rock)' },
-    size: { type: 'int', default: 1200, label: 'Long side (px)' },
-    frame: { type: 'float', default: 0, label: 'Frame (video sources; drive with $F)' },
-    fps: { type: 'float', default: 30, label: 'Timeline fps (video sources)' },
+    path: { type: 'string', default: '', label: 'Image or video file (project-relative or absolute; empty = procedural)', description: 'Image or video file (.mp4, .mov, .m4v, .webm), project-relative or absolute. Empty or missing uses the procedural stand-in.' },
+    procedural: { type: 'string', control: 'select', options: ['rock', 'sphere'], default: 'rock', label: 'Procedural stand-in', description: 'Stand-in when no file is set: rock (veined grey stone, sized by Long side) or sphere (fixed 900 x 1100 lit ball).' },
+    seed: { type: 'int', default: 3, label: 'Seed (rock)', description: 'Random seed for the rock outline, relief and veins.' },
+    size: { type: 'int', default: 1200, label: 'Long side (px)', description: 'Rock height in pixels; width is 0.8 of it. Files keep their own size.' },
+    frame: { type: 'float', default: 0, label: 'Frame (video sources; drive with $F)', description: 'Timeline frame to grab from a video source; time = frame / fps seconds.' },
+    fps: { type: 'float', default: 30, label: 'Timeline fps (video sources)', description: 'Frames per second used to turn Frame into seconds for video sources.' },
   },
 } as const satisfies NodeDefinition;
 

@@ -7,17 +7,20 @@ import { runStage } from 'cascade/stage';
 export const definition = {
   apiVersion: 1,
   label: 'Poster Sheet',
+  description: 'Packs one cover-cropped poster frame per clip or still into a gapless grid and writes it as one JPEG or PNG. Video frames need ffmpeg and ffprobe.',
+  category: 'layout',
+  tags: ['contact sheet', 'grid', 'posters', 'thumbnails', 'overview'],
   icon: 'Grid',
   runsOn: 'server',
   inputs: {},
-  outputs: { info: { kind: 'data', type: 'any' } },
+  outputs: { info: { kind: 'data', type: 'object', description: 'Report: image (the written path), size [w, h], tile [w, h], columns, count.' } },
   props: {
-    items: { type: 'string', default: '', label: 'Items, one "label=path[@fraction]" per line' },
-    columns: { type: 'int', default: 8, label: 'Columns' },
-    thumbWidth: { type: 'int', default: 240, label: 'Tile width (px)' },
-    aspect: { type: 'float', default: 0.8, label: 'Tile width / height' },
-    quality: { type: 'int', default: 70, label: 'JPEG quality' },
-    out: { type: 'string', default: '', label: 'Output .jpg or .png' },
+    items: { type: 'string', default: '', label: 'Items, one "label=path[@fraction]" per line', description: 'One "label=path" per line; a clip may add "@0.4" to take the frame at 40% of its length (default 0.5).' },
+    columns: { type: 'int', default: 8, label: 'Columns', description: 'Tiles per row; rows fill in order.' },
+    thumbWidth: { type: 'int', default: 240, label: 'Tile width (px)', description: 'Width of each tile in pixels.' },
+    aspect: { type: 'float', default: 0.8, label: 'Tile width / height', description: 'Tile width divided by height (0.8 = 4:5 portrait); tile height = round(width / aspect).' },
+    quality: { type: 'int', default: 70, label: 'JPEG quality', description: 'JPEG quality 1..95 when Output ends .jpg; ignored for PNG.' },
+    out: { type: 'string', default: '', label: 'Output .jpg or .png', description: 'Sheet file; .jpg or .jpeg writes JPEG, anything else PNG. Empty does nothing.' },
   },
 } as const satisfies NodeDefinition;
 
@@ -34,6 +37,6 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
     });
   if (!items.length || !P.out) return;
   context.outputs.info.set(
-    await runStage('poster_sheet', { items, columns: P.columns, thumb_w: P.thumbWidth, aspect: P.aspect, quality: P.quality, out: P.out }),
+    (await runStage('poster_sheet', { items, columns: P.columns, thumb_w: P.thumbWidth, aspect: P.aspect, quality: P.quality, out: P.out })) as Record<string, unknown>,
   );
 }

@@ -6,15 +6,18 @@ import { runStage } from 'cascade/stage';
 export const definition = {
   apiVersion: 1,
   label: 'Video Contact Sheet',
+  description: 'Writes one PNG with a labelled row per clip, each showing evenly spaced frames, to compare clips side by side. Needs ffmpeg and ffprobe.',
+  category: 'layout',
+  tags: ['contact sheet', 'clips', 'frames', 'thumbnails', 'compare', 'overview'],
   icon: 'Grid',
   runsOn: 'server',
   inputs: {},
-  outputs: { info: { kind: 'data', type: 'any' } },
+  outputs: { info: { kind: 'data', type: 'object', description: 'Report: image (the written path) and size [w, h].' } },
   props: {
-    clips: { type: 'string', default: '', label: 'Clips, one "label=path" per line' },
-    frames: { type: 'int', default: 4, label: 'Frames per row' },
-    thumbWidth: { type: 'int', default: 480, label: 'Thumbnail width (px)' },
-    out: { type: 'string', default: '', label: 'Output png' },
+    clips: { type: 'string', default: '', label: 'Clips, one "label=path" per line', description: 'One "label=path" per line; each clip becomes a row. Empty does nothing.' },
+    frames: { type: 'int', default: 4, label: 'Frames per row', description: 'Frames per row, spaced evenly through the clip.' },
+    thumbWidth: { type: 'int', default: 480, label: 'Thumbnail width (px)', description: 'Width of each frame thumbnail in pixels.' },
+    out: { type: 'string', default: '', label: 'Output png', description: 'Sheet file (.png). Empty does nothing.' },
   },
 } as const satisfies NodeDefinition;
 
@@ -29,5 +32,5 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
       return { label: l.slice(0, i), path: l.slice(i + 1) };
     });
   if (!clips.length || !P.out) return;
-  context.outputs.info.set(await runStage('video_contact_sheet', { clips, frames: P.frames, thumb_w: P.thumbWidth, out: P.out }));
+  context.outputs.info.set((await runStage('video_contact_sheet', { clips, frames: P.frames, thumb_w: P.thumbWidth, out: P.out })) as Record<string, unknown>);
 }
