@@ -5,6 +5,9 @@ import { runStage } from 'cascade/stage';
 export const definition = {
   apiVersion: 1,
   label: 'Image Export (TIFF, RGB, sRGB, dpi)',
+  description: 'Writes any image to an RGB sRGB TIFF for print, with the dpi set, flattened over a background colour.',
+  category: 'export',
+  tags: ['tiff', 'print', 'dpi'],
   icon: 'Download',
   runsOn: 'server',
   inputs: {
