@@ -1,0 +1,32 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "upres cache test"
+  },
+  "nodes": [
+    {
+      "id": "src",
+      "module": "cascade.image.Image",
+      "position": [40, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/nike-ntl-facade/cornice.png"
+      }
+    },
+    {
+      "id": "esrgan",
+      "module": "project.upres",
+      "position": [40, 230],
+      "source": "project",
+      "comment": "Free engine. masterWidth is the highest tier; width is the tier being rendered. Change width: no new engine run.",
+      "props": {
+        "width": 2048,
+        "masterWidth": 4096,
+        "engine": "realesrgan"
+      }
+    }
+  ],
+  "connections": [
+    [["src", 0, "image"], ["esrgan", 0, "image"]]
+  ]
+}

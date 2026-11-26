@@ -13,6 +13,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 import struct
 import sys
 import urllib.error
@@ -310,41 +311,95 @@ def image_upres(args):
       topaz       Topaz Image API, COSTS CREDITS (TOPAZ_API_KEY); sync output capped at 96 MP
     Paid engines only call when `enabled` is on AND `approve` equals the code in the report for this image, engine and settings; until then a plain resize
     is returned and the code reported. Every engine's raw output is cached by image and settings, so a re-cook is free."""
+    import time
     import cv2
+    import cache_store as cs
     engine = str(args.get('engine') or 'off')
+    mode = cs.mode_of(args)
     src = load_float(args['image'], args)
     h, w = src.shape[:2]
     W = int(args['width'])
     H = int(args.get('height') or 0) or round(h * W / w)
+    # The master is made once at the highest tier (`master_width`, e.g. A0 at 300 dpi); every smaller tier is an area downsample of it, so a dpi
+    # change after the prep run costs no new engine call. Without master_width the master is sized for this width alone.
+    MW = max(int(args.get('master_width') or 0), W)
+    MH = round(H * MW / W)
     sc = str(args.get('scale') or '')
-    n = int(sc.rstrip('x')) if sc else next((s for s in (2, 4, 8, 16) if w * s >= W), 16)
+    n = int(sc.rstrip('x')) if sc else next((s for s in (2, 4, 8, 16) if w * s >= MW), 16)
     if engine == 'gigapixel':
         n = min(n, 6) if not sc else n
     args = {**args, '_scale': f'{n}x', '_scale_n': n}
     settings = {k: args.get(k) for k in ('_scale', 'model', 'gigapixel_args', 'weights') + MAGNIFIC_OPTS if args.get(k) not in (None, '', 0, 0.0)}
     if engine == 'topaz':
-        settings = {'size': f'{W}x{H}', 'model': args.get('model') or ''}
+        settings = {'size': f'{MW}x{MH}', 'model': args.get('model') or ''}
+    if engine == 'realesrgan':
+        settings.pop('_scale', None)  # the model is a fixed x2: its raw output does not depend on the target tier
+    # full-content hash of the input: a different picture can never answer for this one
+    ref = args['image']
+    ref_path = ref.get('npy') or _abs(ref['path'], args.get('base'))
+    in_hash = cs.array_hash(src)
+    key = cs.make_key('upres-v2', in_hash, engine, settings)
+    # approval code: the same recipe as before (it is what Marcus types), so a code in a saved graph keeps meaning the same call
     sig = hashlib.sha256(np.ascontiguousarray(src[::8, ::8]).tobytes() + f'{w}x{h}:{engine}:{sorted(settings.items())}'.encode()).hexdigest()[:10]
-    cache = _cache(args)
-    raw_npy = os.path.join(cache, f'upres_{engine}_{sig}.npy')
 
-    def resized(a, state):
-        out_path, mm = _npy_out({**args, 'sig': sig, 'state': state}, 'upres_final', (H, W, 3))
+    def resized(a, state, dest):
+        out_path, mm = _npy_out({**args, 'cache_dir': dest, 'sig': sig, 'state': state, 'master': f'{MW}x{MH}'}, f'final_{W}x{H}', (H, W, 3))
         if mm is not None:
             full = cv2.resize(np.ascontiguousarray(a), (W, H), interpolation=cv2.INTER_LANCZOS4 if W > a.shape[1] else cv2.INTER_AREA)
             mm[1][:] = np.clip(full, 0, 1)
         return _finish(out_path, mm)
 
     if engine == 'off':
-        return {**resized(src, 'off'), 'report': f'Plain resize {w}x{h} -> {W}x{H}', 'code': sig}
-    if os.path.exists(raw_npy):
-        got = np.load(raw_npy, mmap_mode='r')
-        return {**resized(got, 'raw'), 'report': f'{engine} {w}x{h} -> {got.shape[1]}x{got.shape[0]} (cached), final {W}x{H}', 'code': sig}
-    if engine in PAID_ENGINES and (not args.get('enabled') or str(args.get('approve', '')).strip() != sig):
-        return {**resized(src, 'unapproved'), 'report': f'{engine} NOT called ({w}x{h}, {args["_scale"] if engine == "magnific" else f"{W}x{H}"}, costs money). Approval code: {sig}. Plain resize used.', 'code': sig}
-    got, note = _upres_raw(engine, src, W, H, args, cache)
-    np.save(raw_npy, np.ascontiguousarray(got, np.float32))
-    return {**resized(got, 'raw'), 'report': f'{note}: {w}x{h} -> {got.shape[1]}x{got.shape[0]} (called), final {W}x{H}', 'code': sig}
+        st = {'cached': False, 'mode': mode, 'key': key, 'path': None, 'bytes': 0, 'created': None, 'cost': None, 'state': 'off'}
+        return {**resized(src, 'off', _cache(args)), 'report': f'Plain resize {w}x{h} -> {W}x{H}', 'code': sig, 'cache': st}
+
+    nd = cs.node_dir(args, args.get('node_id'), args.get('base'))
+    d = cs.entry_dir(nd, key)
+    master = os.path.join(d, 'master.npy')
+    derived = os.path.join(d, 'derived')
+    paid = engine in PAID_ENGINES
+
+    # an entry made before 26 Nov sat flat in renders/still-cache under the old key; adopt it (hard link, never a move) so paid output is not re-bought
+    if not os.path.exists(master) and mode != 'rebuild':
+        legacy_n = next((s for s in (2, 4, 8, 16) if w * s >= W), 16) if not sc else n
+        legacy_settings = {**settings, '_scale': f'{legacy_n}x'} if engine != 'topaz' else {'size': f'{W}x{H}', 'model': args.get('model') or ''}
+        legacy_sig = hashlib.sha256(np.ascontiguousarray(src[::8, ::8]).tobytes() + f'{w}x{h}:{engine}:{sorted(legacy_settings.items())}'.encode()).hexdigest()[:10]
+        flat = os.path.join(_cache(args), f'upres_{engine}_{legacy_sig}.npy')
+        if os.path.exists(flat) and (engine in ('topaz', 'realesrgan') or legacy_n == n):
+            got = np.load(flat, mmap_mode='r')
+            os.makedirs(d, exist_ok=True)
+            try:
+                os.link(flat, master)
+            except OSError:
+                shutil.copy2(flat, master)
+            cs.write_manifest(d, node=cs.safe(args.get('node_id') or 'node'), key=key, kind='upres', input={'ref': ref_path, 'kind': 'npy' if ref.get('npy') else 'image', 'hash': in_hash, 'size': [w, h]},
+                              engine=engine, settings=settings, size=[got.shape[1], got.shape[0]], created=cs.now(), cost={'paid': paid, 'engine': engine, 'seconds': 0, 'note': 'imported from renders/still-cache'},
+                              parents=[p for p in [cs.parent_of(ref_path)] if p], files=['master.npy'], protected=paid, imported_from=flat)
+
+    hit = os.path.exists(master) and mode != 'rebuild'
+    if hit:
+        got = np.load(master, mmap_mode='r')
+        res = resized(got, 'raw', derived)
+        st = {**cs.status(d, key, mode), 'state': 'hit'}
+        return {**res, 'report': f'{engine} {w}x{h} -> {got.shape[1]}x{got.shape[0]} (from cache), final {W}x{H}. {cs.describe(st)}', 'code': sig, 'cache': st}
+    if mode == 'read-only':
+        raise RuntimeError(f'cache mode read-only: no cached {engine} master for this image and settings (key {key}, {d}). Run once in auto mode.')
+    if paid and (not args.get('enabled') or str(args.get('approve', '')).strip() != sig):
+        st = {**cs.status(d, key, mode), 'state': 'unapproved'}
+        return {**resized(src, 'unapproved', _cache(args)), 'report': f'{engine} NOT called ({w}x{h}, {args["_scale"] if engine == "magnific" else f"{MW}x{MH}"}, costs money). Approval code: {sig}. Plain resize used.', 'code': sig, 'cache': st}
+    os.makedirs(d, exist_ok=True)
+    t0 = time.time()
+    got, note = _upres_raw(engine, src, MW, MH, args, _cache(args))
+    if paid:
+        cs.retire(d, 'master.npy')
+    part = master + f'.{os.getpid()}.part.npy'
+    np.save(part, np.ascontiguousarray(got, np.float32))
+    os.replace(part, master)
+    cs.write_manifest(d, node=cs.safe(args.get('node_id') or 'node'), key=key, kind='upres', input={'ref': ref_path, 'kind': 'npy' if ref.get('npy') else 'image', 'hash': in_hash, 'size': [w, h]},
+                      engine=engine, settings=settings, size=[got.shape[1], got.shape[0]], created=cs.now(), cost={'paid': paid, 'engine': engine, 'seconds': round(time.time() - t0, 1)},
+                      parents=[p for p in [cs.parent_of(ref_path)] if p], files=['master.npy'], protected=paid)
+    st = {**cs.status(d, key, mode), 'state': 'computed'}
+    return {**resized(got, 'raw', derived), 'report': f'{note}: {w}x{h} -> {got.shape[1]}x{got.shape[0]} (called), final {W}x{H}. {cs.describe(st)}', 'code': sig, 'cache': st}
 
 
 # ------------------------------------------------------------------ grain

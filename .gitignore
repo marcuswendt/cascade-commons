@@ -11,6 +11,8 @@ renders/
 .cascade/
 locks/
 .playwright-mcp/
+# node caches beside graphs (<graph>.cache/): paid engine outputs, on disk only
+*.cache/
 
 # golden harness flag files (local settings, see tests/golden.ts)
 tests/.cascade-cli

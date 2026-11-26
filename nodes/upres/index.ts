@@ -16,7 +16,8 @@ export const definition = {
   outputs: {
     image: { kind: 'data', type: 'object', description: 'The enlarged image as a still-pipeline image handle, exactly width x height pixels.' },
     preview: { kind: 'data', type: 'image', description: 'Small preview of the result for the viewer.' },
-    report: { kind: 'data', type: 'string', description: 'What ran, the sizes, and the approval code a paid engine needs.' },
+    report: { kind: 'data', type: 'string', description: 'What ran, the sizes, the cache line and the approval code a paid engine needs.' },
+    cache: { kind: 'data', type: 'object', description: 'Cache status: cached yes/no, state (hit, computed, unapproved, off), key, path, bytes, created, cost, mode.' },
   },
   props: {
     engine: {
@@ -36,7 +37,13 @@ export const definition = {
     enabled: { type: 'bool', default: false, label: 'Enabled (paid engines)', description: 'Master switch for the paid engines (magnific, topaz); off passes a plain resize through.' },
     approve: { type: 'string', default: '', label: 'Approve (code from the report)', description: 'Approval code printed in the report for this image and settings; a paid engine only calls when it matches.' },
     background: { type: 'string', default: 'ffffff', label: 'Flatten transparency over (hex)', description: 'Hex colour (without #) that transparent pixels are flattened over before upscaling.' },
-    cacheDir: { type: 'string', default: '', label: 'Cache folder (default renders/still-cache)', description: 'Folder for engine outputs, keyed by image and settings; empty uses renders/still-cache in the project.' },
+    masterWidth: { type: 'int', default: 0, label: 'Master width (px, the highest tier)', description: 'Width of the one expensive master, e.g. A0 at 300 dpi. Every smaller width is an area downsample of the cached master, so changing dpi costs no new engine call. 0 sizes the master for the final width alone.' },
+    cacheMode: {
+      type: 'string', default: 'auto', label: 'Cache mode', control: 'select',
+      description: 'auto reads the cached master or makes it; read-only never computes and errors when it is missing; rebuild makes it again (a paid result is kept beside the new one).',
+      options: [{ value: 'auto', label: 'Auto' }, { value: 'read-only', label: 'Read only (never compute)' }, { value: 'rebuild', label: 'Rebuild (force)' }],
+    },
+    cacheDir: { type: 'string', default: '', label: 'Scratch folder for plain resizes (default renders/still-cache)', description: 'Where unapproved and plain-resize results go. The engine master is kept beside the graph in <graph>.cache/<node>/, never here.' },
   },
 } as const satisfies NodeDefinition;
 
@@ -52,9 +59,14 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
     approve: P.approve,
     background: P.background,
     cache_dir: P.cacheDir,
+    master_width: P.masterWidth,
+    cache_mode: P.cacheMode,
+    node_id: context.nodeId,
+    graph_file: (context as { graphFile?: string }).graphFile ?? '',
     image: context.inputs.image,
   })) as any;
   context.outputs.image.set(r);
   if (r.preview) context.outputs.preview.set(r.preview);
   context.outputs.report.set(r.report ?? '');
+  context.outputs.cache.set(r.cache ?? {});
 }
