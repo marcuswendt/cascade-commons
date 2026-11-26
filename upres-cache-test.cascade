@@ -14,6 +14,16 @@
       }
     },
     {
+      "id": "keep",
+      "module": "cascade.core.Cache",
+      "position": [40, 135],
+      "source": "stdlib",
+      "comment": "Stores the source on disk; upres below records this entry as its parent.",
+      "props": {
+        "mode": "auto"
+      }
+    },
+    {
       "id": "esrgan",
       "module": "project.upres",
       "position": [40, 230],
@@ -27,6 +37,7 @@
     }
   ],
   "connections": [
-    [["src", 0, "image"], ["esrgan", 0, "image"]]
+    [["src", 0, "image"], ["keep", 0, "value"]],
+    [["keep", 0, "value"], ["esrgan", 0, "image"]]
   ]
 }
