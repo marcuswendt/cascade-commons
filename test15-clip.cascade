@@ -1,0 +1,32 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "test15 cloud clip"
+  },
+  "nodes": [
+    {
+      "id": "veo",
+      "module": "project.fal-video",
+      "position": [
+        40,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "endpoint": "fal-ai/veo3.1/image-to-video",
+        "imagePath": "assets/test15/p47.png",
+        "prompt": "Locked-off camera, no camera move, no zoom, keep the composition and the orange and blue colours of the input exactly. Time-lapse of the dawn sky: the clouds drift slowly and visibly across the sky and over the ridges, forming and dissolving, the glow behind them shifts gently. Fixed tripod shot, painterly, calm, no new objects, no people, no birds, no text.",
+        "negativePrompt": "camera movement, zoom, pan, new objects, people, birds, text, cuts",
+        "out": "renders/test15/veo-p47-drift.mp4",
+        "by": "test15-lane-A",
+        "aspectRatio": "9:16",
+        "duration": "8s",
+        "resolution": "720p",
+        "params": "{\"generate_audio\": false}"
+      }
+    }
+  ],
+  "connections": [],
+  "annotations": []
+}
