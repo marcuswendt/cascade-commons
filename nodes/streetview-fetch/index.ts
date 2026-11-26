@@ -13,22 +13,25 @@ import { GoogleError, lazyKey, pool, ROOT, staticImage, streetviewCache, liveFet
 export const definition = {
   apiVersion: 1,
   label: 'Street View Fetch (costs money)',
+  description: 'Downloads Street View Static images for a shot list into a frames folder with a manifest.json. Costs money per image (about $7 per 1,000), needs GOOGLE_MAPS_API_KEY, and only fetches when go is on; cached images are never fetched twice.',
+  category: 'project',
+  tags: ['streetview', 'google', 'download', 'route'],
   icon: 'Download',
   runsOn: 'server',
   inputs: {
-    shots: { kind: 'data', type: 'any' },
+    shots: { kind: 'data', type: 'array', description: 'Shot list from Street View Shots: one entry per image (panorama, heading, fov, pitch, size, file name).' },
   },
   outputs: {
-    manifest: { kind: 'data', type: 'any' },
-    frames: { kind: 'data', type: 'any' },
-    info: { kind: 'data', type: 'any' },
+    manifest: { kind: 'data', type: 'object', description: 'Manifest of the frames written (route, panorama count and one row per image); null while waiting for go.' },
+    frames: { kind: 'data', type: 'array', description: 'Absolute paths of the frame files in the output folder, in route order.' },
+    info: { kind: 'data', type: 'object', description: 'Plan and result: images, cached, to fetch, approximate cost in USD, fetched, failures and state.' },
   },
   props: {
-    go: { type: 'bool', default: false, label: 'Go (fetch, paid)' },
-    out: { type: 'string', default: 'renders/streetview/route', label: 'Frames folder' },
-    maxImages: { type: 'int', default: 1500, min: 0, max: 20000, label: 'Refuse above (images)' },
-    concurrency: { type: 'int', default: 6, min: 1, max: 16, label: 'Requests at once' },
-    label: { type: 'string', default: '', label: 'Route name (manifest)' },
+    go: { type: 'bool', default: false, label: 'Go (fetch, paid)', description: 'Off only reports what would be fetched and the cost; on makes the paid requests.' },
+    out: { type: 'string', default: 'renders/streetview/route', label: 'Frames folder', description: 'Folder for the frames and manifest.json, absolute or relative to the project.' },
+    maxImages: { type: 'int', default: 1500, min: 0, max: 20000, label: 'Refuse above (images)', description: 'Spend guard: the run fails if more than this many uncached images would be fetched.' },
+    concurrency: { type: 'int', default: 6, min: 1, max: 16, label: 'Requests at once', description: 'Number of image requests in flight at once (1-16).' },
+    label: { type: 'string', default: '', label: 'Route name (manifest)', description: 'Route name written into the manifest; empty writes null.' },
   },
 } as const satisfies NodeDefinition;
 

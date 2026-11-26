@@ -8,21 +8,24 @@ import { refPath } from '../../lib/plotter-pure';
 export const definition = {
   apiVersion: 1,
   label: 'NTL Tunnel Finish',
+  description: 'Composites the tunnel sign layer and bridge layer as light over a near-black street, with a wet-road reflection, bloom and a vignette.',
+  category: 'project',
+  tags: ['ntl', 'tunnel', 'composite', 'bloom'],
   icon: 'Aperture',
   runsOn: 'portable',
   capabilities: ['assets'],
   inputs: {
-    signs: { kind: 'data', type: 'image' },
-    gate: { kind: 'data', type: 'image' },
+    signs: { kind: 'data', type: 'image', description: 'The sign layer (light on black); required, and sets the output size.' },
+    gate: { kind: 'data', type: 'image', description: 'Optional bridge (clock) layer, added as light.' },
   },
-  outputs: { image: { kind: 'data', type: 'image' } },
+  outputs: { image: { kind: 'data', type: 'image', description: 'The finished tunnel frame.' } },
   props: {
-    street: { type: 'string', default: '#020307', label: 'Street black' },
-    horizon: { type: 'float', default: 0.58, label: 'Horizon (x height), the reflection line' },
-    reflection: { type: 'float', default: 0.16, label: 'Wet road reflection' },
-    bloom: { type: 'float', default: 0.55, label: 'Wide bloom' },
-    halo: { type: 'float', default: 0.35, label: 'Tight halo' },
-    vignette: { type: 'float', default: 0.45, label: 'Vignette' },
+    street: { type: 'string', default: '#020307', label: 'Street black', description: 'Background colour of the street (hex) under all the light.' },
+    horizon: { type: 'float', default: 0.58, label: 'Horizon (x height), the reflection line', description: 'Line the wet-road reflection mirrors about, as a fraction of the frame height from the top.' },
+    reflection: { type: 'float', default: 0.16, label: 'Wet road reflection', description: 'Opacity of the mirrored light below the horizon (0 = off).' },
+    bloom: { type: 'float', default: 0.55, label: 'Wide bloom', description: 'Strength of the wide (1/10 scale) glow added over the frame (0 = off).' },
+    halo: { type: 'float', default: 0.35, label: 'Tight halo', description: 'Strength of the tight (1/3 scale) glow around hot cores (0 = off).' },
+    vignette: { type: 'float', default: 0.45, label: 'Vignette', description: 'Darkness of the edge vignette, 0 to 1 (0 = off).' },
   },
 } as const satisfies NodeDefinition;
 

@@ -13,18 +13,21 @@ import type { Detail } from '../../lib/ntl-tunnel-v2';
 export const definition = {
   apiVersion: 1,
   label: 'NTL Street Details',
+  description: 'Reads the street detail PNGs from a folder, keys each to light on black into a cache, and lists them with their kind and aspect.',
+  category: 'project',
+  tags: ['ntl', 'details', 'street'],
   icon: 'Sparkles',
   runsOn: 'server',
   inputs: {},
   outputs: {
-    details: { kind: 'data', type: 'any' },
-    info: { kind: 'data', type: 'any' },
+    details: { kind: 'data', type: 'array', description: 'Details found: slug, kind (cross, traffic, lamp, plate, other), keyed texture path and aspect.' },
+    info: { kind: 'data', type: 'object', description: 'Folder read, detail count, kinds and skipped slugs.' },
   },
   props: {
-    folder: { type: 'string', default: '/Users/marcus/.field-io/cairn/agents/C-NTL-TYPOGRAPHY/work/pairs/details', label: 'Details folder (<slug>.png, index.tsv)' },
-    black: { type: 'int', default: 6, label: 'Ground keyed out (0..255; #050505 = 5)' },
-    out: { type: 'string', default: 'renders/nike-ntl-tunnel/_details', label: 'Cache folder' },
-    before: { type: 'string', default: '', label: 'Only PNGs written before (local time, e.g. 2026-11-16T11:36); pins the set for a multi-part render. Empty = all' },
+    folder: { type: 'string', default: '/Users/marcus/.field-io/cairn/agents/C-NTL-TYPOGRAPHY/work/pairs/details', label: 'Details folder (<slug>.png, index.tsv)', description: 'Folder of detail PNGs with an optional index.tsv; read only.' },
+    black: { type: 'int', default: 6, label: 'Ground keyed out (0..255; #050505 = 5)', description: 'Channel level (0 to 255) keyed out as the black ground.' },
+    out: { type: 'string', default: 'renders/nike-ntl-tunnel/_details', label: 'Cache folder', description: 'Folder the keyed textures are cached in.' },
+    before: { type: 'string', default: '', label: 'Only PNGs written before (local time, e.g. 2026-11-16T11:36); pins the set for a multi-part render. Empty = all', description: 'Local date-time cutoff; only PNGs modified before it are used (empty = all).' },
   },
 } as const satisfies NodeDefinition;
 

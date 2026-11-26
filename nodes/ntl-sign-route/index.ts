@@ -11,19 +11,22 @@ import type { RouteSign } from '../../lib/ntl-tunnel';
 export const definition = {
   apiVersion: 1,
   label: 'NTL Sign Route',
+  description: 'Reads the lane files into the ordered list of Mare Street signs, each with its wall side and PNG path.',
+  category: 'project',
+  tags: ['ntl', 'route', 'signs'],
   icon: 'Route',
   runsOn: 'server',
   inputs: {},
   outputs: {
-    route: { kind: 'data', type: 'any' },
-    info: { kind: 'data', type: 'any' },
+    route: { kind: 'data', type: 'array', description: 'Signs in route order: slug, side, lane, order and PNG path.' },
+    info: { kind: 'data', type: 'object', description: 'Counts (total, left, right) and the missing and fallback slugs.' },
   },
   props: {
-    lanes: { type: 'string', default: '/Users/marcus/.field-io/cairn/agents/C-NTL-TYPOGRAPHY/work/pairs/lanes', label: 'Lane folder' },
-    order: { type: 'string', default: 'a, b, c', label: 'Lanes in route order' },
-    signs: { type: 'string', default: '/Users/marcus/.field-io/cairn/agents/C-NTL-TYPOGRAPHY/work/pairs/svg', label: 'Sign PNG folder (<slug>.png)' },
-    exclude: { type: 'string', default: 'kebab-house', label: 'Leave out (slugs)' },
-    prefer: { type: 'string', default: '', label: 'Preferred sign folder (e.g. …/pairs/svg2); per slug, falls back to the Sign PNG folder when <slug>.png is missing there' },
+    lanes: { type: 'string', default: '/Users/marcus/.field-io/cairn/agents/C-NTL-TYPOGRAPHY/work/pairs/lanes', label: 'Lane folder', description: 'Folder holding the lane .tsv files (slug, Street View source per line).' },
+    order: { type: 'string', default: 'a, b, c', label: 'Lanes in route order', description: 'Comma-separated lane names, read in this order.' },
+    signs: { type: 'string', default: '/Users/marcus/.field-io/cairn/agents/C-NTL-TYPOGRAPHY/work/pairs/svg', label: 'Sign PNG folder (<slug>.png)', description: 'Folder of sign PNGs named <slug>.png.' },
+    exclude: { type: 'string', default: 'kebab-house', label: 'Leave out (slugs)', description: 'Comma-separated slugs left out of the route.' },
+    prefer: { type: 'string', default: '', label: 'Preferred sign folder (e.g. …/pairs/svg2); per slug, falls back to the Sign PNG folder when <slug>.png is missing there', description: 'Optional folder tried first for each sign PNG; empty = use the sign folder only.' },
   },
 } as const satisfies NodeDefinition;
 

@@ -9,21 +9,24 @@ import { lazyKey, ROOT, routePath, streetviewCache, liveFetch, type TravelMode }
 export const definition = {
   apiVersion: 1,
   label: 'Street View Route',
+  description: 'Plans a route and samples it into points every few metres, each with the road bearing. Uses one cached Google Routes request (needs GOOGLE_MAPS_API_KEY) unless an encoded polyline is given.',
+  category: 'project',
+  tags: ['streetview', 'google', 'route', 'directions'],
   icon: 'Route',
   runsOn: 'server',
   inputs: {},
   outputs: {
-    samples: { kind: 'data', type: 'any' },
-    path: { kind: 'data', type: 'any' },
-    info: { kind: 'data', type: 'any' },
+    samples: { kind: 'data', type: 'array', description: 'Points along the route at the chosen spacing, each with lat, lng and bearing.' },
+    path: { kind: 'data', type: 'array', description: 'The full route path as lat/lng points.' },
+    info: { kind: 'data', type: 'object', description: 'Route source API, requests made, path points, length in metres, sample count and spacing.' },
   },
   props: {
-    from: { type: 'string', default: '', label: 'From (lat,lng or address)' },
-    via: { type: 'string', default: '', label: 'Via (one per line or |)' },
-    to: { type: 'string', default: '', label: 'To (lat,lng or address)' },
-    polyline: { type: 'string', default: '', label: 'Encoded polyline (overrides from/to)' },
-    mode: { type: 'string', control: 'select', options: ['walking', 'driving'], default: 'walking', label: 'Travel mode' },
-    spacing: { type: 'float', default: 10, min: 1, max: 500, label: 'Sample every (m)' },
+    from: { type: 'string', default: '', label: 'From (lat,lng or address)', description: 'Start waypoint as "lat,lng" or an address.' },
+    via: { type: 'string', default: '', label: 'Via (one per line or |)', description: 'Intermediate waypoints, one per line or separated by |; empty for none.' },
+    to: { type: 'string', default: '', label: 'To (lat,lng or address)', description: 'End waypoint as "lat,lng" or an address.' },
+    polyline: { type: 'string', default: '', label: 'Encoded polyline (overrides from/to)', description: 'Google encoded polyline; when set it is used instead of from/via/to and no request is made.' },
+    mode: { type: 'string', control: 'select', options: ['walking', 'driving'], default: 'walking', label: 'Travel mode', description: 'Travel mode for the route request: walking or driving.' },
+    spacing: { type: 'float', default: 10, min: 1, max: 500, label: 'Sample every (m)', description: 'Distance between sample points along the route, in metres (1-500).' },
   },
 } as const satisfies NodeDefinition;
 

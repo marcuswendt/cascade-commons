@@ -12,17 +12,20 @@ import { encodeMask, encodeRGBE, maskFromRGBA, shrinkMask } from '../../lib/ntl-
 export const definition = {
   apiVersion: 1,
   label: 'NTL Inflate (GPU) pack',
+  description: 'Packs the sign SVGs and the HDRI into the asset bundle for NTL Inflate (GPU) and writes the one-file inflatables editor. Runs locally, free.',
+  category: 'project',
+  tags: ['ntl', 'inflatable', 'bundle', 'editor'],
   icon: 'Type',
   runsOn: 'server',
   inputs: {},
-  outputs: { report: { kind: 'data', type: 'any' } },
+  outputs: { report: { kind: 'data', type: 'object', description: 'Summary: packed signs with mask sizes, assets and HTML byte counts, and the artifact path.' } },
   props: {
-    signs: { type: 'string', default: '/Users/marcus/Documents/Substrate/Work/Pitches/P371 Nike EMEA NTL Screen Content/research/_attachments/inflatables', label: 'Sign folder, holding the signs, tags and heraldry folders' },
-    groups: { type: 'string', default: 'library, signs, tags, heraldry', label: 'Sub-folders, in picker order (library: the solid inflate masks from the London graphics library)' },
-    threshold: { type: 'float', default: 0.45, label: 'Mask threshold (as ntl-inflate)' },
-    maskWidth: { type: 'int', default: 960, label: 'Stored mask width (px)' },
-    hdriCache: { type: 'string', default: 'renders/nike-ntl-inflate/_hdri/canary_wharf_8k.hdr.512x256.f32', label: 'HDRI cache from ntl-inflate (512x256 Float32 RGB)' },
-    artifact: { type: 'string', default: '/Users/marcus/.field-io/cairn/artifacts/C-TYPOGRAPHY-INFLATABLES/inflatables-editor.html', label: 'Editor artifact to write' },
+    signs: { type: 'string', default: '/Users/marcus/Documents/Substrate/Work/Pitches/P371 Nike EMEA NTL Screen Content/research/_attachments/inflatables', label: 'Sign folder, holding the signs, tags and heraldry folders', description: 'Root folder holding the sign group sub-folders of SVGs.' },
+    groups: { type: 'string', default: 'library, signs, tags, heraldry', label: 'Sub-folders, in picker order (library: the solid inflate masks from the London graphics library)', description: 'Comma-separated sub-folders to pack, in picker order; missing ones are skipped.' },
+    threshold: { type: 'float', default: 0.45, label: 'Mask threshold (as ntl-inflate)', description: 'Cut-off 0..1 that turns each rasterised SVG into a letter mask.' },
+    maskWidth: { type: 'int', default: 960, label: 'Stored mask width (px)', description: 'Width in pixels each stored mask is shrunk to.' },
+    hdriCache: { type: 'string', default: 'renders/nike-ntl-inflate/_hdri/canary_wharf_8k.hdr.512x256.f32', label: 'HDRI cache from ntl-inflate (512x256 Float32 RGB)', description: 'The 512x256 float HDRI cache written by NTL Inflate, halved to 256x128 for the bundle.' },
+    artifact: { type: 'string', default: '/Users/marcus/.field-io/cairn/artifacts/C-TYPOGRAPHY-INFLATABLES/inflatables-editor.html', label: 'Editor artifact to write', description: 'Path of the self-contained editor HTML to write.' },
   },
 } as const satisfies NodeDefinition;
 

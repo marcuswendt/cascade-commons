@@ -7,17 +7,20 @@ import { runStage } from 'cascade/stage';
 export const definition = {
   apiVersion: 1,
   label: 'Vikos View Guide (heightfield render)',
+  description: 'Renders the baked Vikos heightfield from one named camera as a geometry guide PNG with fog layer, dawn sky and sun, plus a sky/fog/terrain mask PNG.',
+  category: 'project',
+  tags: ['vikos', 'heightfield', 'render', 'guide'],
   icon: 'Mountain',
   runsOn: 'server',
   inputs: {},
-  outputs: { info: { kind: 'data', type: 'any' } },
+  outputs: { info: { kind: 'data', type: 'object', description: 'Result from the render stage: the files written and the camera used.' } },
   props: {
-    views: { type: 'string', default: '', label: 'views.json' },
-    view: { type: 'string', default: 'orthogonal', label: 'Camera name in views.json' },
-    height: { type: 'string', default: 'assets/vikos-views/height.png', label: 'Height plate (vikos-bake)' },
-    albedo: { type: 'string', default: 'assets/vikos-views/albedo.png', label: 'Albedo plate (vikos-bake)' },
-    out: { type: 'string', default: '', label: 'Output guide png' },
-    maskOut: { type: 'string', default: '', label: 'Output mask png (R sky, G fog, B terrain above fog)' },
+    views: { type: 'string', default: '', label: 'views.json', description: 'Path to views.json from Vikos Views Spec; empty does nothing.' },
+    view: { type: 'string', default: 'orthogonal', label: 'Camera name in views.json', description: 'Name of the camera in views.json to render from.' },
+    height: { type: 'string', default: 'assets/vikos-views/height.png', label: 'Height plate (vikos-bake)', description: 'Path to the height plate written by Vikos Bake.' },
+    albedo: { type: 'string', default: 'assets/vikos-views/albedo.png', label: 'Albedo plate (vikos-bake)', description: 'Path to the albedo plate written by Vikos Bake.' },
+    out: { type: 'string', default: '', label: 'Output guide png', description: 'Path of the guide PNG to write; empty does nothing.' },
+    maskOut: { type: 'string', default: '', label: 'Output mask png (R sky, G fog, B terrain above fog)', description: 'Path of the mask PNG (R sky, G fog, B terrain above fog); empty skips it.' },
   },
 } as const satisfies NodeDefinition;
 

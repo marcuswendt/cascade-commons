@@ -9,20 +9,23 @@ import { lazyKey, metadata, pool, ROOT, streetviewCache, liveFetch } from '../..
 export const definition = {
   apiVersion: 1,
   label: 'Street View Panoramas',
+  description: 'Finds the unique Street View panoramas along a sampled route, each with its road bearing, in route order. Uses free metadata requests (cached) and needs GOOGLE_MAPS_API_KEY.',
+  category: 'project',
+  tags: ['streetview', 'google', 'panorama', 'route'],
   icon: 'Camera',
   runsOn: 'server',
   inputs: {
-    samples: { kind: 'data', type: 'any' },
+    samples: { kind: 'data', type: 'array', description: 'Route sample points from Street View Route (lat, lng and bearing).' },
   },
   outputs: {
-    panos: { kind: 'data', type: 'any' },
-    info: { kind: 'data', type: 'any' },
+    panos: { kind: 'data', type: 'array', description: 'Unique panoramas in route order with id, location, capture date and road bearing.' },
+    info: { kind: 'data', type: 'object', description: 'Counts: samples, metadata requests made and cached, points without imagery, skipped photospheres and old panoramas, unique panoramas.' },
   },
   props: {
-    radius: { type: 'int', default: 20, min: 1, max: 100, label: 'Search radius (m)' },
-    anySource: { type: 'bool', default: false, label: 'Keep user photospheres' },
-    concurrency: { type: 'int', default: 6, min: 1, max: 16, label: 'Requests at once' },
-    minDate: { type: 'string', default: '', label: 'Captured on or after (YYYY or YYYY-MM; empty keeps all)' },
+    radius: { type: 'int', default: 20, min: 1, max: 100, label: 'Search radius (m)', description: 'How far from each sample point to look for a panorama, in metres (1-100).' },
+    anySource: { type: 'bool', default: false, label: 'Keep user photospheres', description: 'Keep user-contributed photospheres; off keeps Google imagery only.' },
+    concurrency: { type: 'int', default: 6, min: 1, max: 16, label: 'Requests at once', description: 'Number of metadata requests in flight at once (1-16).' },
+    minDate: { type: 'string', default: '', label: 'Captured on or after (YYYY or YYYY-MM; empty keeps all)', description: 'Drop panoramas captured before this YYYY or YYYY-MM date; empty keeps all.' },
   },
 } as const satisfies NodeDefinition;
 

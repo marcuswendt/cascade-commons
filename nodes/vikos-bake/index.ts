@@ -8,17 +8,20 @@ import { blankRaster, readRaster, writeRaster } from '../../lib/capsule-pixels';
 export const definition = {
   apiVersion: 1,
   label: 'Vikos Bake (heightfield + albedo plates)',
+  description: 'Bakes the Vikos gorge photograph into a heightfield plate and two albedo plates (natural and amplified) as PNG files in a folder.',
+  category: 'project',
+  tags: ['vikos', 'heightfield', 'terrain', 'bake'],
   icon: 'Mountain',
   runsOn: 'server',
   inputs: {},
-  outputs: { info: { kind: 'data', type: 'any' } },
+  outputs: { info: { kind: 'data', type: 'object', description: 'Output folder, height and albedo grid sizes, half-FOV tangent and how to decode the height plate.' } },
   props: {
-    photo: { type: 'string', default: '', label: 'Photo (16:9 crop)' },
-    amplified: { type: 'string', default: '', label: 'Amplified photo (empty = same as photo)' },
-    outDir: { type: 'string', default: '', label: 'Output folder' },
-    hfov: { type: 'float', default: 72, label: 'Horizontal FOV of the plate (deg, estimated)' },
-    n: { type: 'int', default: 384, label: 'Height grid edge' },
-    na: { type: 'int', default: 512, label: 'Albedo grid edge' },
+    photo: { type: 'string', default: '', label: 'Photo (16:9 crop)', description: 'Path to the 16:9 crop of the photograph; empty does nothing.' },
+    amplified: { type: 'string', default: '', label: 'Amplified photo (empty = same as photo)', description: 'Path to the colour-amplified photo for albedo-amp.png; empty reuses the photo.' },
+    outDir: { type: 'string', default: '', label: 'Output folder', description: 'Folder that receives height.png, albedo.png and albedo-amp.png; empty does nothing.' },
+    hfov: { type: 'float', default: 72, label: 'Horizontal FOV of the plate (deg, estimated)', description: 'Estimated horizontal field of view of the photo in degrees, used to project it onto the ground.' },
+    n: { type: 'int', default: 384, label: 'Height grid edge', description: 'Height plate size in pixels per side.' },
+    na: { type: 'int', default: 512, label: 'Albedo grid edge', description: 'Albedo plate size in pixels per side.' },
   },
 } as const satisfies NodeDefinition;
 

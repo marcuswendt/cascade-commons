@@ -11,19 +11,22 @@ import type { LookSign, Score } from '../../lib/ntl-tunnel-v2';
 export const definition = {
   apiVersion: 1,
   label: 'NTL Huge Letters',
+  description: 'On each score hit, crops one or two letters from a sign and whips them across the frame at huge size, as flat colour or a lit lightbox, on a transparent layer. Free.',
+  category: 'project',
+  tags: ['ntl', 'tunnel', 'letters', 'overlay'],
   icon: 'Type',
   runsOn: 'portable',
   capabilities: ['assets'],
   inputs: {
-    route: { kind: 'data', type: 'any' },
-    ride: { kind: 'data', type: 'any' },
+    route: { kind: 'data', type: 'array', description: 'Route signs with their looks (from NTL Sign Looks); only signs with fill and block looks are used.' },
+    ride: { kind: 'data', type: 'object', description: 'The NTL Ride Score for this frame: size, time, fps and the hits to draw.' },
   },
-  outputs: { image: { kind: 'data', type: 'image' } },
+  outputs: { image: { kind: 'data', type: 'image', description: 'Transparent layer with the huge letters, to lay over the street.' } },
   props: {
-    crop: { type: 'string', default: '0.07, 0.2', label: 'Crop width (share of the sign: about one to two letters)' },
-    scale: { type: 'string', default: '1.15, 2.1', label: 'Height (x frame height)' },
-    blockShare: { type: 'float', default: 0.4, label: 'Share as lightbox blocks (else flat letters)' },
-    smear: { type: 'int', default: 3, label: 'Smear copies behind the motion' },
+    crop: { type: 'string', default: '0.07, 0.2', label: 'Crop width (share of the sign: about one to two letters)', description: 'Min and max crop width as a share of the sign width, comma-separated.' },
+    scale: { type: 'string', default: '1.15, 2.1', label: 'Height (x frame height)', description: 'Min and max letter height as a multiple of frame height, comma-separated.' },
+    blockShare: { type: 'float', default: 0.4, label: 'Share as lightbox blocks (else flat letters)', description: 'Share of hits drawn as lit lightbox blocks rather than flat letters, 0..1.' },
+    smear: { type: 'int', default: 3, label: 'Smear copies behind the motion', description: 'Number of faded copies trailing behind the motion.' },
   },
 } as const satisfies NodeDefinition;
 
