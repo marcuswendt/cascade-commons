@@ -1,0 +1,11 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden ntl-tunnel-finish" },
+  "nodes": [
+    { "id": "signs", "module": "project.pen-strokes", "position": [40, 40], "source": "project", "props": { "width": 256, "height": 320, "seed": 3, "kind": "rays", "ink": "#ffd9a0" } },
+    { "id": "node", "module": "project.ntl-tunnel-finish", "position": [300, 40], "source": "project", "props": {} }
+  ],
+  "connections": [
+    [["signs", 0, "image"], ["node", 0, "signs"]]
+  ]
+}

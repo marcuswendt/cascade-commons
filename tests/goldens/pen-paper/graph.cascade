@@ -1,0 +1,13 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden pen-paper" },
+  "nodes": [
+    { "id": "rose", "module": "project.pen-strokes", "position": [40, 40], "source": "project", "props": { "width": 256, "height": 320, "seed": 7 } },
+    { "id": "rays", "module": "project.pen-strokes", "position": [40, 200], "source": "project", "props": { "width": 256, "height": 320, "seed": 3, "kind": "rays" } },
+    { "id": "node", "module": "project.pen-paper", "position": [300, 100], "source": "project", "props": {} }
+  ],
+  "connections": [
+    [["rose", 0, "image"], ["node", 0, "a"]],
+    [["rays", 0, "image"], ["node", 0, "b"]]
+  ]
+}

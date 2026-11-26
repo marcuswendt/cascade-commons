@@ -12,5 +12,10 @@ renders/
 locks/
 .playwright-mcp/
 
+# golden harness flag files (local settings, see tests/golden.ts)
+tests/.cascade-cli
+tests/.update-goldens
+tests/.golden-out
+
 # heavy media and model weights stay on disk only (248 MB: HDRIs, videos, photos, Real-ESRGAN weights)
 assets/

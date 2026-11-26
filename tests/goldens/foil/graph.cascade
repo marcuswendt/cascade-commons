@@ -1,0 +1,13 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden foil" },
+  "nodes": [
+    { "id": "paper", "module": "cascade.image.Color", "position": [40, 40], "source": "stdlib", "props": { "color": [0.93, 0.91, 0.86, 1], "resolution": [256, 320] } },
+    { "id": "head", "module": "project.pen-strokes", "position": [40, 200], "source": "project", "props": { "width": 256, "height": 320, "seed": 7, "pen": 8 } },
+    { "id": "node", "module": "project.foil", "position": [300, 100], "source": "project", "props": { "frame": 30 } }
+  ],
+  "connections": [
+    [["paper", 0, "image"], ["node", 0, "base"]],
+    [["head", 0, "image"], ["node", 0, "headline"]]
+  ]
+}

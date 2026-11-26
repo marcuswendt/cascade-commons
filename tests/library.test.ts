@@ -78,7 +78,7 @@ describe('commons node library', () => {
   });
 
   test('goldens: nodes without one only shrink', () => {
-    const missing = names.filter((n) => !existsSync(join(GOLDENS, n)));
+    const missing = names.filter((n) => !existsSync(join(GOLDENS, n, 'expected.json')));
     const fresh = missing.filter((n) => !ALLOW_GOLDEN.includes(n));
     const stale = ALLOW_GOLDEN.filter((n) => !missing.includes(n));
     expect(fresh, 'nodes without a golden and not on ALLOW_GOLDEN').toEqual([]);

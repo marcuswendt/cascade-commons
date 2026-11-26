@@ -1,0 +1,11 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden plotter" },
+  "nodes": [
+    { "id": "src", "module": "cascade.image.Checkers", "position": [40, 40], "source": "stdlib", "props": { "resolution": [256, 320] } },
+    { "id": "node", "module": "project.plotter", "position": [300, 40], "source": "project", "props": { "mode": "pixels", "resolution": 320, "pixelSize": 24, "duration": 0 } }
+  ],
+  "connections": [
+    [["src", 0, "image"], ["node", 0, "image"]]
+  ]
+}
