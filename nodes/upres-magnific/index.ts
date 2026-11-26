@@ -5,23 +5,27 @@ import { runStage } from 'cascade/stage';
 export const definition = {
   apiVersion: 1,
   label: 'Upres: Magnific (costs money)',
+  description: 'Upres preset for the hosted Magnific engine with its creative controls (creativity, HDR, resemblance, fractality). Costs money per call and only runs when enabled and approved.',
+  category: 'upscale',
+  tags: ['upscale', 'magnific', 'paid', 'superres', 'enlarge', 'creative upscale'],
   icon: 'Maximize2',
   runsOn: 'server',
   inputs: {
-    image: { kind: 'data', type: 'any' },
+    image: { kind: 'data', type: 'object', description: 'Image to enlarge: a still-pipeline image handle.' },
   },
   outputs: {
-    image: { kind: 'data', type: 'any' },
-    preview: { kind: 'data', type: 'image' },
-    report: { kind: 'data', type: 'string' },
+    image: { kind: 'data', type: 'object', description: 'The enlarged image as a still-pipeline image handle, exactly width x height pixels.' },
+    preview: { kind: 'data', type: 'image', description: 'Small preview of the result for the viewer.' },
+    report: { kind: 'data', type: 'string', description: 'What ran, the sizes, and the approval code the paid call needs.' },
   },
   props: {
-    enabled: { type: 'bool', default: false, label: 'Enabled (paid call)' },
-    approve: { type: 'string', default: '', label: 'Approve (code from the report)' },
-    width: { type: 'int', default: 9933, label: 'Final width (px)' },
-    height: { type: 'int', default: 0, label: 'Final height (px), 0 = keep aspect' },
+    enabled: { type: 'bool', default: false, label: 'Enabled (paid call)', description: 'Allows the paid Magnific call; off passes a plain resize through.' },
+    approve: { type: 'string', default: '', label: 'Approve (code from the report)', description: 'Approval code printed in the report for this image and settings; the call only happens when it matches.' },
+    width: { type: 'int', default: 9933, label: 'Final width (px)', description: 'Final width in pixels; the Magnific output is resized to exactly this.' },
+    height: { type: 'int', default: 0, label: 'Final height (px), 0 = keep aspect', description: 'Final height in pixels; 0 keeps the aspect ratio of the input.' },
     scale: {
       type: 'string', default: '', label: 'Scale', control: 'select',
+      description: 'Scale factor asked of Magnific; Auto picks the smallest of 2x, 4x, 8x, 16x that reaches the final width.',
       options: [
         { value: '', label: 'Auto (smallest that reaches width)' },
         { value: '2x', label: '2x' },
@@ -32,6 +36,7 @@ export const definition = {
     },
     engine: {
       type: 'string', default: '', label: 'Magnific engine', control: 'select',
+      description: 'Magnific model flavour: Automatic lets the service choose; Illusio is smooth, Sharpy crisp, Sparkle adds fine detail.',
       options: [
         { value: '', label: 'Automatic' },
         { value: 'magnific_illusio', label: 'Illusio' },
@@ -39,14 +44,14 @@ export const definition = {
         { value: 'magnific_sparkle', label: 'Sparkle' },
       ],
     },
-    optimizedFor: { type: 'string', default: '', label: 'Optimized for (empty = standard)' },
-    prompt: { type: 'string', default: '', label: 'Prompt (optional)' },
-    creativity: { type: 'float', default: 0, label: 'Creativity (-10..10)' },
-    hdr: { type: 'float', default: 0, label: 'HDR (-10..10)' },
-    resemblance: { type: 'float', default: 0, label: 'Resemblance (-10..10)' },
-    fractality: { type: 'float', default: 0, label: 'Fractality (-10..10)' },
-    background: { type: 'string', default: 'ffffff', label: 'Flatten transparency over (hex)' },
-    cacheDir: { type: 'string', default: '', label: 'Cache folder (default renders/still-cache)' },
+    optimizedFor: { type: 'string', default: '', label: 'Optimized for (empty = standard)', description: 'Magnific optimisation preset name (for example a subject type); empty uses the standard model.' },
+    prompt: { type: 'string', default: '', label: 'Prompt (optional)', description: 'Optional text describing the image to steer Magnific; empty adds nothing.' },
+    creativity: { type: 'float', default: 0, label: 'Creativity (-10..10)', description: 'How much new detail Magnific may invent, from -10 (none) to 10 (a lot).' },
+    hdr: { type: 'float', default: 0, label: 'HDR (-10..10)', description: 'Tonal and detail punch from -10 (flat) to 10 (strong HDR look).' },
+    resemblance: { type: 'float', default: 0, label: 'Resemblance (-10..10)', description: 'How closely the result follows the original, from -10 (loose) to 10 (strict).' },
+    fractality: { type: 'float', default: 0, label: 'Fractality (-10..10)', description: 'Amount of fine repeating texture, from -10 (smooth) to 10 (intricate).' },
+    background: { type: 'string', default: 'ffffff', label: 'Flatten transparency over (hex)', description: 'Hex colour (without #) that transparent pixels are flattened over before upscaling.' },
+    cacheDir: { type: 'string', default: '', label: 'Cache folder (default renders/still-cache)', description: 'Folder for engine outputs, keyed by image and settings; empty uses renders/still-cache in the project.' },
   },
 } as const satisfies NodeDefinition;
 

@@ -7,26 +7,27 @@ export const definition = {
   label: 'Image Export (TIFF, RGB, sRGB, dpi)',
   description: 'Writes any image to an RGB sRGB TIFF for print, with the dpi set, flattened over a background colour.',
   category: 'export',
-  tags: ['tiff', 'print', 'dpi'],
+  tags: ['tiff', 'tif', 'print', 'dpi', 'save', 'srgb', 'write'],
   icon: 'Download',
   runsOn: 'server',
   inputs: {
-    image: { kind: 'data', type: 'any' },
+    image: { kind: 'data', type: 'object', description: 'Image to write: a still-pipeline image handle or a native image reference.' },
   },
   outputs: {
-    info: { kind: 'data', type: 'any' },
-    preview: { kind: 'data', type: 'image' },
+    info: { kind: 'data', type: 'object', description: 'What was written: file path, pixel size, bits, dpi and byte count.' },
+    preview: { kind: 'data', type: 'image', description: 'Small preview of the exported image for the viewer.' },
   },
   props: {
-    out: { type: 'string', default: 'renders/export/print.tif', label: 'Output file (.tif)' },
-    dpi: { type: 'int', default: 300, label: 'Resolution (dpi)' },
-    bits: { type: 'int', default: 8, label: 'Bits per channel (8 or 16)' },
+    out: { type: 'string', default: 'renders/export/print.tif', label: 'Output file (.tif)', description: 'Output file path, absolute or relative to the project; .tif is added if missing and an existing file is replaced.' },
+    dpi: { type: 'int', default: 300, label: 'Resolution (dpi)', description: 'Resolution written into the TIFF in dots per inch; does not resample the pixels.' },
+    bits: { type: 'int', default: 8, label: 'Bits per channel (8 or 16)', description: 'Bit depth per channel, 8 or 16; 16 is only finer than 8 for float images such as upscale or grain output.' },
     compression: {
       type: 'string', default: 'deflate', label: 'Compression', control: 'select',
+      description: 'TIFF compression: deflate is lossless and smaller, none is largest.',
       options: [{ value: 'deflate', label: 'Deflate (lossless)' }, { value: 'none', label: 'None' }],
     },
-    background: { type: 'string', default: 'ffffff', label: 'Flatten transparency over (hex)' },
-    base: { type: 'string', default: '', label: 'Folder that relative paths resolve against' },
+    background: { type: 'string', default: 'ffffff', label: 'Flatten transparency over (hex)', description: 'Hex colour (without #) that transparent pixels are flattened over, since the TIFF has no alpha channel.' },
+    base: { type: 'string', default: '', label: 'Folder that relative paths resolve against', description: 'Folder that a relative output path resolves against; empty uses the project folder.' },
   },
 } as const satisfies NodeDefinition;
 

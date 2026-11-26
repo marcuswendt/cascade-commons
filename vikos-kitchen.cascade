@@ -184,7 +184,7 @@
       "props": {
         "outDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2",
         "name": "vikos-kitchen_r2_A",
-        "ppi": 150,
+        "dpi": 150,
         "previewPx": 2400,
         "cropPx": 1600,
         "base": "",
@@ -242,7 +242,7 @@
       "props": {
         "outDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2",
         "name": "vikos-kitchen_r2_B",
-        "ppi": 150,
+        "dpi": 150,
         "previewPx": 2400,
         "cropPx": 1600,
         "base": "",
@@ -300,7 +300,7 @@
       "props": {
         "outDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2",
         "name": "vikos-kitchen_r2_C",
-        "ppi": 150,
+        "dpi": 150,
         "previewPx": 2400,
         "cropPx": 1600,
         "base": "",

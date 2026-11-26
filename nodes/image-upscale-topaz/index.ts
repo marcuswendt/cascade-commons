@@ -5,24 +5,27 @@ import { runStage } from 'cascade/stage';
 export const definition = {
   apiVersion: 1,
   label: 'Image Upscale (Topaz, costs credits)',
+  description: 'Deprecated, use Upres: Topaz. Topaz Image API upscale to an exact size; costs credits and only runs when enabled and approved. Kept so existing graphs keep their approval codes and caches.',
+  category: 'upscale',
+  tags: ['deprecated', 'upscale', 'topaz', 'paid'],
   icon: 'Maximize2',
   runsOn: 'server',
   inputs: {
-    image: { kind: 'data', type: 'any' },
+    image: { kind: 'data', type: 'object', description: 'Image to enlarge: a still-pipeline image handle.' },
   },
   outputs: {
-    image: { kind: 'data', type: 'any' },
-    preview: { kind: 'data', type: 'image' },
-    report: { kind: 'data', type: 'string' },
+    image: { kind: 'data', type: 'object', description: 'The enlarged image as a still-pipeline image handle, exactly width x height pixels.' },
+    preview: { kind: 'data', type: 'image', description: 'Small preview of the result for the viewer.' },
+    report: { kind: 'data', type: 'string', description: 'What ran, the sizes, and the approval code the paid call needs.' },
   },
   props: {
-    enabled: { type: 'bool', default: false, label: 'Enabled (paid call)' },
-    approve: { type: 'string', default: '', label: 'Approve (code from the report)' },
-    width: { type: 'int', default: 9933, label: 'Final width (px)' },
-    height: { type: 'int', default: 0, label: 'Final height (px), 0 = keep aspect' },
-    model: { type: 'string', default: '', label: 'Topaz model (empty = Autopilot)' },
-    background: { type: 'string', default: 'ffffff', label: 'Flatten transparency over (hex)' },
-    cacheDir: { type: 'string', default: '', label: 'Cache folder (default renders/still-cache)' },
+    enabled: { type: 'bool', default: false, label: 'Enabled (paid call)', description: 'Allows the paid Topaz API call; off passes a plain resize through.' },
+    approve: { type: 'string', default: '', label: 'Approve (code from the report)', description: 'Approval code printed in the report for this image and settings; the call only happens when it matches.' },
+    width: { type: 'int', default: 9933, label: 'Final width (px)', description: 'Final width in pixels; the Topaz output is resized to exactly this.' },
+    height: { type: 'int', default: 0, label: 'Final height (px), 0 = keep aspect', description: 'Final height in pixels; 0 keeps the aspect ratio of the input.' },
+    model: { type: 'string', default: '', label: 'Topaz model (empty = Autopilot)', description: 'Topaz model name; empty lets Topaz Autopilot choose.' },
+    background: { type: 'string', default: 'ffffff', label: 'Flatten transparency over (hex)', description: 'Hex colour (without #) that transparent pixels are flattened over before upscaling.' },
+    cacheDir: { type: 'string', default: '', label: 'Cache folder (default renders/still-cache)', description: 'Folder for the Topaz result, keyed by image and settings; empty uses renders/still-cache in the project.' },
   },
 } as const satisfies NodeDefinition;
 
