@@ -1,0 +1,106 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Plotter social",
+    "created": "2026-11-05T15:40:00Z"
+  },
+  "editor": {
+    "id": "plotter-social",
+    "outputs": [
+      {
+        "id": "post",
+        "node": "foil",
+        "port": "image",
+        "label": "Post"
+      }
+    ],
+    "parameters": [
+      { "id": "format", "node": "layout", "param": "format", "label": "Format" },
+      { "id": "layout", "node": "layout", "param": "layout", "label": "Layout" },
+      { "id": "headline", "node": "layout", "param": "headline", "label": "Headline" },
+      { "id": "subline", "node": "layout", "param": "subline", "label": "Subline" },
+      { "id": "credit", "node": "layout", "param": "credit", "label": "Credit" },
+      { "id": "mode", "node": "plotter", "param": "mode", "label": "Marks" },
+      { "id": "spacing", "node": "plotter", "param": "spacing", "label": "Line spacing" },
+      { "id": "threshold", "node": "plotter", "param": "threshold", "label": "Threshold" },
+      { "id": "weight", "node": "plotter", "param": "weight", "label": "Stroke weight" },
+      { "id": "detail", "node": "plotter", "param": "detail", "label": "Detail" },
+      { "id": "pixelSize", "node": "plotter", "param": "pixelSize", "label": "Pixel size" },
+      { "id": "pixelThreshold", "node": "plotter", "param": "pixelThreshold", "label": "Pixel threshold" },
+      { "id": "direction", "node": "plotter", "param": "direction", "label": "Plot direction" },
+      { "id": "duration", "node": "plotter", "param": "duration", "label": "Plot duration (frames)" },
+      { "id": "easing", "node": "plotter", "param": "easing", "label": "Easing" },
+      { "id": "foil", "node": "foil", "param": "enabled", "label": "Foil" },
+      { "id": "foilTarget", "node": "foil", "param": "target", "label": "Foil on" },
+      { "id": "foilLook", "node": "foil", "param": "look", "label": "Foil look" },
+      { "id": "sheen", "node": "foil", "param": "sheen", "label": "Sheen" }
+    ]
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [460, 40],
+      "content": "New Conditions: Human First social posts from Marcus's HTML plotter tool.\n\nsource (file path, or a procedural rock) -> plotter (the tool's scanline / pixels / outline / quadtree marks and ink shader; plots in over `duration` frames in `direction`) -> layout (format, layout preset, headline / subline / credit, paper) -> foil (finishing pass; iridescent holo or chrome foil on the headline, the marks or both).\n\nStill: render one frame past the plot (e.g. 90). Animation: render 1-96 into renders/plotter-social/anim, then cook `video` alone with enabled on to write the mp4, and switch it off again."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "source",
+      "module": "project.plotter-source",
+      "position": [40, 40],
+      "source": "project"
+    },
+    {
+      "id": "plotter",
+      "module": "project.plotter",
+      "position": [40, 200],
+      "source": "project",
+      "props": {
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "layout",
+      "module": "project.social-layout",
+      "position": [40, 360],
+      "source": "project",
+      "props": {
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "foil",
+      "module": "project.foil",
+      "position": [40, 520],
+      "source": "project",
+      "props": {
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "video",
+      "module": "project.frames-to-video",
+      "position": [300, 520],
+      "source": "project"
+    }
+  ],
+  "connections": [
+     [["source", 0, "image"], ["plotter", 0, "image"]],
+     [["plotter", 0, "image"], ["layout", 0, "marks"]],
+     [["source", 0, "image"], ["layout", 0, "source"]],
+     [["layout", 0, "base"], ["foil", 0, "base"]],
+     [["layout", 0, "marks"], ["foil", 0, "marks"]],
+     [["layout", 0, "type"], ["foil", 0, "type"]],
+     [["layout", 0, "headline"], ["foil", 0, "headline"]]
+  ]
+}

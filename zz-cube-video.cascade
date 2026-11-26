@@ -1,0 +1,5 @@
+{"version":"0.2","metadata":{"name":"cube video"},"nodes":[
+{"id":"v","module":"project.frames-to-video","source":"project","position":[0,0],"props":{"enabled":true,"frames":"/Users/marcus/Documents/Cascade/cloud-volumes/renders/cube/turn/turn.%04d.png","fps":24,"crf":16,"out":"/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/world-models/test8-solid-cube/voxel-cube-turn.mp4"}},
+{"id":"s","module":"project.frames-to-video","source":"project","position":[300,0],"props":{"enabled":true,"frames":"/tmp/seq/s/side.%04d.png","fps":1,"crf":14,"out":"/tmp/seq/sides.mp4"}},
+{"id":"p","module":"project.frames-to-video","source":"project","position":[600,0],"props":{"enabled":true,"frames":"/tmp/seq/p/plate.%04d.png","fps":1,"crf":14,"out":"/tmp/seq/plate.mp4"}}
+],"connections":[],"annotations":[]}

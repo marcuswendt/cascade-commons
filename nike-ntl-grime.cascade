@@ -1,0 +1,22 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL grime dress"
+  },
+  "nodes": [
+    {
+      "id": "grime",
+      "module": "project.ntl-grime-dress",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "AI grime: one Nano Banana call per element, element first, its Street View crop second. Off until enabled; never overwrites.",
+      "props": {
+        "list": "/Users/marcus/.field-io/cairn/agents/C-NTL-TYPOGRAPHY/work/pairs/grime-ai/test-r3.tsv",
+        "origDir": "/Users/marcus/.field-io/cairn/agents/C-NTL-TYPOGRAPHY/work/pairs/orig",
+        "outDir": "/Users/marcus/.field-io/cairn/agents/C-NTL-TYPOGRAPHY/work/pairs/grime-ai",
+        "by": "C-NTL-TYPOGRAPHY",
+        "enabled": true
+      }
+    }
+  ]
+}

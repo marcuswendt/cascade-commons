@@ -1,0 +1,11 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "App icon test" },
+  "nodes": [
+    { "id": "img01", "module": "cascade.image.Image", "position": [40, 40], "source": "stdlib", "props": { "file": "assets/void-opener/cover.png" } },
+    { "id": "icon", "module": "project.app-icon", "position": [300, 40], "source": "project", "props": { "name": "Test", "out": "renders/app-icon-test", "background": "#101820" } }
+  ],
+  "connections": [
+    [["img01", 0, "image"], ["icon", 0, "image"]]
+  ]
+}

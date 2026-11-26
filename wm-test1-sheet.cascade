@@ -1,0 +1,31 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "World models test 1 sheet"
+  },
+  "nodes": [
+    {
+      "id": "f",
+      "module": "cascade.image.Folder",
+      "position": [40, 40],
+      "source": "stdlib",
+      "props": {
+        "pattern": "assets/wm-test1/*"
+      }
+    },
+    {
+      "id": "sheet",
+      "module": "cascade.image.ContactSheet",
+      "position": [40, 230],
+      "source": "stdlib",
+      "props": {
+        "columns": 4,
+        "cellWidth": 640,
+        "background": [0.051, 0.051, 0.0588, 1]
+      }
+    }
+  ],
+  "connections": [
+     [["f", 0, "list"], ["sheet", 1, "list"]]
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL · Typography: Street voice"
+  },
+  "nodes": [
+    {
+      "id": "loop",
+      "module": "project.ntl-type-voice",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "The three carriers side by side, each cycling four placeholder lines, staggered; loop 9.6 s = 240 frames at 25 fps, 50% of 1920x1080",
+      "props": { "board": "all", "frame": { "value": 1, "expression": "$F" } }
+    },
+    {
+      "id": "aboard_a",
+      "module": "project.ntl-type-voice",
+      "position": [40, 230],
+      "source": "project",
+      "comment": "A-board, marker caps",
+      "props": { "board": "aboard", "line": 0, "width": 480, "height": 640 }
+    },
+    {
+      "id": "lightbox_a",
+      "module": "project.ntl-type-voice",
+      "position": [300, 230],
+      "source": "project",
+      "comment": "Lightbox, spray",
+      "props": { "board": "lightbox", "line": 2, "width": 480, "height": 640 }
+    },
+    {
+      "id": "poster_a",
+      "module": "project.ntl-type-voice",
+      "position": [560, 230],
+      "source": "project",
+      "comment": "Fly-poster, woodtype bill",
+      "props": { "board": "flyposter", "line": 6, "width": 480, "height": 640 }
+    },
+    {
+      "id": "aboard_b",
+      "module": "project.ntl-type-voice",
+      "position": [40, 400],
+      "source": "project",
+      "props": { "board": "aboard", "line": 7, "width": 480, "height": 640 }
+    },
+    {
+      "id": "lightbox_b",
+      "module": "project.ntl-type-voice",
+      "position": [300, 400],
+      "source": "project",
+      "props": { "board": "lightbox", "line": 3, "width": 480, "height": 640 }
+    },
+    {
+      "id": "poster_b",
+      "module": "project.ntl-type-voice",
+      "position": [560, 400],
+      "source": "project",
+      "props": { "board": "flyposter", "line": 9, "width": 480, "height": 640 }
+    },
+    {
+      "id": "sheet",
+      "module": "cascade.image.ContactSheet",
+      "position": [40, 580],
+      "source": "stdlib",
+      "props": {
+        "columns": 3,
+        "gap": 8,
+        "background": [0.08, 0.08, 0.09, 1],
+        "labels": "A-board, marker\nLightbox, spray\nFly-poster, woodtype\nA-board\nLightbox\nFly-poster",
+        "labelColor": [0.9, 0.9, 0.9, 1],
+        "filename": "ntl-type-voice-sheet.png"
+      }
+    },
+    {
+      "id": "video",
+      "module": "project.frames-to-video",
+      "position": [300, 40],
+      "source": "project",
+      "comment": "Cook on its own with enabled on after rendering loop frames 1-240",
+      "props": { "enabled": false, "frames": "renders/ntl-type-voice/anim/loop.%04d.png", "fps": 25, "crf": 18, "out": "renders/ntl-type-voice/ntl-type-voice-loop.mp4" }
+    }
+  ],
+  "connections": [
+    [["aboard_a", 0, "image"], ["sheet", 0, "images"]],
+    [["lightbox_a", 0, "image"], ["sheet", 0, "images"]],
+    [["poster_a", 0, "image"], ["sheet", 0, "images"]],
+    [["aboard_b", 0, "image"], ["sheet", 0, "images"]],
+    [["lightbox_b", 0, "image"], ["sheet", 0, "images"]],
+    [["poster_b", 0, "image"], ["sheet", 0, "images"]]
+  ]
+}

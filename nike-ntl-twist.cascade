@@ -1,0 +1,68 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL · Typography: Twist (GPU)"
+  },
+  "nodes": [
+    {
+      "id": "kove_glass",
+      "module": "project.ntl-twist",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "KOVE throw-up as one solid, sine twist, violet-cyan liquid glass (Marcus's twist reference, 16 Nov)",
+      "props": { "sign": "kove", "material": "glass", "motion": "sine","frame": { "value": 1, "expression": "$F" } }
+    },
+    {
+      "id": "cinema_chrome",
+      "module": "project.ntl-twist",
+      "position": [300, 40],
+      "source": "project",
+      "comment": "Marcus's pick, 16 Nov: Snap + Chrome. CINEMA block caps in liquid chrome, snapping half turns",
+      "props": { "sign": "cinema", "material": "chrome", "motion": "snap", "frame": { "value": 1, "expression": "$F" } }
+    },
+    {
+      "id": "kravo_jelly",
+      "module": "project.ntl-twist",
+      "position": [560, 40],
+      "source": "project",
+      "comment": "KRAVO wildstyle as jelly, one continuous rubber wring",
+      "props": { "sign": "kravo", "material": "jelly", "motion": "wring", "slices": 0, "palette": 2, "frame": { "value": 1, "expression": "$F" } }
+    },
+    {
+      "id": "kove_foil",
+      "module": "project.ntl-twist",
+      "position": [820, 40],
+      "source": "project",
+      "comment": "KOVE in holographic foil, ripple",
+      "props": { "sign": "kove", "material": "foil", "motion": "ripple", "frame": { "value": 1, "expression": "$F" } }
+    },
+    { "id": "v4_zolt", "module": "project.ntl-twist", "position": [40, 480], "source": "project", "comment": "v4, 16 Nov (library graphics): ZOLT throw-up, chrome snap, Volt", "props": { "sign": "zolt", "material": "chrome", "motion": "snap", "palette": 4, "freq": 0.8, "amp": 0.55, "samples": 4, "width": 960, "height": 540, "frame": { "value": 1, "expression": "$F" } } },
+    { "id": "v4_bumi", "module": "project.ntl-twist", "position": [300, 480], "source": "project", "comment": "v4: BUMI throw-up, jelly wring, Bubblegum", "props": { "sign": "bumi", "material": "jelly", "motion": "wring", "palette": 2, "freq": 0.8, "amp": 0.8, "samples": 4, "width": 960, "height": 540, "frame": { "value": 1, "expression": "$F" } } },
+    { "id": "v4_mesk", "module": "project.ntl-twist", "position": [560, 480], "source": "project", "comment": "v4: MESK wildstyle, glass sine, Ultraviolet", "props": { "sign": "mesk", "material": "glass", "motion": "sine", "palette": 0, "freq": 1, "amp": 0.55, "samples": 4, "width": 960, "height": 540, "frame": { "value": 1, "expression": "$F" } } },
+    { "id": "v4_sukhawan", "module": "project.ntl-twist", "position": [820, 480], "source": "project", "comment": "v4: Sukhawan sign, chrome wave in 12 bands, Mint chrome", "props": { "sign": "sukhawan", "material": "chrome", "motion": "wave", "palette": 5, "slices": 12, "freq": 0.8, "amp": 0.55, "samples": 4, "width": 960, "height": 540, "frame": { "value": 1, "expression": "$F" } } },
+    { "id": "v4_furrow", "module": "project.ntl-twist", "position": [40, 680], "source": "project", "comment": "v4: Furrow script sign, foil ripple, Acid", "props": { "sign": "furrow", "material": "foil", "motion": "ripple", "palette": 1, "freq": 0.8, "amp": 0.8, "samples": 4, "width": 960, "height": 540, "frame": { "value": 1, "expression": "$F" } } },
+    { "id": "v4_maltese", "module": "project.ntl-twist", "position": [300, 680], "source": "project", "comment": "v4: Hackney heraldry Maltese cross, glass sine, Lava", "props": { "sign": "maltese-cross", "material": "glass", "motion": "sine", "palette": 3, "freq": 0.6, "amp": 0.55, "samples": 4, "width": 960, "height": 540, "frame": { "value": 1, "expression": "$F" } } },
+    { "id": "v4_tolvana", "module": "project.ntl-twist", "position": [560, 680], "source": "project", "comment": "v4: Tolvana sign, flock snap in 7 bands, Acid", "props": { "sign": "tolvana", "material": "flock", "motion": "snap", "palette": 1, "slices": 7, "freq": 0.8, "amp": 0.55, "samples": 4, "width": 960, "height": 540, "frame": { "value": 1, "expression": "$F" } } },
+    { "id": "v4_tower", "module": "project.ntl-twist", "position": [820, 680], "source": "project", "comment": "v4: Hackney heraldry tower over waves, chrome wring, Ultraviolet", "props": { "sign": "tower-over-waves", "material": "chrome", "motion": "wring", "palette": 0, "freq": 0.8, "amp": 0.8, "samples": 4, "width": 960, "height": 540, "frame": { "value": 1, "expression": "$F" } } },
+    {
+      "id": "sheet",
+      "module": "cascade.image.ContactSheet",
+      "position": [40, 230],
+      "source": "stdlib",
+      "props": {
+        "columns": 2,
+        "gap": 8,
+        "background": [0.08, 0.08, 0.09, 1],
+        "labels": "KOVE glass sine\nCINEMA chrome snap\nKRAVO jelly wring\nKOVE foil ripple",
+        "labelColor": [0.9, 0.9, 0.9, 1],
+        "filename": "ntl-twist-sheet.png"
+      }
+    }
+  ],
+  "connections": [
+    [["kove_glass", 0, "image"], ["sheet", 0, "images"]],
+    [["cinema_chrome", 0, "image"], ["sheet", 0, "images"]],
+    [["kravo_jelly", 0, "image"], ["sheet", 0, "images"]],
+    [["kove_foil", 0, "image"], ["sheet", 0, "images"]]
+  ]
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8"><title>Cloud volume desk</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0b0c;color:#c9c6c0;font:12px ui-sans-serif,system-ui,sans-serif}
+  #app{display:grid;grid-template-columns:1fr 300px;height:100%}
+  canvas{width:100%;height:100%;object-fit:contain;background:#000}
+  #panel{overflow:auto;padding:10px;border-left:1px solid #222}
+  label{display:grid;grid-template-columns:110px 1fr 40px;gap:6px;align-items:center;margin:2px 0}
+  h4{margin:12px 0 4px;font-weight:600;color:#fff} #status{padding:6px 0;color:#8a877f}
+  input[type=range]{width:100%}
+</style>
+<div id="app"><canvas id="c" width="960" height="540"></canvas><div id="panel"><div id="status"></div><div id="sliders"></div></div></div>
+<script type="module">
+// Stand-alone desk for the cloud-volume-gpu node. engine.js is the same file the node uses (and the raytracer's
+// src/engine.js), so values here paste into the node's props. Serve the raytracer folder, then open this page
+// with ?base=<url of the raytracer folder> (default http://127.0.0.1:8571/):
+//   node tools/serve.mjs   (in the raytracer repo)  ->  editor.html?base=http://127.0.0.1:8571/
+// Sliders are built from the engine's own params, so new params appear without editing this file. Drag the
+// picture to turn the cube. "Copy params" puts the flat JSON on the clipboard (render.mjs --params reads it).
+import { createCloudEngine, DEFAULTS, qEuler3 } from './engine.js';
+const q = new URLSearchParams(location.search), base = q.get('base') || 'http://127.0.0.1:8571/';
+const J = (u) => fetch(base + u).then((r) => r.json());
+const mk = (u) => new Promise((res, rej) => { const v = document.createElement('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, crossOrigin: 'anonymous', preload: 'auto' }); v.onloadeddata = () => res(v); v.onerror = () => rej(new Error(u)); v.src = base + u; });
+const j = await J('clips/views.json'), views = [], clips = [], gds = [];
+for (const s of j.views) {
+  const gd = s.gd || (s.name === 'as-shot' ? 'gd-long.mp4' : null), pitch = -(s.pitch || 0);
+  views.push({ id: s.name, label: s.name, heading: s.heading, pitch, hfov: s.hfov, horizon: pitch <= -45 ? -0.2 : 0.57 });
+  const o = await mk('clips/' + s.file); clips.push(o); gds.push(gd && gd !== s.file ? await mk('clips/' + gd) : o);
+}
+const height = await new Promise((r) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => r(im); im.onerror = () => r(null); im.src = base + 'assets/vikos-height.png'; });
+const canvas = document.getElementById('c');
+const engine = createCloudEngine(canvas, { clips, gds, spec: { motion: await J('clips/motion-spec.json'), views, height } });
+const P = engine.params, sl = document.getElementById('sliders');
+const GROUPS = [['Orientation', /^(yaw|pitch|roll)$/], ['Layers', /^(w[A-Z]|layer$|supernatural|dust|ray|grain|t[A-Z])/], ['Poses', /^(pose|view|flight|curl|parallax|detailSuper|shadowLift|detailGD)/], ['Camera', /^(focus|lens|exposure|detail|fill)/], ['Depth and haze', /^(depth|fog|haze|overscan|outDensity|terrain)/]];
+const group = (k) => (GROUPS.find(([, re]) => re.test(k)) || ['Other'])[0];
+const order = ['Orientation', 'Layers', 'Views', 'Camera', 'Depth and haze', 'Other'], rows = {};
+for (const k of Object.keys(P)) if (typeof P[k] === 'number') (rows[group(k)] ||= []).push(k);
+const set = (k, v) => { P[k] = v; engine.setParams({ [k]: v }); };
+for (const g of order) if (rows[g]) {
+  const h = document.createElement('h4'); h.textContent = g; sl.append(h);
+  for (const k of rows[g]) {
+    const d = P[k], lo = /^(yaw|pitch|roll)$/.test(k) ? -180 : d < 0 ? -1 : 0, hi = /^(yaw|roll)$/.test(k) ? 180 : k === 'pitch' ? 90 : Math.max(2, Math.abs(d) * 3);
+    const l = document.createElement('label'), r = document.createElement('input'), n = document.createElement('span');
+    Object.assign(r, { type: 'range', min: lo, max: hi, step: (hi - lo) / 400, value: d }); n.textContent = (+d).toFixed(2);
+    r.oninput = () => { set(k, +r.value); n.textContent = (+r.value).toFixed(2); };
+    l.append(k, r, n); l.dataset.k = k; sl.append(l);
+  }
+}
+const copy = Object.assign(document.createElement('button'), { textContent: 'Copy params' });
+copy.onclick = () => navigator.clipboard.writeText(JSON.stringify(P)); sl.prepend(copy);
+let drag = null;
+canvas.onpointerdown = (e) => { canvas.setPointerCapture(e.pointerId); drag = [e.clientX, e.clientY]; };
+canvas.onpointermove = (e) => { if (!drag) return; P.yaw -= (e.clientX - drag[0]) * 0.3; P.pitch = Math.max(-90, Math.min(90, P.pitch + (e.clientY - drag[1]) * 0.3)); drag = [e.clientX, e.clientY]; for (const k of ['yaw', 'pitch']) { const el = sl.querySelector(`[data-k=${k}] input`); if (el) { el.value = P[k]; el.nextSibling.textContent = P[k].toFixed(2); } } };
+canvas.onpointerup = () => { drag = null; };
+for (const v of new Set([...clips, ...gds])) v.play().catch(() => {});
+const status = document.getElementById('status'); let prev = performance.now();
+const loop = (now) => {
+  const dt = Math.min((now - prev) / 1000, 0.1); prev = now;
+  clips.forEach((c, i) => { const g = gds[i]; if (g !== c && Math.abs(g.currentTime - c.currentTime) > 0.15 && !g.seeking && isFinite(g.duration)) g.currentTime = c.currentTime % g.duration; });
+  engine.setEuler(P.yaw, P.pitch, P.roll); engine.step(dt); engine.render();
+  const inf = engine.info(); status.textContent = `${inf.angle.toFixed(0)} deg  ` + views.map((v, i) => `${v.id} ${(inf.weights[i] * 100).toFixed(0)}%`).join('  ');
+  requestAnimationFrame(loop);
+};
+requestAnimationFrame(loop);
+</script>

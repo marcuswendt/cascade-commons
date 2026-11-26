@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400">
+  <!-- East London chicken-shop lightbox, genre only. Invented name "Kemble's": bold slanted white script drawn as strokes, deep-red offset shadow. Tagline in Brush Script MT; menu line in condensed bold caps (Avenir Next Condensed). Chequered red/white squares drawn. Lightbox reduced to a thin red outline. -->
+  <defs>
+    <filter id="glow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="wide"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="near"/>
+      <feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="name" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0,-150 C-4,-100 -6,-40 -10,0"/>
+      <path d="M72,-150 C42,-112 22,-92 -2,-76 C30,-62 40,-12 72,-4"/>
+      <path d="M80,-30 C110,-35 130,-55 118,-78 C105,-95 75,-80 76,-45 C77,-10 100,0 128,-12"/>
+      <path d="M136,-80 C138,-50 136,-25 134,0 M136,-58 C142,-86 172,-90 172,-60 L170,0 M172,-58 C178,-86 208,-90 208,-60 L206,-12 C208,0 216,2 226,-6"/>
+      <path d="M240,-160 C238,-100 236,-50 236,-6 C256,6 290,-10 288,-45 C286,-80 256,-82 240,-60"/>
+      <path d="M302,-6 C298,-60 302,-130 314,-158 C320,-170 334,-160 326,-130 C318,-90 304,-40 310,-10 C314,4 328,2 338,-8"/>
+      <path d="M338,-30 C368,-35 388,-55 376,-78 C363,-95 333,-80 334,-45 C335,-10 358,0 386,-12"/>
+      <path d="M406,-162 L398,-122"/>
+      <path d="M452,-80 C432,-92 410,-76 422,-58 C435,-42 460,-30 446,-10 C436,4 414,2 404,-8"/>
+    </g>
+    <g id="chk">
+      <rect x="0" y="0" width="26" height="26"/><rect x="52" y="0" width="26" height="26"/><rect x="104" y="0" width="26" height="26"/>
+      <rect x="26" y="26" width="26" height="26"/><rect x="78" y="26" width="26" height="26"/>
+      <rect x="0" y="52" width="26" height="26"/><rect x="52" y="52" width="26" height="26"/><rect x="104" y="52" width="26" height="26"/>
+      <rect x="26" y="78" width="26" height="26"/><rect x="78" y="78" width="26" height="26"/>
+      <rect x="0" y="104" width="26" height="26"/><rect x="52" y="104" width="26" height="26"/><rect x="104" y="104" width="26" height="26"/>
+    </g>
+  </defs>
+  <rect width="1200" height="400" fill="#050505"/>
+  <g filter="url(#glow)">
+    <rect x="22" y="18" width="1156" height="364" rx="14" fill="none" stroke="#e01b24" stroke-width="3"/>
+    <g transform="translate(96,52)">
+      <rect x="0" y="0" width="130" height="130" fill="#e01b24"/><use xlink:href="#chk" fill="#ffffff"/>
+      <rect x="0" y="0" width="130" height="130" fill="none" stroke="#e01b24" stroke-width="4"/>
+    </g>
+    <g transform="translate(974,52)">
+      <rect x="0" y="0" width="130" height="130" fill="#e01b24"/><use xlink:href="#chk" fill="#ffffff"/>
+      <rect x="0" y="0" width="130" height="130" fill="none" stroke="#e01b24" stroke-width="4"/>
+    </g>
+    <g transform="translate(380,212) skewX(-12) scale(0.98)">
+      <use xlink:href="#name" transform="translate(7,7)" stroke="#8a0f16" stroke-width="30"/>
+      <use xlink:href="#name" stroke="#ffffff" stroke-width="24"/>
+      <path d="M-30,34 C110,14 300,14 480,4" fill="none" stroke="#8a0f16" stroke-width="10" stroke-linecap="round" transform="translate(5,5)"/>
+      <path d="M-30,34 C110,14 300,14 480,4" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <text x="652" y="286" text-anchor="middle" font-family="'Brush Script MT', 'Snell Roundhand', cursive" font-style="italic" font-size="46" fill="#ffffff">Ooh... Crunch Every Time</text>
+    <text x="600" y="352" text-anchor="middle" font-family="'Avenir Next Condensed', 'Helvetica Neue', 'Arial Narrow', sans-serif" font-weight="700" font-size="50" letter-spacing="2" fill="#ffffff">FRIED CHICKEN  |  BURGERS  |  WINGS</text>
+  </g>
+</svg>

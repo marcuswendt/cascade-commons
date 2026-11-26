@@ -1,0 +1,3076 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Human First · opener 7 heads v4 layers",
+    "created": "2026-11-25T11:00:00Z"
+  },
+  "editor": {
+    "id": "heads-v4",
+    "title": "Heads v4 layers",
+    "outputs": [
+      {
+        "id": "w_curious",
+        "node": "w_curious",
+        "port": "image",
+        "label": "w_curious",
+        "format": "png",
+        "view": true
+      },
+      {
+        "id": "w_excited",
+        "node": "w_excited",
+        "port": "image",
+        "label": "w_excited",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "w_hopeful",
+        "node": "w_hopeful",
+        "port": "image",
+        "label": "w_hopeful",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "w_unsure",
+        "node": "w_unsure",
+        "port": "image",
+        "label": "w_unsure",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "w_tired",
+        "node": "w_tired",
+        "port": "image",
+        "label": "w_tired",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "w_over",
+        "node": "w_over",
+        "port": "image",
+        "label": "w_over",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "w_all",
+        "node": "w_all",
+        "port": "image",
+        "label": "w_all",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "w_year",
+        "node": "w_year",
+        "port": "image",
+        "label": "w_year",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "p00",
+        "node": "p00",
+        "port": "image",
+        "label": "p00",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "p01",
+        "node": "p01",
+        "port": "image",
+        "label": "p01",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "p02",
+        "node": "p02",
+        "port": "image",
+        "label": "p02",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "p03",
+        "node": "p03",
+        "port": "image",
+        "label": "p03",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "p04",
+        "node": "p04",
+        "port": "image",
+        "label": "p04",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "p05",
+        "node": "p05",
+        "port": "image",
+        "label": "p05",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "p06",
+        "node": "p06",
+        "port": "image",
+        "label": "p06",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "p07",
+        "node": "p07",
+        "port": "image",
+        "label": "p07",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "p08",
+        "node": "p08",
+        "port": "image",
+        "label": "p08",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "p09",
+        "node": "p09",
+        "port": "image",
+        "label": "p09",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "p10",
+        "node": "p10",
+        "port": "image",
+        "label": "p10",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "p11",
+        "node": "p11",
+        "port": "image",
+        "label": "p11",
+        "format": "png",
+        "view": false
+      },
+      {
+        "id": "phero",
+        "node": "phero",
+        "port": "image",
+        "label": "phero",
+        "format": "png",
+        "view": false
+      }
+    ]
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [
+        40,
+        960
+      ],
+      "content": "Opener 7 v4 layers. w_*: one word each, white Helvetica Now Display on a soft blurred shadow, transparent. p00-p11: silver plotter contour per head, transparent, plotting in over 30 frames ($F). Composited and timed in work/cut_v4.py."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "w_curious_sh",
+      "module": "cascade.image.Text",
+      "position": [
+        40,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "Curious"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0,
+            0,
+            0,
+            0.7
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_curious_blur",
+      "module": "cascade.image.Blur",
+      "position": [
+        40,
+        200
+      ],
+      "props": {
+        "method": {
+          "value": "gaussian"
+        },
+        "radius": {
+          "value": 22
+        }
+      }
+    },
+    {
+      "id": "w_curious_ink",
+      "module": "cascade.image.Text",
+      "position": [
+        160,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "Curious"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0.91,
+            0.92,
+            0.93,
+            1
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_curious",
+      "module": "cascade.image.Composite",
+      "position": [
+        40,
+        360
+      ],
+      "props": {
+        "blendMode": {
+          "value": "normal"
+        },
+        "fitMode": {
+          "value": "native"
+        }
+      }
+    },
+    {
+      "id": "w_excited_sh",
+      "module": "cascade.image.Text",
+      "position": [
+        300,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "Excited"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0,
+            0,
+            0,
+            0.7
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_excited_blur",
+      "module": "cascade.image.Blur",
+      "position": [
+        300,
+        200
+      ],
+      "props": {
+        "method": {
+          "value": "gaussian"
+        },
+        "radius": {
+          "value": 22
+        }
+      }
+    },
+    {
+      "id": "w_excited_ink",
+      "module": "cascade.image.Text",
+      "position": [
+        420,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "Excited"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0.91,
+            0.92,
+            0.93,
+            1
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_excited",
+      "module": "cascade.image.Composite",
+      "position": [
+        300,
+        360
+      ],
+      "props": {
+        "blendMode": {
+          "value": "normal"
+        },
+        "fitMode": {
+          "value": "native"
+        }
+      }
+    },
+    {
+      "id": "w_hopeful_sh",
+      "module": "cascade.image.Text",
+      "position": [
+        560,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "Hopeful"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0,
+            0,
+            0,
+            0.7
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_hopeful_blur",
+      "module": "cascade.image.Blur",
+      "position": [
+        560,
+        200
+      ],
+      "props": {
+        "method": {
+          "value": "gaussian"
+        },
+        "radius": {
+          "value": 22
+        }
+      }
+    },
+    {
+      "id": "w_hopeful_ink",
+      "module": "cascade.image.Text",
+      "position": [
+        680,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "Hopeful"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0.91,
+            0.92,
+            0.93,
+            1
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_hopeful",
+      "module": "cascade.image.Composite",
+      "position": [
+        560,
+        360
+      ],
+      "props": {
+        "blendMode": {
+          "value": "normal"
+        },
+        "fitMode": {
+          "value": "native"
+        }
+      }
+    },
+    {
+      "id": "w_unsure_sh",
+      "module": "cascade.image.Text",
+      "position": [
+        820,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "Unsure"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0,
+            0,
+            0,
+            0.7
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_unsure_blur",
+      "module": "cascade.image.Blur",
+      "position": [
+        820,
+        200
+      ],
+      "props": {
+        "method": {
+          "value": "gaussian"
+        },
+        "radius": {
+          "value": 22
+        }
+      }
+    },
+    {
+      "id": "w_unsure_ink",
+      "module": "cascade.image.Text",
+      "position": [
+        940,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "Unsure"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0.91,
+            0.92,
+            0.93,
+            1
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_unsure",
+      "module": "cascade.image.Composite",
+      "position": [
+        820,
+        360
+      ],
+      "props": {
+        "blendMode": {
+          "value": "normal"
+        },
+        "fitMode": {
+          "value": "native"
+        }
+      }
+    },
+    {
+      "id": "w_tired_sh",
+      "module": "cascade.image.Text",
+      "position": [
+        1080,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "Tired"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0,
+            0,
+            0,
+            0.7
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_tired_blur",
+      "module": "cascade.image.Blur",
+      "position": [
+        1080,
+        200
+      ],
+      "props": {
+        "method": {
+          "value": "gaussian"
+        },
+        "radius": {
+          "value": 22
+        }
+      }
+    },
+    {
+      "id": "w_tired_ink",
+      "module": "cascade.image.Text",
+      "position": [
+        1200,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "Tired"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0.91,
+            0.92,
+            0.93,
+            1
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_tired",
+      "module": "cascade.image.Composite",
+      "position": [
+        1080,
+        360
+      ],
+      "props": {
+        "blendMode": {
+          "value": "normal"
+        },
+        "fitMode": {
+          "value": "native"
+        }
+      }
+    },
+    {
+      "id": "w_over_sh",
+      "module": "cascade.image.Text",
+      "position": [
+        1340,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "Overwhelmed"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0,
+            0,
+            0,
+            0.7
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_over_blur",
+      "module": "cascade.image.Blur",
+      "position": [
+        1340,
+        200
+      ],
+      "props": {
+        "method": {
+          "value": "gaussian"
+        },
+        "radius": {
+          "value": 22
+        }
+      }
+    },
+    {
+      "id": "w_over_ink",
+      "module": "cascade.image.Text",
+      "position": [
+        1460,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "Overwhelmed"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0.91,
+            0.92,
+            0.93,
+            1
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_over",
+      "module": "cascade.image.Composite",
+      "position": [
+        1340,
+        360
+      ],
+      "props": {
+        "blendMode": {
+          "value": "normal"
+        },
+        "fitMode": {
+          "value": "native"
+        }
+      }
+    },
+    {
+      "id": "w_all_sh",
+      "module": "cascade.image.Text",
+      "position": [
+        1600,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "All of us"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0,
+            0,
+            0,
+            0.7
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_all_blur",
+      "module": "cascade.image.Blur",
+      "position": [
+        1600,
+        200
+      ],
+      "props": {
+        "method": {
+          "value": "gaussian"
+        },
+        "radius": {
+          "value": 22
+        }
+      }
+    },
+    {
+      "id": "w_all_ink",
+      "module": "cascade.image.Text",
+      "position": [
+        1720,
+        40
+      ],
+      "props": {
+        "text": {
+          "value": "All of us"
+        },
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0.91,
+            0.92,
+            0.93,
+            1
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_all",
+      "module": "cascade.image.Composite",
+      "position": [
+        1600,
+        360
+      ],
+      "props": {
+        "blendMode": {
+          "value": "normal"
+        },
+        "fitMode": {
+          "value": "native"
+        }
+      }
+    },
+    {
+      "id": "w_year_sh",
+      "module": "cascade.image.Text",
+      "position": [
+        1860,
+        40
+      ],
+      "props": {
+        "text": "Making sense of it",
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0,
+            0,
+            0,
+            0.7
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_year_blur",
+      "module": "cascade.image.Blur",
+      "position": [
+        1860,
+        200
+      ],
+      "props": {
+        "method": {
+          "value": "gaussian"
+        },
+        "radius": {
+          "value": 22
+        }
+      }
+    },
+    {
+      "id": "w_year_ink",
+      "module": "cascade.image.Text",
+      "position": [
+        1980,
+        40
+      ],
+      "props": {
+        "text": "Making sense of it",
+        "font": {
+          "value": "assets/void-opener/HelveticaNowDisplayMedium.otf"
+        },
+        "fontSize": {
+          "value": 64
+        },
+        "resolution": {
+          "value": [
+            1080,
+            1350
+          ]
+        },
+        "letterSpacing": {
+          "value": 0
+        },
+        "color": {
+          "value": [
+            0.91,
+            0.92,
+            0.93,
+            1
+          ]
+        },
+        "offset": {
+          "value": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "w_year",
+      "module": "cascade.image.Composite",
+      "position": [
+        1860,
+        360
+      ],
+      "props": {
+        "blendMode": {
+          "value": "normal"
+        },
+        "fitMode": {
+          "value": "native"
+        }
+      }
+    },
+    {
+      "id": "p00_src",
+      "module": "cascade.image.Image",
+      "position": [
+        40,
+        600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h00.png"
+        }
+      }
+    },
+    {
+      "id": "p00",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        40,
+        760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.22
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p01_src",
+      "module": "cascade.image.Image",
+      "position": [
+        300,
+        600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h01.png"
+        }
+      }
+    },
+    {
+      "id": "p01",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        300,
+        760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.22
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p02_src",
+      "module": "cascade.image.Image",
+      "position": [
+        560,
+        600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h02.png"
+        }
+      }
+    },
+    {
+      "id": "p02",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        560,
+        760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.42
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p03_src",
+      "module": "cascade.image.Image",
+      "position": [
+        820,
+        600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h03.png"
+        }
+      }
+    },
+    {
+      "id": "p03",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        820,
+        760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.42
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p04_src",
+      "module": "cascade.image.Image",
+      "position": [
+        1080,
+        600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h04.png"
+        }
+      }
+    },
+    {
+      "id": "p04",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        1080,
+        760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.22
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p05_src",
+      "module": "cascade.image.Image",
+      "position": [
+        1340,
+        600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h05.png"
+        }
+      }
+    },
+    {
+      "id": "p05",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        1340,
+        760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.42
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p06_src",
+      "module": "cascade.image.Image",
+      "position": [
+        1600,
+        600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h06.png"
+        }
+      }
+    },
+    {
+      "id": "p06",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        1600,
+        760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.42
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p07_src",
+      "module": "cascade.image.Image",
+      "position": [
+        1860,
+        600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h07.png"
+        }
+      }
+    },
+    {
+      "id": "p07",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        1860,
+        760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.42
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p08_src",
+      "module": "cascade.image.Image",
+      "position": [
+        2120,
+        600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h08.png"
+        }
+      }
+    },
+    {
+      "id": "p08",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        2120,
+        760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.42
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p09_src",
+      "module": "cascade.image.Image",
+      "position": [
+        2380,
+        600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h09.png"
+        }
+      }
+    },
+    {
+      "id": "p09",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        2380,
+        760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.42
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p10_src",
+      "module": "cascade.image.Image",
+      "position": [
+        2640,
+        600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h10.png"
+        }
+      }
+    },
+    {
+      "id": "p10",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        2640,
+        760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.42
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p11_src",
+      "module": "cascade.image.Image",
+      "position": [
+        2900,
+        600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h11.png"
+        }
+      }
+    },
+    {
+      "id": "p11",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        2900,
+        760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.42
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "phero_src",
+      "module": "cascade.image.Image",
+      "position": [
+        3160,
+        600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h04.png"
+        }
+      }
+    },
+    {
+      "id": "phero",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        3160,
+        760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.22
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 40
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "card_title",
+      "module": "cascade.image.Text",
+      "position": [
+        3420,
+        40
+      ],
+      "source": "stdlib",
+      "comment": "v7 end card 1, matched to the sky opener's end (no punctuation)",
+      "props": {
+        "text": "Human First\nVolume 1",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 56,
+        "color": [
+          0.91,
+          0.92,
+          0.93,
+          1
+        ],
+        "backgroundColor": [
+          0.05,
+          0.05,
+          0.047,
+          1
+        ],
+        "resolution": [
+          1080,
+          1350
+        ],
+        "lineHeight": 1.25
+      }
+    },
+    {
+      "id": "card_pre",
+      "module": "cascade.image.Text",
+      "position": [
+        3680,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "text": "Coming December\nPre-order now",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 56,
+        "color": [
+          0.91,
+          0.92,
+          0.93,
+          1
+        ],
+        "backgroundColor": [
+          0.05,
+          0.05,
+          0.047,
+          1
+        ],
+        "resolution": [
+          1080,
+          1350
+        ],
+        "lineHeight": 1.25
+      }
+    },
+    {
+      "id": "card_site",
+      "module": "cascade.image.Text",
+      "position": [
+        3940,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "text": "www.new-conditions.io",
+        "font": "assets/void-opener/HelveticaNowDisplay.otf",
+        "fontSize": 26,
+        "color": [
+          0.6,
+          0.6,
+          0.6,
+          1
+        ],
+        "resolution": [
+          1080,
+          1350
+        ],
+        "offset": [
+          0,
+          100
+        ]
+      }
+    },
+    {
+      "id": "card_end",
+      "module": "cascade.image.Composite",
+      "position": [
+        3680,
+        200
+      ],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal",
+        "fitMode": "native"
+      }
+    },
+    {
+      "id": "p12_src",
+      "module": "cascade.image.Image",
+      "position": [
+        2440,
+        1600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h12.png"
+        }
+      }
+    },
+    {
+      "id": "p12",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        2440,
+        1760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.22
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p13_src",
+      "module": "cascade.image.Image",
+      "position": [
+        2640,
+        1600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h13.png"
+        }
+      }
+    },
+    {
+      "id": "p13",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        2640,
+        1760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.22
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p14_src",
+      "module": "cascade.image.Image",
+      "position": [
+        2840,
+        1600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h14.png"
+        }
+      }
+    },
+    {
+      "id": "p14",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        2840,
+        1760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.22
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p15_src",
+      "module": "cascade.image.Image",
+      "position": [
+        3040,
+        1600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h15.png"
+        }
+      }
+    },
+    {
+      "id": "p15",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        3040,
+        1760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.22
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p16_src",
+      "module": "cascade.image.Image",
+      "position": [
+        3240,
+        1600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h16.png"
+        }
+      }
+    },
+    {
+      "id": "p16",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        3240,
+        1760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.22
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p17_src",
+      "module": "cascade.image.Image",
+      "position": [
+        3440,
+        1600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h17.png"
+        }
+      }
+    },
+    {
+      "id": "p17",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        3440,
+        1760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.22
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p18_src",
+      "module": "cascade.image.Image",
+      "position": [
+        3640,
+        1600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h18.png"
+        }
+      }
+    },
+    {
+      "id": "p18",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        3640,
+        1760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.22
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p19_src",
+      "module": "cascade.image.Image",
+      "position": [
+        3840,
+        1600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h19.png"
+        }
+      }
+    },
+    {
+      "id": "p19",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        3840,
+        1760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.22
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    },
+    {
+      "id": "p20_src",
+      "module": "cascade.image.Image",
+      "position": [
+        4040,
+        1600
+      ],
+      "props": {
+        "file": {
+          "value": "renders/heads-cut/_src/h20.png"
+        }
+      }
+    },
+    {
+      "id": "p20",
+      "module": "project.plotter",
+      "source": "project",
+      "position": [
+        4040,
+        1760
+      ],
+      "props": {
+        "mode": {
+          "value": "outline"
+        },
+        "outlineDetail": {
+          "value": 1
+        },
+        "outlineWeight": {
+          "value": 2.6
+        },
+        "pixelSize": {
+          "value": 18
+        },
+        "ink": {
+          "value": "#e9e9e7"
+        },
+        "pixelThreshold": {
+          "value": 0.22
+        },
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "start": {
+          "value": 0
+        },
+        "duration": {
+          "value": 12
+        },
+        "direction": {
+          "value": "centre-out"
+        },
+        "easing": {
+          "value": "out"
+        }
+      }
+    }
+  ],
+  "connections": [
+    [
+      [
+        "w_curious_sh",
+        0,
+        "image"
+      ],
+      [
+        "w_curious_blur",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "w_curious_blur",
+        0,
+        "image"
+      ],
+      [
+        "w_curious",
+        0,
+        "image1"
+      ]
+    ],
+    [
+      [
+        "w_curious_ink",
+        0,
+        "image"
+      ],
+      [
+        "w_curious",
+        0,
+        "image2"
+      ]
+    ],
+    [
+      [
+        "w_excited_sh",
+        0,
+        "image"
+      ],
+      [
+        "w_excited_blur",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "w_excited_blur",
+        0,
+        "image"
+      ],
+      [
+        "w_excited",
+        0,
+        "image1"
+      ]
+    ],
+    [
+      [
+        "w_excited_ink",
+        0,
+        "image"
+      ],
+      [
+        "w_excited",
+        0,
+        "image2"
+      ]
+    ],
+    [
+      [
+        "w_hopeful_sh",
+        0,
+        "image"
+      ],
+      [
+        "w_hopeful_blur",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "w_hopeful_blur",
+        0,
+        "image"
+      ],
+      [
+        "w_hopeful",
+        0,
+        "image1"
+      ]
+    ],
+    [
+      [
+        "w_hopeful_ink",
+        0,
+        "image"
+      ],
+      [
+        "w_hopeful",
+        0,
+        "image2"
+      ]
+    ],
+    [
+      [
+        "w_unsure_sh",
+        0,
+        "image"
+      ],
+      [
+        "w_unsure_blur",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "w_unsure_blur",
+        0,
+        "image"
+      ],
+      [
+        "w_unsure",
+        0,
+        "image1"
+      ]
+    ],
+    [
+      [
+        "w_unsure_ink",
+        0,
+        "image"
+      ],
+      [
+        "w_unsure",
+        0,
+        "image2"
+      ]
+    ],
+    [
+      [
+        "w_tired_sh",
+        0,
+        "image"
+      ],
+      [
+        "w_tired_blur",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "w_tired_blur",
+        0,
+        "image"
+      ],
+      [
+        "w_tired",
+        0,
+        "image1"
+      ]
+    ],
+    [
+      [
+        "w_tired_ink",
+        0,
+        "image"
+      ],
+      [
+        "w_tired",
+        0,
+        "image2"
+      ]
+    ],
+    [
+      [
+        "w_over_sh",
+        0,
+        "image"
+      ],
+      [
+        "w_over_blur",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "w_over_blur",
+        0,
+        "image"
+      ],
+      [
+        "w_over",
+        0,
+        "image1"
+      ]
+    ],
+    [
+      [
+        "w_over_ink",
+        0,
+        "image"
+      ],
+      [
+        "w_over",
+        0,
+        "image2"
+      ]
+    ],
+    [
+      [
+        "w_all_sh",
+        0,
+        "image"
+      ],
+      [
+        "w_all_blur",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "w_all_blur",
+        0,
+        "image"
+      ],
+      [
+        "w_all",
+        0,
+        "image1"
+      ]
+    ],
+    [
+      [
+        "w_all_ink",
+        0,
+        "image"
+      ],
+      [
+        "w_all",
+        0,
+        "image2"
+      ]
+    ],
+    [
+      [
+        "w_year_sh",
+        0,
+        "image"
+      ],
+      [
+        "w_year_blur",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "w_year_blur",
+        0,
+        "image"
+      ],
+      [
+        "w_year",
+        0,
+        "image1"
+      ]
+    ],
+    [
+      [
+        "w_year_ink",
+        0,
+        "image"
+      ],
+      [
+        "w_year",
+        0,
+        "image2"
+      ]
+    ],
+    [
+      [
+        "p00_src",
+        0,
+        "image"
+      ],
+      [
+        "p00",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p01_src",
+        0,
+        "image"
+      ],
+      [
+        "p01",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p02_src",
+        0,
+        "image"
+      ],
+      [
+        "p02",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p03_src",
+        0,
+        "image"
+      ],
+      [
+        "p03",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p04_src",
+        0,
+        "image"
+      ],
+      [
+        "p04",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p05_src",
+        0,
+        "image"
+      ],
+      [
+        "p05",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p06_src",
+        0,
+        "image"
+      ],
+      [
+        "p06",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p07_src",
+        0,
+        "image"
+      ],
+      [
+        "p07",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p08_src",
+        0,
+        "image"
+      ],
+      [
+        "p08",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p09_src",
+        0,
+        "image"
+      ],
+      [
+        "p09",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p10_src",
+        0,
+        "image"
+      ],
+      [
+        "p10",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p11_src",
+        0,
+        "image"
+      ],
+      [
+        "p11",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "phero_src",
+        0,
+        "image"
+      ],
+      [
+        "phero",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "card_pre",
+        0,
+        "image"
+      ],
+      [
+        "card_end",
+        0,
+        "image1"
+      ]
+    ],
+    [
+      [
+        "card_site",
+        0,
+        "image"
+      ],
+      [
+        "card_end",
+        1,
+        "image2"
+      ]
+    ],
+    [
+      [
+        "p12_src",
+        0,
+        "image"
+      ],
+      [
+        "p12",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p13_src",
+        0,
+        "image"
+      ],
+      [
+        "p13",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p14_src",
+        0,
+        "image"
+      ],
+      [
+        "p14",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p15_src",
+        0,
+        "image"
+      ],
+      [
+        "p15",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p16_src",
+        0,
+        "image"
+      ],
+      [
+        "p16",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p17_src",
+        0,
+        "image"
+      ],
+      [
+        "p17",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p18_src",
+        0,
+        "image"
+      ],
+      [
+        "p18",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p19_src",
+        0,
+        "image"
+      ],
+      [
+        "p19",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p20_src",
+        0,
+        "image"
+      ],
+      [
+        "p20",
+        0,
+        "image"
+      ]
+    ]
+  ]
+}

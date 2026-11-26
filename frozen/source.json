@@ -1,0 +1,27 @@
+{
+  "format": "cascade.frozen",
+  "version": 1,
+  "node": "source",
+  "output": "image",
+  "fields": [
+    "path",
+    "size",
+    "channels",
+    "depth",
+    "space"
+  ],
+  "value": {
+    "path": "frozen/source/source.png",
+    "size": [
+      960,
+      1200
+    ],
+    "channels": "rgba",
+    "depth": "u8",
+    "space": "srgb"
+  },
+  "files": [
+    "frozen/source/source.png"
+  ],
+  "frozenAt": "2026-11-06T23:31:55.817Z"
+}

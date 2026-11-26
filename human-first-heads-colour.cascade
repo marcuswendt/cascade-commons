@@ -1,0 +1,129 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Human First · opener 7 heads, colour additions"
+  },
+  "nodes": [
+    {
+      "id": "c01",
+      "module": "project.nano-banana",
+      "position": [40, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "prompt": "A new carved stone head in exactly the same series and photographic style as the reference images: a flat, frontal, simplified archaic face carved in low relief into a block of stone, museum studio photograph, straight-on, soft top light, plain light grey seamless background, whole object in frame with ground around it, 4:5. This one is carved from deep lapis lazuli blue stone with fine gold pyrite flecks; wide round eyes and raised brows, mouth a small open O: curious. No text, no people, no frame.",
+        "references": "renders/heads-cut/_src/h06.png,renders/heads-cut/_src/h04.png",
+        "out": "renders/heads-colour/c01.png",
+        "aspect": "4:5",
+        "size": "2K",
+        "by": "C-OPENER-SHUTTER-EDIT-HEADS"
+      }
+    },
+    {
+      "id": "c02",
+      "module": "project.nano-banana",
+      "position": [300, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "prompt": "A new carved stone head in exactly the same series and photographic style as the reference images: a flat, frontal, simplified archaic face carved in low relief into a block of stone, museum studio photograph, straight-on, soft top light, plain light grey seamless background, whole object in frame with ground around it, 4:5. This one is weathered sandstone with the face painted in bright ochre yellow mineral pigment, eyes inlaid in white shell; a wide carved grin with the cheeks pushed up: excited. No text, no people, no frame.",
+        "references": "renders/heads-cut/_src/h06.png,renders/heads-cut/_src/h02.png",
+        "out": "renders/heads-colour/c02.png",
+        "aspect": "4:5",
+        "size": "2K",
+        "by": "C-OPENER-SHUTTER-EDIT-HEADS"
+      }
+    },
+    {
+      "id": "c03",
+      "module": "project.nano-banana",
+      "position": [560, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "prompt": "A new carved stone head in exactly the same series and photographic style as the reference images: a flat, frontal, simplified archaic face carved in low relief into a block of stone, museum studio photograph, straight-on, soft top light, plain light grey seamless background, whole object in frame with ground around it, 4:5. This one is polished green malachite with banded light and dark green rings; eyes looking slightly upward, a soft closed smile: hopeful. No text, no people, no frame.",
+        "references": "renders/heads-cut/_src/h04.png,renders/heads-cut/_src/h05.png",
+        "out": "renders/heads-colour/c03.png",
+        "aspect": "4:5",
+        "size": "2K",
+        "by": "C-OPENER-SHUTTER-EDIT-HEADS"
+      }
+    },
+    {
+      "id": "c04",
+      "module": "project.nano-banana",
+      "position": [820, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "prompt": "A new carved stone head in exactly the same series and photographic style as the reference images: a flat, frontal, simplified archaic face carved in low relief into a block of stone, museum studio photograph, straight-on, soft top light, plain light grey seamless background, whole object in frame with ground around it, 4:5. This one is pale pink rose quartz with a cobalt blue painted band across the eyes; one brow raised, mouth a crooked flat line pulled to one side: unsure. No text, no people, no frame.",
+        "references": "renders/heads-cut/_src/h06.png,renders/heads-cut/_src/h07.png",
+        "out": "renders/heads-colour/c04.png",
+        "aspect": "4:5",
+        "size": "2K",
+        "by": "C-OPENER-SHUTTER-EDIT-HEADS"
+      }
+    },
+    {
+      "id": "c05",
+      "module": "project.nano-banana",
+      "position": [1080, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "prompt": "A new carved stone head in exactly the same series and photographic style as the reference images: a flat, frontal, simplified archaic face carved in low relief into a block of stone, museum studio photograph, straight-on, soft top light, plain light grey seamless background, whole object in frame with ground around it, 4:5. This one is terracotta orange-red fired clay stone with traces of white lime paint; heavy drooping half-closed eyelids, long downturned mouth: tired. No text, no people, no frame.",
+        "references": "renders/heads-cut/_src/h05.png,renders/heads-cut/_src/h00.png",
+        "out": "renders/heads-colour/c05.png",
+        "aspect": "4:5",
+        "size": "2K",
+        "by": "C-OPENER-SHUTTER-EDIT-HEADS"
+      }
+    },
+    {
+      "id": "c06",
+      "module": "project.nano-banana",
+      "position": [1340, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "prompt": "A new carved stone head in exactly the same series and photographic style as the reference images: a flat, frontal, simplified archaic face carved in low relief into a block of stone, museum studio photograph, straight-on, soft top light, plain light grey seamless background, whole object in frame with ground around it, 4:5. This one is black obsidian with an iridescent oil-slick sheen of violet, teal and gold across its surface; wide staring eyes, mouth wide open: overwhelmed. No text, no people, no frame.",
+        "references": "renders/heads-cut/_src/h01.png,renders/heads-cut/_src/h08.png",
+        "out": "renders/heads-colour/c06.png",
+        "aspect": "4:5",
+        "size": "2K",
+        "by": "C-OPENER-SHUTTER-EDIT-HEADS"
+      }
+    },
+    {
+      "id": "c07",
+      "module": "project.nano-banana",
+      "position": [1600, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "prompt": "A new carved stone head in exactly the same series and photographic style as the reference images: a flat, frontal, simplified archaic face carved in low relief into a block of stone, museum studio photograph, straight-on, soft top light, plain light grey seamless background, whole object in frame with ground around it, 4:5. This one is pale turquoise-blue stone with darker veins, the eyes and mouth inlaid with red coral; eyes squeezed into happy crescents, laughing open mouth: amused. No text, no people, no frame.",
+        "references": "renders/heads-cut/_src/h06.png,renders/heads-cut/_src/h03.png",
+        "out": "renders/heads-colour/c07.png",
+        "aspect": "4:5",
+        "size": "2K",
+        "by": "C-OPENER-SHUTTER-EDIT-HEADS"
+      }
+    },
+    {
+      "id": "c08",
+      "module": "project.nano-banana",
+      "position": [1860, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "prompt": "A new carved stone head in exactly the same series and photographic style as the reference images: a flat, frontal, simplified archaic face carved in low relief into a block of stone, museum studio photograph, straight-on, soft top light, plain light grey seamless background, whole object in frame with ground around it, 4:5. This one is creamy white marble with the whole face painted in a faded cobalt blue mineral pigment and black outlined eyes; brows pulled together, eyes narrowed, mouth pressed tight: tense, stressed. No text, no people, no frame.",
+        "references": "renders/heads-cut/_src/h06.png,renders/heads-cut/_src/h11.png",
+        "out": "renders/heads-colour/c08.png",
+        "aspect": "4:5",
+        "size": "2K",
+        "by": "C-OPENER-SHUTTER-EDIT-HEADS"
+      }
+    }
+  ],
+  "connections": []
+}

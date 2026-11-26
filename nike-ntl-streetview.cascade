@@ -1,0 +1,63 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL · Street View walk, Mare Street (Hackney Central to Bethnal Green)"
+  },
+  "nodes": [
+    {
+      "id": "route",
+      "module": "project.streetview-route",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "Mare Street south from Hackney Central, on along Cambridge Heath Road to Bethnal Green. One Routes call, cached.",
+      "props": {
+        "from": "51.5459,-0.0554",
+        "via": "51.5395,-0.0567",
+        "to": "51.5272,-0.0552",
+        "mode": "walking",
+        "spacing": 10
+      }
+    },
+    {
+      "id": "panos",
+      "module": "project.streetview-panos",
+      "position": [300, 40],
+      "source": "project",
+      "comment": "Free metadata per sample, unique panoramas by pano_id",
+      "props": {
+        "radius": 20,
+        "minDate": "2022"
+      }
+    },
+    {
+      "id": "shots",
+      "module": "project.streetview-shots",
+      "position": [560, 40],
+      "source": "project",
+      "comment": "Both sides, perpendicular to the road, fov 30 and 60, pitch 8, 640x640",
+      "props": {
+        "side": "both",
+        "fovs": "30, 60",
+        "pitch": 8,
+        "size": "640x640"
+      }
+    },
+    {
+      "id": "fetch",
+      "module": "project.streetview-fetch",
+      "position": [820, 40],
+      "source": "project",
+      "comment": "Paid. Off until go; cook with go off to see the request count first",
+      "props": {
+        "out": "renders/streetview/mare-street",
+        "maxImages": 1500,
+        "label": "Mare Street, Hackney Central to Bethnal Green"
+      }
+    }
+  ],
+  "connections": [
+     [["route", 0, "samples"], ["panos", 0, "samples"]],
+     [["panos", 0, "panos"], ["shots", 0, "panos"]],
+     [["shots", 0, "shots"], ["fetch", 0, "shots"]]
+  ]
+}

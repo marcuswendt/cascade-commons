@@ -1,0 +1,159 @@
+{
+ "version": 1,
+ "layout": {
+  "grid": {
+   "root": {
+    "type": "branch",
+    "data": [
+     {
+      "type": "branch",
+      "data": [
+       {
+        "type": "leaf",
+        "data": {
+         "views": [
+          "graph-main"
+         ],
+         "activeView": "graph-main",
+         "id": "group-graph"
+        },
+        "size": 749
+       },
+       {
+        "type": "leaf",
+        "data": {
+         "views": [
+          "timeline-main"
+         ],
+         "activeView": "timeline-main",
+         "id": "group-timeline"
+        },
+        "size": 218
+       }
+      ],
+      "size": 850
+     },
+     {
+      "type": "branch",
+      "data": [
+       {
+        "type": "leaf",
+        "data": {
+         "views": [
+          "viewer-main"
+         ],
+         "activeView": "viewer-main",
+         "id": "group-viewer"
+        },
+        "size": 725
+       },
+       {
+        "type": "leaf",
+        "data": {
+         "views": [
+          "log-main",
+          "agent-main"
+         ],
+         "activeView": "log-main",
+         "id": "group-log"
+        },
+        "size": 242
+       }
+      ],
+      "size": 425
+     },
+     {
+      "type": "leaf",
+      "data": {
+       "views": [
+        "inspector-main",
+        "definition-main"
+       ],
+       "activeView": "inspector-main",
+       "id": "group-inspector"
+      },
+      "size": 425
+     }
+    ],
+    "size": 967
+   },
+   "width": 1700,
+   "height": 967,
+   "orientation": "HORIZONTAL"
+  },
+  "panels": {
+   "graph-main": {
+    "id": "graph-main",
+    "contentComponent": "graph",
+    "params": {
+     "id": "graph-main",
+     "type": "graph",
+     "title": "Graph"
+    },
+    "title": "Graph"
+   },
+   "timeline-main": {
+    "id": "timeline-main",
+    "contentComponent": "timeline",
+    "params": {
+     "id": "timeline-main",
+     "type": "timeline",
+     "title": "Timeline"
+    },
+    "title": "Timeline"
+   },
+   "viewer-main": {
+    "id": "viewer-main",
+    "contentComponent": "viewer",
+    "params": {
+     "id": "viewer-main",
+     "type": "viewer",
+     "title": "Viewer"
+    },
+    "title": "Viewer · desk"
+   },
+   "log-main": {
+    "id": "log-main",
+    "contentComponent": "log",
+    "params": {
+     "id": "log-main",
+     "type": "log",
+     "title": "Log"
+    },
+    "title": "Log"
+   },
+   "agent-main": {
+    "id": "agent-main",
+    "contentComponent": "agent",
+    "params": {
+     "id": "agent-main",
+     "type": "agent",
+     "title": "Agent"
+    },
+    "title": "Agent"
+   },
+   "inspector-main": {
+    "id": "inspector-main",
+    "contentComponent": "inspector",
+    "params": {
+     "id": "inspector-main",
+     "type": "inspector",
+     "title": "Parameters"
+    },
+    "title": "Parameters: desk"
+   },
+   "definition-main": {
+    "id": "definition-main",
+    "contentComponent": "definition",
+    "params": {
+     "id": "definition-main",
+     "type": "definition",
+     "title": "Definition"
+    },
+    "title": "Definition: desk"
+   }
+  },
+  "activeGroup": "group-graph"
+ },
+ "savedAt": "2026-11-25T12:25:50.359Z"
+}

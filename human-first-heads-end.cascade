@@ -1,0 +1,64 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Human First · opener 7 heads, end cards (sky wording, transparent type over the heads' plot pattern)"
+  },
+  "nodes": [
+    {
+      "id": "e_title",
+      "module": "cascade.image.Text",
+      "position": [40, 40],
+      "source": "stdlib",
+      "props": {
+        "text": "Human First\nVol. 1",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 56,
+        "color": [0.91, 0.92, 0.93, 1],
+        "resolution": [1080, 1350],
+        "lineHeight": 1.25
+      }
+    },
+    {
+      "id": "e_pre_t",
+      "module": "cascade.image.Text",
+      "position": [300, 40],
+      "source": "stdlib",
+      "props": {
+        "text": "Coming December\nPre-order now.",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 56,
+        "color": [0.91, 0.92, 0.93, 1],
+        "resolution": [1080, 1350],
+        "lineHeight": 1.25
+      }
+    },
+    {
+      "id": "e_site",
+      "module": "cascade.image.Text",
+      "position": [560, 40],
+      "source": "stdlib",
+      "props": {
+        "text": "www.new-conditions.io",
+        "font": "assets/void-opener/HelveticaNowDisplay.otf",
+        "fontSize": 26,
+        "color": [0.6, 0.6, 0.6, 1],
+        "resolution": [1080, 1350],
+        "offset": [0, 100]
+      }
+    },
+    {
+      "id": "e_pre",
+      "module": "cascade.image.Composite",
+      "position": [300, 230],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal",
+        "fitMode": "native"
+      }
+    }
+  ],
+  "connections": [
+     [["e_pre_t", 0, "image"], ["e_pre", 0, "image1"]],
+     [["e_site", 0, "image"], ["e_pre", 1, "image2"]]
+  ]
+}

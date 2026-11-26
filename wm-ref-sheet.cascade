@@ -1,0 +1,21 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "wm-ref-sheet"
+  },
+  "nodes": [
+    {
+      "id": "refsheet",
+      "module": "project.video-contact-sheet",
+      "position": [40, 40],
+      "source": "project",
+      "props": {
+        "clips": "Sky volumes=assets/wm-ref/sky_volumes.mp4\nSlice of sky=assets/wm-ref/slice_of_sky.mp4",
+        "frames": 6,
+        "thumbWidth": 300,
+        "out": "renders/wm-ref/sheet.png"
+      }
+    }
+  ],
+  "connections": []
+}

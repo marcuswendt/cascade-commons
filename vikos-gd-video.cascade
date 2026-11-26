@@ -1,0 +1,46 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Vikos gradient-domain video round 1"
+  },
+  "nodes": [
+    {
+      "id": "gd-gentle",
+      "module": "project.gradient-domain",
+      "position": [40, 40],
+      "source": "project",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/video-round1/veo31-gentle.mp4",
+        "out": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/gd-video-round1/vikos-gd-gentle.mp4",
+        "framesDir": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/gd-video-round1/frames"
+      }
+    },
+    {
+      "id": "gd-lightonly-2s",
+      "module": "project.gradient-domain",
+      "position": [40, 300],
+      "source": "project",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/video-round1/veo31-light-only.mp4",
+        "out": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/gd-video-round1/vikos-gd-lightonly-2s.mp4",
+        "framesDir": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/gd-video-round1/frames-lightonly-2s",
+        "t0": 0,
+        "t1": 2
+      }
+    }
+    ,
+    {
+      "id": "gd-long",
+      "module": "project.gradient-domain",
+      "position": [40, 560],
+      "source": "project",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/video-round2/veo-gentle-long.mp4",
+        "out": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/gd-video-round2/vikos-gd-long.mp4",
+        "framesDir": "/Users/marcus/.field-io/cairn/agents/MW-CLOUD-OBSERVATORY/work/gd-long-frames",
+        "width": 640
+      }
+    }
+  ],
+  "connections": []
+}

@@ -1,0 +1,100 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "New Conditions · Make-ready",
+    "created": "2026-11-06T12:00:00Z"
+  },
+  "editor": {
+    "id": "page-nc-makeready",
+    "outputs": [
+      {
+        "id": "frame",
+        "node": "press",
+        "port": "image",
+        "label": "Press run"
+      }
+    ],
+    "parameters": [
+      {
+        "id": "sequence",
+        "node": "press",
+        "param": "sequence",
+        "label": "Make-ready per sheet"
+      },
+      {
+        "id": "severity",
+        "node": "press",
+        "param": "severity",
+        "label": "Severity"
+      },
+      {
+        "id": "cell",
+        "node": "press",
+        "param": "cell",
+        "label": "Screen cell"
+      },
+      {
+        "id": "sheen",
+        "node": "press",
+        "param": "sheen",
+        "label": "Silver sheen"
+      },
+      {
+        "id": "labels",
+        "node": "press",
+        "param": "labels",
+        "label": "Captions"
+      }
+    ]
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [320, 40],
+      "content": "Motion direction 3 for the New Conditions Vol 1 page: the press run is the animation. Each of the 8 spreads slides onto the delivery pile, silver sweeps down it, then black. Make-ready sheets drift out of register, starve and flood by ink key, ghost and slur; the run pulls back in, drifts once, settles on the OK sheet; the pile reaches 68 pages, dithers away and the table rises. 4:5, 240-frame seamless loop at 24 fps. Preview: render 1-240 into renders/nc-makeready/preview, then encode with `video` (enabled on, then off again)."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "press",
+      "module": "project.nc-makeready",
+      "position": [40, 40],
+      "source": "project",
+      "props": {
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "video",
+      "module": "project.frames-to-video",
+      "position": [40, 220],
+      "source": "project",
+      "props": {
+        "enabled": false,
+        "frames": "renders/nc-makeready/preview/press.%04d.png",
+        "startNumber": 1,
+        "fps": 24,
+        "crf": 18,
+        "out": "renders/nc-makeready/nc-makeready-preview.mp4"
+      }
+    },
+    {
+      "id": "year",
+      "module": "project.nc-makeready-year",
+      "position": [360, 220],
+      "source": "project",
+      "props": {
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "width": 1080,
+        "height": 1350
+      }
+    }
+  ]
+}

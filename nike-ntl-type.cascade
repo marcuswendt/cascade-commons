@@ -1,0 +1,136 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL · Typography engine (GPU sketches)"
+  },
+  "nodes": [
+    {
+      "id": "inflated",
+      "module": "project.ntl-type",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "Inflated: puffed, glossy balloon type",
+      "props": {
+        "motion": "wave",
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "extruded",
+      "module": "project.ntl-type",
+      "position": [300, 40],
+      "source": "project",
+      "comment": "Extruded: built up, then blown apart along the sprint",
+      "props": {
+        "mode": "extruded",
+        "palette": 4,
+        "font": 1,
+        "depth": 0.45,
+        "burst": 0.5,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "energy",
+      "module": "project.ntl-type",
+      "position": [-220, 40],
+      "source": "project",
+      "comment": "Energy: light trails behind the letters, the bridge into Colour Flooding",
+      "props": {
+        "mode": "energy",
+        "palette": 1,
+        "font": 3,
+        "trail": 0.6,
+        "angle": 0,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "handmade",
+      "module": "project.ntl-type",
+      "position": [560, 40],
+      "source": "project",
+      "comment": "Handmade: London surfaces (tiles, poster, signwriter, chalk)",
+      "props": {
+        "mode": "handmade",
+        "palette": 2,
+        "motion": "stack",
+        "depth": 0.35,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "sheet",
+      "module": "cascade.image.ContactSheet",
+      "position": [40, 230],
+      "source": "stdlib",
+      "props": {
+        "columns": 6,
+        "gap": 8,
+        "background": [0.08, 0.08, 0.09, 1],
+        "labels": "Inflated\nExtruded\nEnergy\nHandmade\nChocolate\nTerry",
+        "labelColor": [0.9, 0.9, 0.9, 1],
+        "filename": "ntl-type-sheet.png"
+      }
+    },
+    {
+      "id": "chocolate",
+      "module": "project.ntl-type",
+      "position": [-480, 40],
+      "source": "project",
+      "comment": "Material: moulded chocolate letters tumbling in a dark studio (Vincent Schwenk reference, 16 Nov)",
+      "props": {
+        "mode": "material",
+        "motion": "tumble",
+        "font": 4,
+        "depth": 0.55,
+        "gloss": 0.8,
+        "seed": 7,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "terry",
+      "module": "project.ntl-type",
+      "position": [820, 40],
+      "source": "project",
+      "comment": "Material: terry-towel letters, soft and fuzzy",
+      "props": {
+        "mode": "material",
+        "material": "terry",
+        "motion": "tumble",
+        "palette": 1,
+        "font": 4,
+        "depth": 0.55,
+        "seed": 7,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    }
+  ],
+  "connections": [
+     [["inflated", 0, "image"], ["sheet", 0, "images"]],
+     [["extruded", 0, "image"], ["sheet", 0, "images"]],
+     [["energy", 0, "image"], ["sheet", 0, "images"]],
+     [["handmade", 0, "image"], ["sheet", 0, "images"]],
+     [["chocolate", 0, "image"], ["sheet", 0, "images"]],
+     [["terry", 0, "image"], ["sheet", 0, "images"]]
+  ]
+}

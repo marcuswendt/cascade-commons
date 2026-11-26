@@ -1,0 +1,610 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL · spatial GVC screen content (previs)"
+  },
+  "nodes": [
+    {
+      "id": "campaign-dusk",
+      "module": "cascade.image.Ramp",
+      "position": [40, 40],
+      "source": "stdlib",
+      "comment": "Campaign look: dusk sky over Oxford St, blended in OKLCH (sampled stops)",
+      "props": {
+        "type": "vertical",
+        "resolution": [1080, 1920],
+        "points": [
+          {
+            "position": 0,
+            "color": {
+              "r": 0.02,
+              "g": 0.0592,
+              "b": 0.171
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.1,
+            "color": {
+              "r": 0.1135,
+              "g": 0.0948,
+              "b": 0.3001
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.2,
+            "color": {
+              "r": 0.2411,
+              "g": 0.1167,
+              "b": 0.4163
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.3,
+            "color": {
+              "r": 0.3948,
+              "g": 0.1228,
+              "b": 0.5014
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.4,
+            "color": {
+              "r": 0.5854,
+              "g": 0.1609,
+              "b": 0.5018
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.5,
+            "color": {
+              "r": 0.7718,
+              "g": 0.2417,
+              "b": 0.4326
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.6,
+            "color": {
+              "r": 0.9216,
+              "g": 0.3658,
+              "b": 0.3161
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.7,
+            "color": {
+              "r": 0.9988,
+              "g": 0.5136,
+              "b": 0.2055
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.8,
+            "color": {
+              "r": 1,
+              "g": 0.6312,
+              "b": 0.2608
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.9,
+            "color": {
+              "r": 1,
+              "g": 0.7425,
+              "b": 0.3625
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 1,
+            "color": {
+              "r": 1,
+              "g": 0.847,
+              "b": 0.4888
+            },
+            "interpolation": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "campaign-grain",
+      "module": "cascade.image.Noise",
+      "position": [300, 40],
+      "source": "stdlib",
+      "props": {
+        "seed": 7,
+        "scale": 0.003,
+        "iterations": 5,
+        "resolution": [1080, 1920]
+      }
+    },
+    {
+      "id": "campaign-sky",
+      "module": "cascade.image.Composite",
+      "position": [40, 230],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "soft-light",
+        "opacity": 0.7
+      }
+    },
+    {
+      "id": "campaign-title",
+      "module": "cascade.image.Text",
+      "position": [300, 230],
+      "source": "stdlib",
+      "props": {
+        "text": "LIVE FROM\nLONDON",
+        "fontWeight": "900",
+        "fontSize": 150,
+        "lineHeight": 0.9,
+        "letterSpacing": -4,
+        "resolution": [1080, 1920],
+        "offset": [0, -380],
+        "font": "Arial Black, Helvetica Neue, sans-serif",
+        "backgroundColor": [0, 0, 0, 1]
+      }
+    },
+    {
+      "id": "campaign-titled",
+      "module": "cascade.image.Composite",
+      "position": [40, 420],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "screen"
+      }
+    },
+    {
+      "id": "campaign-live-data",
+      "module": "cascade.image.Text",
+      "position": [300, 420],
+      "source": "stdlib",
+      "comment": "Live data line: the GVC binds this to footfall, weather and time",
+      "props": {
+        "text": "OXFORD ST  18:42  11°C\n2,314 RUNNERS THROUGH TODAY",
+        "fontWeight": "600",
+        "fontSize": 40,
+        "letterSpacing": 4,
+        "resolution": [1080, 1920],
+        "alignV": "bottom",
+        "offset": [0, -140],
+        "color": [1, 1, 1, 0.9],
+        "backgroundColor": [0, 0, 0, 1]
+      }
+    },
+    {
+      "id": "campaign",
+      "module": "cascade.image.Composite",
+      "position": [40, 610],
+      "source": "stdlib",
+      "comment": "OUT 1: campaign frame (window screens)",
+      "props": {
+        "blendMode": "screen"
+      }
+    },
+    {
+      "id": "product-bands",
+      "module": "cascade.image.Ramp",
+      "position": [560, 40],
+      "source": "stdlib",
+      "comment": "Product-led: midsole-like concentric bands, distinct colours kept hard-edged",
+      "props": {
+        "type": "concentric",
+        "resolution": [1080, 1920],
+        "points": [
+          {
+            "position": 0,
+            "color": {
+              "r": 0.0273,
+              "g": 0.0361,
+              "b": 0.0521
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.18,
+            "color": {
+              "r": 0.7848,
+              "g": 0.9993,
+              "b": 0.275
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.36,
+            "color": {
+              "r": 0.0273,
+              "g": 0.0361,
+              "b": 0.0521
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.52,
+            "color": {
+              "r": 0.9606,
+              "g": 0.9606,
+              "b": 0.9606
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.62,
+            "color": {
+              "r": 0.931,
+              "g": 0.2164,
+              "b": 0.1475
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.78,
+            "color": {
+              "r": 0.0273,
+              "g": 0.0361,
+              "b": 0.0521
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.9,
+            "color": {
+              "r": 0.7848,
+              "g": 0.9993,
+              "b": 0.275
+            },
+            "interpolation": "constant"
+          }
+        ]
+      }
+    },
+    {
+      "id": "product-title",
+      "module": "cascade.image.Text",
+      "position": [820, 40],
+      "source": "stdlib",
+      "props": {
+        "text": "RUN\n42",
+        "fontWeight": "900",
+        "fontSize": 300,
+        "lineHeight": 0.85,
+        "letterSpacing": -8,
+        "resolution": [1080, 1920],
+        "font": "Arial Black, Helvetica Neue, sans-serif",
+        "backgroundColor": [0, 0, 0, 1]
+      }
+    },
+    {
+      "id": "product-titled",
+      "module": "cascade.image.Composite",
+      "position": [560, 230],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "screen"
+      }
+    },
+    {
+      "id": "product-live-data",
+      "module": "cascade.image.Text",
+      "position": [820, 230],
+      "source": "stdlib",
+      "comment": "Live data: what the try-on track just measured",
+      "props": {
+        "text": "CADENCE 172  STRIDE 1.21 M\nTRIED ON 38 TIMES THIS HOUR",
+        "fontWeight": "600",
+        "fontSize": 40,
+        "letterSpacing": 4,
+        "resolution": [1080, 1920],
+        "alignV": "bottom",
+        "offset": [0, -140],
+        "color": [0.96, 0.96, 0.96, 1],
+        "backgroundColor": [0, 0, 0, 1]
+      }
+    },
+    {
+      "id": "product",
+      "module": "cascade.image.Composite",
+      "position": [560, 420],
+      "source": "stdlib",
+      "comment": "OUT 2: product frame",
+      "props": {
+        "blendMode": "screen"
+      }
+    },
+    {
+      "id": "abstract-field",
+      "module": "cascade.image.Ramp",
+      "position": [1080, 40],
+      "source": "stdlib",
+      "comment": "Abstract ambient: blue to green blended in OKLCH",
+      "props": {
+        "type": "concentric",
+        "resolution": [1920, 1080],
+        "points": [
+          {
+            "position": 0,
+            "color": {
+              "r": 0,
+              "g": 0.1194,
+              "b": 0.3425
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.25,
+            "color": {
+              "r": 0,
+              "g": 0.3256,
+              "b": 0.4988
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.5,
+            "color": {
+              "r": 0,
+              "g": 0.5426,
+              "b": 0.5884
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.75,
+            "color": {
+              "r": 0,
+              "g": 0.7355,
+              "b": 0.6002
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 1,
+            "color": {
+              "r": 0.5247,
+              "g": 0.9075,
+              "b": 0.6129
+            },
+            "interpolation": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "abstract-flow",
+      "module": "cascade.image.Noise",
+      "position": [1340, 40],
+      "source": "stdlib",
+      "props": {
+        "seed": 42,
+        "scale": 0.002,
+        "iterations": 6,
+        "resolution": [1920, 1080]
+      }
+    },
+    {
+      "id": "abstract-contours",
+      "module": "cascade.image.Ramp",
+      "position": [1340, 230],
+      "source": "stdlib",
+      "comment": "Hard contour bands over the flow",
+      "props": {
+        "resolution": [1920, 1080],
+        "points": [
+          {
+            "position": 0,
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.2,
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.24,
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.48,
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.52,
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.76,
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.8,
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "interpolation": "constant"
+          }
+        ],
+        "type": "concentric"
+      }
+    },
+    {
+      "id": "abstract-mix",
+      "module": "cascade.image.Composite",
+      "position": [1080, 230],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "overlay",
+        "opacity": 0.7
+      }
+    },
+    {
+      "id": "abstract",
+      "module": "cascade.image.Composite",
+      "position": [1080, 420],
+      "source": "stdlib",
+      "comment": "OUT 3: abstract ambient frame",
+      "props": {
+        "blendMode": "overlay",
+        "opacity": 0.25
+      }
+    },
+    {
+      "id": "track-lanes",
+      "module": "cascade.image.Ramp",
+      "position": [1600, 40],
+      "source": "stdlib",
+      "comment": "Track strip: pace zones as hard-edged blocks",
+      "props": {
+        "resolution": [4096, 512],
+        "points": [
+          {
+            "position": 0,
+            "color": {
+              "r": 0.0545,
+              "g": 0.0868,
+              "b": 0.1398
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.25,
+            "color": {
+              "r": 0.931,
+              "g": 0.2164,
+              "b": 0.1475
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.5,
+            "color": {
+              "r": 0.0545,
+              "g": 0.0868,
+              "b": 0.1398
+            },
+            "interpolation": "constant"
+          },
+          {
+            "position": 0.75,
+            "color": {
+              "r": 0.7848,
+              "g": 0.9993,
+              "b": 0.275
+            },
+            "interpolation": "constant"
+          }
+        ]
+      }
+    },
+    {
+      "id": "track-motion",
+      "module": "cascade.image.Noise",
+      "position": [1860, 40],
+      "source": "stdlib",
+      "props": {
+        "seed": 3,
+        "scale": 0.004,
+        "iterations": 3,
+        "resolution": [4096, 512]
+      }
+    },
+    {
+      "id": "track-base",
+      "module": "cascade.image.Composite",
+      "position": [1600, 230],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "soft-light",
+        "opacity": 0.6
+      }
+    },
+    {
+      "id": "track-pace",
+      "module": "cascade.image.Text",
+      "position": [1860, 230],
+      "source": "stdlib",
+      "comment": "Live data: the runner's pace follows them along the wall",
+      "props": {
+        "text": "4:52 /KM     KM 0.4     YOU vs YOUR LAST RUN +3 S",
+        "fontWeight": "900",
+        "fontSize": 112,
+        "letterSpacing": 2,
+        "resolution": [4096, 512],
+        "alignH": "left",
+        "offset": [120, 0],
+        "font": "Arial Black, Helvetica Neue, sans-serif",
+        "backgroundColor": [0, 0, 0, 1]
+      }
+    },
+    {
+      "id": "track",
+      "module": "cascade.image.Composite",
+      "position": [1600, 420],
+      "source": "stdlib",
+      "comment": "OUT 4: track wall strip",
+      "props": {
+        "blendMode": "screen"
+      }
+    }
+  ],
+  "connections": [
+     [["campaign-dusk", 0, "image"], ["campaign-sky", 0, "image1"]],
+     [["campaign-grain", 0, "image"], ["campaign-sky", 1, "image2"]],
+     [["campaign-sky", 0, "image"], ["campaign-titled", 0, "image1"]],
+     [["campaign-title", 0, "image"], ["campaign-titled", 1, "image2"]],
+     [["campaign-titled", 0, "image"], ["campaign", 0, "image1"]],
+     [["campaign-live-data", 0, "image"], ["campaign", 1, "image2"]],
+     [["product-bands", 0, "image"], ["product-titled", 0, "image1"]],
+     [["product-title", 0, "image"], ["product-titled", 1, "image2"]],
+     [["product-titled", 0, "image"], ["product", 0, "image1"]],
+     [["product-live-data", 0, "image"], ["product", 1, "image2"]],
+     [["abstract-field", 0, "image"], ["abstract-mix", 0, "image1"]],
+     [["abstract-flow", 0, "image"], ["abstract-mix", 1, "image2"]],
+     [["abstract-mix", 0, "image"], ["abstract", 0, "image1"]],
+     [["abstract-contours", 0, "image"], ["abstract", 1, "image2"]],
+     [["track-lanes", 0, "image"], ["track-base", 0, "image1"]],
+     [["track-motion", 0, "image"], ["track-base", 1, "image2"]],
+     [["track-base", 0, "image"], ["track", 0, "image1"]],
+     [["track-pace", 0, "image"], ["track", 1, "image2"]]
+  ]
+}

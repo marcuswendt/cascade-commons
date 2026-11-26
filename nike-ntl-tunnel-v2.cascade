@@ -1,0 +1,137 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL · Mare Street neon tunnel v2 (more intense: overlapping transparency, solid graphics, street furniture, flood peak)"
+  },
+  "nodes": [
+    {
+      "id": "route",
+      "module": "project.ntl-sign-route",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "Rebuilt Mare Street signs in lane order. To switch to the letter-accurate v2 signs, set prefer to …/pairs/svg2 (each slug falls back to svg/ while svg2 lacks it)",
+      "props": {
+        "signs": "/Users/marcus/.field-io/cairn/agents/C-NTL-TYPOGRAPHY/work/pairs/svg",
+        "prefer": ""
+      }
+    },
+    {
+      "id": "grade",
+      "module": "project.ntl-sign-grade",
+      "position": [40, 230],
+      "source": "project",
+      "comment": "One cool blue grade; London Starglow (red caps) stays true colour as the single rationed glare",
+      "props": {
+        "hue": 250,
+        "chroma": 0.15,
+        "accents": "london-starnight"
+      }
+    },
+    {
+      "id": "looks",
+      "module": "project.ntl-sign-looks",
+      "position": [40, 420],
+      "source": "project",
+      "comment": "Each sign gets three glow colours inside the grade, flat-fill letters and a lit lightbox block, so repeats don't read and the street can go solid"
+    },
+    {
+      "id": "layout",
+      "module": "project.ntl-tunnel-layout-v2",
+      "position": [40, 610],
+      "source": "project",
+      "comment": "Depth layers: both walls dense and balanced, near bracket signs that rush past large, overhead signs, a few huge see-through ghosts drifting ahead. Red accent at three places only"
+    },
+    {
+      "id": "score",
+      "module": "project.ntl-ride-score",
+      "position": [340, 40],
+      "source": "project",
+      "comment": "The clock and the shape: a gate every 2.17 s, build from 9.6 s, colour flood 11.9–13.5 s, then dark. Frame size for every layer is set here (960x540 preview, 1920x1080 final)",
+      "props": {
+        "frame": { "value": 1, "expression": "$F" },
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "id": "signs",
+      "module": "project.ntl-tunnel-signs-v2",
+      "position": [40, 800],
+      "source": "project",
+      "comment": "Event layer: glows add, solids sit over, ghosts screen; near signs leave light trails"
+    },
+    {
+      "id": "huge",
+      "module": "project.ntl-huge-letters",
+      "position": [340, 800],
+      "source": "project",
+      "comment": "A few frames at a time, one or two letters cropped from a sign fill the frame, flat colour or lightbox, whipping across"
+    },
+    {
+      "id": "details",
+      "module": "project.ntl-details",
+      "position": [640, 420],
+      "source": "project",
+      "comment": "Street details (blade signs, pharmacy cross, traffic lights, festoons…) read from …/pairs/details at render time; empty folder = no layer. 'before' pins the set while a render runs in parts; clear it to pick up newer details",
+      "props": { "before": "2026-11-16T11:36" }
+    },
+    {
+      "id": "detailLayer",
+      "module": "project.ntl-details-layer",
+      "position": [640, 800],
+      "source": "project",
+      "comment": "Details on brackets and posts close to the rider's line, dense between the fascias; the cross flickers, traffic lights change"
+    },
+    {
+      "id": "bridge",
+      "module": "project.ntl-rail-bridge",
+      "position": [340, 230],
+      "source": "project",
+      "comment": "Gates 1, 2 and 4: the overground rail bridge at Hackney Central as a flat deck slab with a riveted girder edge, solid shapes and light lines",
+      "props": { "at": "1, 2, 4" }
+    },
+    {
+      "id": "arches",
+      "module": "project.ntl-bridge-gate",
+      "position": [340, 420],
+      "source": "project",
+      "comment": "Gates 0 and 3 only: v1's teal-to-lavender arch, kept twice",
+      "props": { "only": "0, 3", "size": true, "focal": 0.5, "horizon": 0.56, "count": 5 }
+    },
+    {
+      "id": "furniture",
+      "module": "project.ntl-street-furniture",
+      "position": [340, 610],
+      "source": "project",
+      "comment": "Lamp posts on both kerbs on their own clock (half a gate after each gate), each flickering, one dies and comes back; two bus shelters with solid ad panels and our own diamond stop flag; a zebra with amber beacons; arch lockups"
+    },
+    {
+      "id": "tunnel",
+      "module": "project.ntl-tunnel-finish-v2",
+      "position": [340, 1000],
+      "source": "project",
+      "comment": "OUT: bridge and furniture solids, arches, signs and details as light, reflection, bloom, huge letters on top, then the colour flood"
+    }
+  ],
+  "connections": [
+    [["route", 0, "route"], ["grade", 0, "route"]],
+    [["grade", 0, "route"], ["looks", 0, "route"]],
+    [["looks", 0, "route"], ["layout", 0, "route"]],
+    [["layout", 0, "signs"], ["signs", 0, "signs"]],
+    [["score", 0, "ride"], ["signs", 1, "ride"]],
+    [["looks", 0, "route"], ["huge", 0, "route"]],
+    [["score", 0, "ride"], ["huge", 1, "ride"]],
+    [["details", 0, "details"], ["detailLayer", 0, "details"]],
+    [["score", 0, "ride"], ["detailLayer", 1, "ride"]],
+    [["score", 0, "ride"], ["bridge", 0, "ride"]],
+    [["score", 0, "ride"], ["arches", 0, "ride"]],
+    [["score", 0, "ride"], ["furniture", 0, "ride"]],
+    [["bridge", 0, "image"], ["tunnel", 0, "bridge"]],
+    [["furniture", 0, "image"], ["tunnel", 1, "furniture"]],
+    [["arches", 0, "image"], ["tunnel", 2, "arches"]],
+    [["signs", 0, "image"], ["tunnel", 3, "signs"]],
+    [["detailLayer", 0, "image"], ["tunnel", 4, "details"]],
+    [["huge", 0, "image"], ["tunnel", 5, "huge"]],
+    [["score", 0, "ride"], ["tunnel", 6, "ride"]]
+  ]
+}

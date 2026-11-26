@@ -1,0 +1,492 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Audit storyboard"
+  },
+  "nodes": [
+    {
+      "id": "img01",
+      "module": "cascade.image.Image",
+      "position": [40, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/void-opener/cover.png"
+      }
+    },
+    {
+      "id": "crop01",
+      "module": "cascade.image.Crop",
+      "position": [300, 40],
+      "source": "stdlib",
+      "props": {
+        "mode": "cover",
+        "focus": [0.5, 0.4]
+      }
+    },
+    {
+      "id": "txt01",
+      "module": "cascade.image.Text",
+      "position": [560, 40],
+      "source": "stdlib",
+      "props": {
+        "text": "Frame 01",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 96,
+        "resolution": [1080, 1350],
+        "alignV": "bottom"
+      }
+    },
+    {
+      "id": "frame01",
+      "module": "cascade.image.Composite",
+      "position": [820, 40],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal"
+      }
+    },
+    {
+      "id": "img02",
+      "module": "cascade.image.Image",
+      "position": [40, 230],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/void-opener/fingerprint.png"
+      }
+    },
+    {
+      "id": "crop02",
+      "module": "cascade.image.Crop",
+      "position": [40, 420],
+      "source": "stdlib",
+      "props": {
+        "mode": "cover",
+        "focus": [0.5, 0.4]
+      }
+    },
+    {
+      "id": "txt02",
+      "module": "cascade.image.Text",
+      "position": [40, 610],
+      "source": "stdlib",
+      "props": {
+        "text": "Frame 02",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 96,
+        "resolution": [1080, 1350],
+        "alignV": "bottom"
+      }
+    },
+    {
+      "id": "frame02",
+      "module": "cascade.image.Composite",
+      "position": [40, 800],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal"
+      }
+    },
+    {
+      "id": "img03",
+      "module": "cascade.image.Image",
+      "position": [40, 990],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/void-opener/handaxe-stipple.jpg"
+      }
+    },
+    {
+      "id": "crop03",
+      "module": "cascade.image.Crop",
+      "position": [40, 1180],
+      "source": "stdlib",
+      "props": {
+        "mode": "cover",
+        "focus": [0.5, 0.4]
+      }
+    },
+    {
+      "id": "txt03",
+      "module": "cascade.image.Text",
+      "position": [40, 1370],
+      "source": "stdlib",
+      "props": {
+        "text": "Frame 03",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 96,
+        "resolution": [1080, 1350],
+        "alignV": "bottom"
+      }
+    },
+    {
+      "id": "frame03",
+      "module": "cascade.image.Composite",
+      "position": [40, 1560],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal"
+      }
+    },
+    {
+      "id": "img04",
+      "module": "cascade.image.Image",
+      "position": [1080, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/void-opener/handaxe-wire.jpg"
+      }
+    },
+    {
+      "id": "crop04",
+      "module": "cascade.image.Crop",
+      "position": [1340, 40],
+      "source": "stdlib",
+      "props": {
+        "mode": "cover",
+        "focus": [0.5, 0.4]
+      }
+    },
+    {
+      "id": "txt04",
+      "module": "cascade.image.Text",
+      "position": [1600, 40],
+      "source": "stdlib",
+      "props": {
+        "text": "Frame 04",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 96,
+        "resolution": [1080, 1350],
+        "alignV": "bottom"
+      }
+    },
+    {
+      "id": "frame04",
+      "module": "cascade.image.Composite",
+      "position": [1860, 40],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal"
+      }
+    },
+    {
+      "id": "img05",
+      "module": "cascade.image.Image",
+      "position": [40, 1750],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/void-opener/on-press.jpeg"
+      }
+    },
+    {
+      "id": "crop05",
+      "module": "cascade.image.Crop",
+      "position": [40, 1940],
+      "source": "stdlib",
+      "props": {
+        "mode": "cover",
+        "focus": [0.5, 0.4]
+      }
+    },
+    {
+      "id": "txt05",
+      "module": "cascade.image.Text",
+      "position": [40, 2130],
+      "source": "stdlib",
+      "props": {
+        "text": "Frame 05",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 96,
+        "resolution": [1080, 1350],
+        "alignV": "bottom"
+      }
+    },
+    {
+      "id": "frame05",
+      "module": "cascade.image.Composite",
+      "position": [40, 2320],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal"
+      }
+    },
+    {
+      "id": "img06",
+      "module": "cascade.image.Image",
+      "position": [2120, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/void-opener/ps-agency.jpeg"
+      }
+    },
+    {
+      "id": "crop06",
+      "module": "cascade.image.Crop",
+      "position": [2380, 40],
+      "source": "stdlib",
+      "props": {
+        "mode": "cover",
+        "focus": [0.5, 0.4]
+      }
+    },
+    {
+      "id": "txt06",
+      "module": "cascade.image.Text",
+      "position": [2640, 40],
+      "source": "stdlib",
+      "props": {
+        "text": "Frame 06",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 96,
+        "resolution": [1080, 1350],
+        "alignV": "bottom"
+      }
+    },
+    {
+      "id": "frame06",
+      "module": "cascade.image.Composite",
+      "position": [2900, 40],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal"
+      }
+    },
+    {
+      "id": "img07",
+      "module": "cascade.image.Image",
+      "position": [40, 2510],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/void-opener/ps-handaxe.jpeg"
+      }
+    },
+    {
+      "id": "crop07",
+      "module": "cascade.image.Crop",
+      "position": [40, 2700],
+      "source": "stdlib",
+      "props": {
+        "mode": "cover",
+        "focus": [0.5, 0.4]
+      }
+    },
+    {
+      "id": "txt07",
+      "module": "cascade.image.Text",
+      "position": [40, 2890],
+      "source": "stdlib",
+      "props": {
+        "text": "Frame 07",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 96,
+        "resolution": [1080, 1350],
+        "alignV": "bottom"
+      }
+    },
+    {
+      "id": "frame07",
+      "module": "cascade.image.Composite",
+      "position": [40, 3080],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal"
+      }
+    },
+    {
+      "id": "img08",
+      "module": "cascade.image.Image",
+      "position": [3160, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/void-opener/ps-hf.jpeg"
+      }
+    },
+    {
+      "id": "crop08",
+      "module": "cascade.image.Crop",
+      "position": [3420, 40],
+      "source": "stdlib",
+      "props": {
+        "mode": "cover",
+        "focus": [0.5, 0.4]
+      }
+    },
+    {
+      "id": "txt08",
+      "module": "cascade.image.Text",
+      "position": [3680, 40],
+      "source": "stdlib",
+      "props": {
+        "text": "Frame 08",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 96,
+        "resolution": [1080, 1350],
+        "alignV": "bottom"
+      }
+    },
+    {
+      "id": "frame08",
+      "module": "cascade.image.Composite",
+      "position": [3940, 40],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal"
+      }
+    },
+    {
+      "id": "img09",
+      "module": "cascade.image.Image",
+      "position": [40, 3270],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/void-opener/ps-material.jpeg"
+      }
+    },
+    {
+      "id": "crop09",
+      "module": "cascade.image.Crop",
+      "position": [40, 3460],
+      "source": "stdlib",
+      "props": {
+        "mode": "cover",
+        "focus": [0.5, 0.4]
+      }
+    },
+    {
+      "id": "txt09",
+      "module": "cascade.image.Text",
+      "position": [40, 3650],
+      "source": "stdlib",
+      "props": {
+        "text": "Frame 09",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 96,
+        "resolution": [1080, 1350],
+        "alignV": "bottom"
+      }
+    },
+    {
+      "id": "frame09",
+      "module": "cascade.image.Composite",
+      "position": [40, 3840],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal"
+      }
+    },
+    {
+      "id": "img10",
+      "module": "cascade.image.Image",
+      "position": [4200, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/void-opener/ps-wheel.jpeg"
+      }
+    },
+    {
+      "id": "crop10",
+      "module": "cascade.image.Crop",
+      "position": [4460, 40],
+      "source": "stdlib",
+      "props": {
+        "mode": "cover",
+        "focus": [0.5, 0.4]
+      }
+    },
+    {
+      "id": "txt10",
+      "module": "cascade.image.Text",
+      "position": [4720, 40],
+      "source": "stdlib",
+      "props": {
+        "text": "Frame 10",
+        "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+        "fontSize": 96,
+        "resolution": [1080, 1350],
+        "alignV": "bottom"
+      }
+    },
+    {
+      "id": "frame10",
+      "module": "cascade.image.Composite",
+      "position": [4980, 40],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal"
+      }
+    },
+    {
+      "id": "folder",
+      "module": "cascade.image.Folder",
+      "position": [40, 4030],
+      "source": "stdlib",
+      "props": {
+        "pattern": "assets/void-opener/*.png"
+      }
+    },
+    {
+      "id": "overprint",
+      "module": "cascade.image.Stack",
+      "position": [40, 4220],
+      "source": "stdlib",
+      "props": {
+        "opacity": 0.7,
+        "size": [1080, 1350]
+      }
+    },
+    {
+      "id": "exposure",
+      "module": "cascade.image.Stack",
+      "position": [40, 4410],
+      "source": "stdlib",
+      "props": {
+        "mode": "mean",
+        "size": [1080, 1350]
+      }
+    },
+    {
+      "id": "sheet",
+      "module": "cascade.image.ContactSheet",
+      "position": [40, 4600],
+      "source": "stdlib",
+      "props": {
+        "columns": 5,
+        "cellWidth": 300
+      }
+    }
+  ],
+  "connections": [
+     [["img01", 0, "image"], ["crop01", 0, "image"]],
+     [["crop01", 0, "image"], ["frame01", 0, "image1"]],
+     [["txt01", 0, "image"], ["frame01", 1, "image2"]],
+     [["img02", 0, "image"], ["crop02", 0, "image"]],
+     [["crop02", 0, "image"], ["frame02", 0, "image1"]],
+     [["txt02", 0, "image"], ["frame02", 1, "image2"]],
+     [["img03", 0, "image"], ["crop03", 0, "image"]],
+     [["crop03", 0, "image"], ["frame03", 0, "image1"]],
+     [["txt03", 0, "image"], ["frame03", 1, "image2"]],
+     [["img04", 0, "image"], ["crop04", 0, "image"]],
+     [["crop04", 0, "image"], ["frame04", 0, "image1"]],
+     [["txt04", 0, "image"], ["frame04", 1, "image2"]],
+     [["img05", 0, "image"], ["crop05", 0, "image"]],
+     [["crop05", 0, "image"], ["frame05", 0, "image1"]],
+     [["txt05", 0, "image"], ["frame05", 1, "image2"]],
+     [["img06", 0, "image"], ["crop06", 0, "image"]],
+     [["crop06", 0, "image"], ["frame06", 0, "image1"]],
+     [["txt06", 0, "image"], ["frame06", 1, "image2"]],
+     [["img07", 0, "image"], ["crop07", 0, "image"]],
+     [["crop07", 0, "image"], ["frame07", 0, "image1"]],
+     [["txt07", 0, "image"], ["frame07", 1, "image2"]],
+     [["img08", 0, "image"], ["crop08", 0, "image"]],
+     [["crop08", 0, "image"], ["frame08", 0, "image1"]],
+     [["txt08", 0, "image"], ["frame08", 1, "image2"]],
+     [["img09", 0, "image"], ["crop09", 0, "image"]],
+     [["crop09", 0, "image"], ["frame09", 0, "image1"]],
+     [["txt09", 0, "image"], ["frame09", 1, "image2"]],
+     [["img10", 0, "image"], ["crop10", 0, "image"]],
+     [["crop10", 0, "image"], ["frame10", 0, "image1"]],
+     [["txt10", 0, "image"], ["frame10", 1, "image2"]],
+     [["folder", 0, "list"], ["overprint", 1, "list"]],
+     [["folder", 0, "list"], ["exposure", 1, "list"]],
+     [["folder", 0, "list"], ["sheet", 1, "list"]]
+  ]
+}

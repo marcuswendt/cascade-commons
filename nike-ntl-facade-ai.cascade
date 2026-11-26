@@ -1,0 +1,136 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL facade textures and tunnel styleframe (Nano Banana)"
+  },
+  "nodes": [
+    {
+      "id": "stone",
+      "module": "project.nano-banana",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "P371 entrance window, facade stone. Reference: the photo crop only (the plate's render panels show the window bay, not the stone).",
+      "props": {
+        "enabled": true,
+        "size": "2K",
+        "aspect": "2:3",
+        "references": "renders/nike-ntl-facade/in/stone-photo.png",
+        "out": "renders/nike-ntl-facade/stone.png",
+        "by": "MW-CASCADE for C-ARCHITECTURE-VISUALISATIONS",
+        "prompt": "The attached image is a perspective-rectified photo crop of the real wall: match its colour and tone exactly. Generate a seamlessly tileable PBR albedo texture of weathered grey Portland limestone ashlar, exactly two block courses with thin recessed horizontal mortar joints at the top and at half height and one staggered vertical joint per course, faint soot streaks and tiny fossil pits, flat even lighting, no shadows, no perspective, colour and tone matched to the reference crop (cool grey, mean about #4d4e5a in the dusk photo). Tile edges must wrap left-right and top-bottom. Output only the texture, filling the whole frame, no border, no text."
+      }
+    },
+    {
+      "id": "cornice",
+      "module": "project.nano-banana",
+      "position": [40, 200],
+      "source": "project",
+      "comment": "Frieze band. Generated at 21:9 (widest Gemini aspect); resampled to 2048 x 418 afterwards.",
+      "props": {
+        "enabled": true,
+        "size": "2K",
+        "aspect": "21:9",
+        "references": "renders/nike-ntl-facade/in/cornice-photo.png renders/nike-ntl-facade/in/cornice-plate.jpg",
+        "out": "renders/nike-ntl-facade/cornice.png",
+        "by": "MW-CASCADE for C-ARCHITECTURE-VISUALISATIONS",
+        "prompt": "Image 1 is a rectified photo crop of the real frieze: the colour and tone anchor. Image 2 is a layout guide (top-left: the photo crop; top-right: a flat render of the cornice in our 3D preview; bottom-left: its edge map; bottom-right: our current textured render). Generate a tileable (left-right only) PBR albedo strip of a plain weathered Portland stone frieze with a slim projecting moulding line along the top edge and one vertical block joint, soot darkening under the moulding, flat lighting, no perspective, matched to the reference crop's grey-mauve tone (about #3f3b3d). The strip fills the whole frame edge to edge, the moulding line occupies the top 15 percent. No sky, no windows, no logo, no text."
+      }
+    },
+    {
+      "id": "cartouche",
+      "module": "project.nano-banana",
+      "position": [40, 360],
+      "source": "project",
+      "comment": "Carved cartouche, 1298 x 2048 target; 2:3 from Gemini, resampled.",
+      "props": {
+        "enabled": true,
+        "size": "2K",
+        "aspect": "2:3",
+        "references": "renders/nike-ntl-facade/in/cartouche-photo.png renders/nike-ntl-facade/in/cartouche-plate.jpg",
+        "out": "renders/nike-ntl-facade/cartouche.png",
+        "by": "MW-CASCADE for C-ARCHITECTURE-VISUALISATIONS",
+        "prompt": "Image 1 is a rectified photo crop of the real carving: follow its design and match its colour and tone. Image 2 is a layout guide (left to right: the photo crop, a flat render of our 3D cartouche, its edge map, our current textured render). Generate a frontal orthographic albedo of a carved Portland stone cartouche: a laurel-wreath oval frame with a blank oval tablet, a winged cherub head on top, a ribbon tail below, Edwardian Baroque, weathered grey stone with soot in the recesses, flat even lighting with no cast shadows, centred, plain stone around it, matched to the reference crop. The cherub keeps a natural carved face. No text."
+      }
+    },
+    {
+      "id": "paving",
+      "module": "project.nano-banana",
+      "position": [40, 520],
+      "source": "project",
+      "comment": "York stone paving. Reference: photo crop only (the plate is near black).",
+      "props": {
+        "enabled": true,
+        "size": "2K",
+        "aspect": "1:1",
+        "references": "renders/nike-ntl-facade/in/paving-photo.png",
+        "out": "renders/nike-ntl-facade/paving.png",
+        "by": "MW-CASCADE for C-ARCHITECTURE-VISUALISATIONS",
+        "prompt": "The attached image is a photo of the real wet pavement at dusk, used only for colour and tone. Generate a seamlessly tileable PBR albedo texture, top-down orthographic, of dark wet London York stone paving slabs 0.9 x 0.6 m in half bond (2 x 3 slabs filling the frame), thin dark joints, subtle per-slab tone variation and grit, no reflections, no light pools, no perspective, very dark warm grey matched to the reference (about #141011). Tile edges must wrap left-right and top-bottom."
+      }
+    },
+    {
+      "id": "tunnel-v1",
+      "module": "project.nano-banana",
+      "position": [400, 40],
+      "source": "project",
+      "comment": "Tunnel styleframe, preview res (1K at 21:9, cropped back to 4096:1253 afterwards). v1: balanced.",
+      "props": {
+        "enabled": true,
+        "size": "1K",
+        "aspect": "21:9",
+        "references": "renders/nike-ntl-facade/work/tunnel-structure-21x9.png renders/nike-ntl-facade/in/tunnel-styleframe-reference.png",
+        "out": "renders/nike-ntl-facade/work/tunnel-styleframe-v1-21x9.png",
+        "by": "MW-CASCADE for C-ARCHITECTURE-VISUALISATIONS",
+        "prompt": "Edit image 1 so it looks like a photograph of a real built installation, in the style of image 2. Image 1 is the structure: keep its exact framing, camera, vanishing point and track geometry, the black bars at top and bottom, the lane numbers 1 to 6 in place, and every piece of graphic content on the wall tiles (type, counters, chevrons, bars) with its black, cool blue and white palette. Take from image 2 only the physical look: the walls become real LED video tiles with thin black bezels and narrow black gaps between panels, emissive glow and slight bloom; the track becomes a glossy dark navy floor with soft reflections of the lit tiles; light depth haze and a blue glow at the far end of the tunnel. Do not copy image 2's content: no faces, no photos of people, no Chinese text, no new imagery. Photographic, real camera, not a render."
+      }
+    },
+    {
+      "id": "tunnel-v2",
+      "module": "project.nano-banana",
+      "position": [400, 200],
+      "source": "project",
+      "comment": "v2: more atmosphere (haze, bloom, far glow).",
+      "props": {
+        "enabled": true,
+        "size": "1K",
+        "aspect": "21:9",
+        "references": "renders/nike-ntl-facade/work/tunnel-structure-21x9.png renders/nike-ntl-facade/in/tunnel-styleframe-reference.png",
+        "out": "renders/nike-ntl-facade/work/tunnel-styleframe-v2-21x9.png",
+        "by": "MW-CASCADE for C-ARCHITECTURE-VISUALISATIONS",
+        "prompt": "Edit image 1 into a moody long-exposure photograph of a real LED tunnel installation, in the style of image 2. Keep image 1's exact framing, vanishing point and track geometry, the black bars at top and bottom, the lane numbers 1 to 6, and all wall graphics (type, counters, chevrons) in black, cool blue and white. Make the walls physical LED panels with thin black bezels and black gaps, glowing with visible bloom; fill the tunnel with soft depth haze that thickens towards a strong blue glow at the far end; the track is a dark navy glossy floor catching blurred reflections of the walls. Do not copy image 2's content: no faces, no people, no Chinese text. A photograph, not a render."
+      }
+    },
+    {
+      "id": "tunnel-v3",
+      "module": "project.nano-banana",
+      "position": [400, 360],
+      "source": "project",
+      "comment": "v3: crisper hardware (visible tile grid, sharper reflections).",
+      "props": {
+        "enabled": true,
+        "size": "1K",
+        "aspect": "21:9",
+        "references": "renders/nike-ntl-facade/work/tunnel-structure-21x9.png renders/nike-ntl-facade/in/tunnel-styleframe-reference.png",
+        "out": "renders/nike-ntl-facade/work/tunnel-styleframe-v3-21x9.png",
+        "by": "MW-CASCADE for C-ARCHITECTURE-VISUALISATIONS",
+        "prompt": "Edit image 1 into a sharp architectural photograph of a real installation built from it, in the style of image 2. Keep image 1's exact framing, vanishing point and track geometry, the black bars at top and bottom, the lane numbers 1 to 6 and all graphics on the walls (type, counters, chevrons) in black, cool blue and white. Build the walls from a clearly visible grid of rectangular LED cabinets with thin black bezels and black gaps, each tile emissive with a slight bloom; the floor is a polished dark navy surface with crisp mirror-like reflections of the tiles fading with distance; a little haze and a blue glow at the far end. Do not copy image 2's content: no faces, no people, no Chinese text. Photographed with a real wide-angle camera, not a render."
+      }
+    },
+    {
+      "id": "tunnel-v3-full",
+      "module": "project.nano-banana",
+      "position": [400, 520],
+      "source": "project",
+      "comment": "Full-res v3 (Marcus's pick). Gemini has no seed: v3 preview passed as image 3 to hold the look; framing anchors in the prompt. 4K 21:9, cropped to the original band and resampled to 4096x1253.",
+      "props": {
+        "enabled": true,
+        "size": "4K",
+        "aspect": "21:9",
+        "references": "renders/nike-ntl-facade/work/tunnel-structure-21x9.png renders/nike-ntl-facade/in/tunnel-styleframe-reference.png renders/nike-ntl-facade/work/tunnel-styleframe-v3-21x9.png",
+        "out": "renders/nike-ntl-facade/work/tunnel-styleframe-v3-full-21x9.png",
+        "by": "MW-CASCADE for C-ARCHITECTURE-VISUALISATIONS",
+        "prompt": "Edit image 1 into a sharp architectural photograph of a real installation built from it, in the style of image 2, matching the finished look of image 3 as closely as possible. Keep image 1's exact framing and camera: the vanishing point of the tunnel sits at the top edge of the picture area of image 1 (just below the top black bar), the start line with lane numbers 1 to 6 sits at the same height as in image 1 (about half way down the full frame), the track lines converge exactly as in image 1. Keep the black bars at top and bottom empty and black. Keep all graphics on the walls (type, counters, chevrons) in black, cool blue and white. Build the walls from a clearly visible grid of rectangular LED cabinets with thin black bezels and black gaps, each tile emissive with a slight bloom; the floor is a polished dark navy surface with crisp mirror-like reflections of the tiles fading with distance; a little haze and a blue glow at the far end. Do not copy image 2's content: no faces, no people, no Chinese text. Photographed with a real wide-angle camera, not a render."
+      }
+    }
+  ]
+}

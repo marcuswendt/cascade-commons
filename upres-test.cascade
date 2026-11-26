@@ -1,0 +1,101 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "upres test"
+  },
+  "nodes": [
+    {
+      "id": "src",
+      "module": "cascade.image.Image",
+      "position": [40, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/nike-ntl-facade/stone.png"
+      }
+    },
+    {
+      "id": "off",
+      "module": "project.upres",
+      "position": [40, 230],
+      "source": "project",
+      "props": {
+        "width": 4096
+      }
+    },
+    {
+      "id": "esrgan",
+      "module": "project.upres",
+      "position": [300, 230],
+      "source": "project",
+      "props": {
+        "width": 4096,
+        "engine": "realesrgan"
+      }
+    },
+    {
+      "id": "magnific",
+      "module": "project.upres-magnific",
+      "position": [-220, 230],
+      "source": "project",
+      "props": {
+        "width": 4096,
+        "enabled": true,
+        "approve": "ee6f55576b"
+      }
+    },
+    {
+      "id": "topaz",
+      "module": "project.upres-topaz",
+      "position": [560, 230],
+      "source": "project",
+      "props": {
+        "width": 4096
+      }
+    },
+    {
+      "id": "detail-off",
+      "module": "project.still-crop",
+      "position": [40, 420],
+      "source": "project",
+      "props": {
+        "x0": 0.44,
+        "x1": 0.635,
+        "y0": 0.455,
+        "y1": 0.576
+      }
+    },
+    {
+      "id": "detail-magnific",
+      "module": "project.still-crop",
+      "position": [-220, 420],
+      "source": "project",
+      "props": {
+        "x0": 0.44,
+        "x1": 0.635,
+        "y0": 0.455,
+        "y1": 0.576
+      }
+    },
+    {
+      "id": "detail-esrgan",
+      "module": "project.still-crop",
+      "position": [300, 420],
+      "source": "project",
+      "props": {
+        "x0": 0.44,
+        "x1": 0.635,
+        "y0": 0.455,
+        "y1": 0.576
+      }
+    }
+  ],
+  "connections": [
+     [["src", 0, "image"], ["off", 0, "image"]],
+     [["src", 0, "image"], ["esrgan", 0, "image"]],
+     [["src", 0, "image"], ["magnific", 0, "image"]],
+     [["src", 0, "image"], ["topaz", 0, "image"]],
+     [["off", 0, "image"], ["detail-off", 0, "image"]],
+     [["magnific", 0, "image"], ["detail-magnific", 0, "image"]],
+     [["esrgan", 0, "image"], ["detail-esrgan", 0, "image"]]
+  ]
+}

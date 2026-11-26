@@ -1,0 +1,100 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "wm-cube"
+  },
+  "nodes": [
+    {
+      "id": "photo",
+      "module": "cascade.image.Image",
+      "position": [40, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/wm-test2/greece-full.jpg"
+      }
+    },
+    {
+      "id": "cuboid",
+      "module": "project.nano-banana",
+      "position": [40, 230],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "prompt": "Turn this exact photograph (dawn sea of fog over forested ridges in the Greek mountains, pink clouds) into a small glowing volume floating in pure black space: a solid block of sky and landscape, a translucent portrait cuboid seen at a three-quarter angle, its front face showing the photograph exactly as shot, the fog, light and colour continuing through the depth of the block so the top and side faces show the same scene receding, soft luminous glowing edges that fade into the black, no frame, no glass, no hard outline, no table, no shadow. A slice of sky cut out of the world, like a hologram of a memory. Photographic, naturalistic colour.",
+        "aspect": "9:16",
+        "out": "renders/wm-cube/cuboid.png"
+      }
+    },
+    {
+      "id": "cube",
+      "module": "project.nano-banana",
+      "position": [300, 230],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "prompt": "Turn this exact photograph (dawn sea of fog over forested ridges in the Greek mountains, pink clouds) into a small glowing volume floating in pure black space: a solid block of sky and landscape, a translucent cube seen at a three-quarter angle, its front face showing the photograph exactly as shot, the fog, light and colour continuing through the depth of the block so the top and side faces show the same scene receding, soft luminous glowing edges that fade into the black, no frame, no glass, no hard outline, no table, no shadow. A slice of sky cut out of the world, like a hologram of a memory. Photographic, naturalistic colour.",
+        "out": "renders/wm-cube/cube.png"
+      }
+    },
+    {
+      "id": "cuboidimg",
+      "module": "cascade.image.Image",
+      "position": [560, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/wm-cube/cuboid.png"
+      }
+    },
+    {
+      "id": "veo",
+      "module": "project.fal-video",
+      "position": [560, 230],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "endpoint": "fal-ai/veo3.1/fast/image-to-video",
+        "prompt": "The glowing block of sky and landscape floats in black space and turns slowly on its vertical axis like a small sculpture on a turntable, a quarter turn to the left, revealing its side and top faces; the camera stays completely still. Inside the block the sea of fog drifts and breathes, clouds move slowly, dawn light glows softly through its depth; its edges stay soft and luminous. One continuous shot, no cuts, naturalistic photographic colour.",
+        "negativePrompt": "camera movement, zoom, cuts, people, text, hard frame, glass reflections",
+        "aspectRatio": "9:16",
+        "resolution": "720p",
+        "seed": 11,
+        "params": "{\"generate_audio\":false}",
+        "out": "renders/wm-cube/veo-cuboid-turn.mp4"
+      }
+    },
+    {
+      "id": "kling",
+      "module": "project.fal-video",
+      "position": [820, 230],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "endpoint": "kling/v4/image-to-video",
+        "imageField": "start_image_url",
+        "prompt": "The glowing block of sky and landscape floats in black space and turns slowly on its vertical axis like a small sculpture on a turntable, a quarter turn to the left, revealing its side and top faces; the camera stays completely still. Inside the block the sea of fog drifts and breathes, clouds move slowly, dawn light glows softly through its depth; its edges stay soft and luminous. One continuous shot, no cuts, naturalistic photographic colour.",
+        "duration": "8",
+        "params": "{\"resolution\":\"720p\"}",
+        "aspectRatio": "",
+        "out": "renders/wm-cube/kling-cuboid-turn.mp4"
+      }
+    },
+    {
+      "id": "sheet",
+      "module": "project.video-contact-sheet",
+      "position": [1080, 40],
+      "source": "project",
+      "props": {
+        "clips": "Veo=renders/wm-cube/veo-cuboid-turn.mp4\nKling=renders/wm-cube/kling-cuboid-turn.mp4\nReference=assets/wm-ref/sky_volumes.mp4",
+        "frames": 6,
+        "thumbWidth": 240,
+        "out": "renders/wm-cube/turn-sheet.png"
+      }
+    }
+  ],
+  "connections": [
+     [["photo", 0, "image"], ["cuboid", 0, "reference"]],
+     [["photo", 0, "image"], ["cube", 0, "reference"]],
+     [["cuboidimg", 0, "image"], ["veo", 0, "image"]],
+     [["cuboidimg", 0, "image"], ["kling", 0, "image"]]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "commons",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "validate": "cascade validate index.cascade",
+    "check:graph": "cascade check index.cascade",
+    "run": "cascade run index.cascade",
+    "shelf": "node scripts/shelf.mjs"
+  },
+  "devDependencies": {
+    "@field/cascade-kit": "file:../../Dev/cascade/packages/kit",
+    "cascade": "npm:@field/cascade@0.15.0",
+    "typescript": "^6.0.0"
+  }
+}

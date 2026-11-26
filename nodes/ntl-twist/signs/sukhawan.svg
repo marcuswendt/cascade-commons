@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400">
+  <!-- Sign-writer's bold bracketed Roman caps, gold, with a solid cream 3D return to the lower left. Hoefler Text Black. -->
+  <defs>
+    <filter id="glow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="wide"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="near"/>
+      <feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <text id="w" x="600" y="262" text-anchor="middle" font-family="'Hoefler Text', Georgia, serif" font-weight="900" font-size="168" letter-spacing="14" textLength="1010" lengthAdjust="spacingAndGlyphs">SUKHAWAN</text>
+  </defs>
+  <rect width="1200" height="400" fill="#050505"/>
+  <g filter="url(#glow)">
+    <g fill="#eadfbd">
+      <use xlink:href="#w" x="-2" y="2"/>
+      <use xlink:href="#w" x="-4" y="4"/>
+      <use xlink:href="#w" x="-6" y="6"/>
+      <use xlink:href="#w" x="-8" y="8"/>
+      <use xlink:href="#w" x="-10" y="10"/>
+    </g>
+    <use xlink:href="#w" fill="#b0924c" stroke="#b0924c" stroke-width="3"/>
+  </g>
+</svg>

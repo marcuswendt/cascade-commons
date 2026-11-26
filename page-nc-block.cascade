@@ -1,0 +1,201 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "New Conditions · The Block"
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [40, -120],
+      "content": "The Block, round 2: the book as ~70 thin sheets, played with by stepped deformation toys, always returning to a clean book.\n\nOne nc-block node per mode (shear, twist, riffle, wave, explode; 120 frames = 5 s at 24 fps) and a combo (264 frames = 11 s). 50% previews at 540×676. Render a node's frames into renders/page-nc-block/<mode>/, then encode with ffmpeg (or cook `video` with enabled on where ffmpeg is on PATH)."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "shear",
+      "module": "project.nc-block",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "1 · Shear: columns and ledges",
+      "props": {
+        "mode": "shear",
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "twist",
+      "module": "project.nc-block",
+      "position": [300, 40],
+      "source": "project",
+      "comment": "2 · Twist: stepped spiral staircase",
+      "props": {
+        "mode": "twist",
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "riffle",
+      "module": "project.nc-block",
+      "position": [560, 40],
+      "source": "project",
+      "comment": "3 · Riffle: pages flip over the spine and back",
+      "props": {
+        "mode": "riffle",
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "wave",
+      "module": "project.nc-block",
+      "position": [820, 40],
+      "source": "project",
+      "comment": "4 · Wave: a stepped sine travels through the stack",
+      "props": {
+        "mode": "wave",
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "explode",
+      "module": "project.nc-block",
+      "position": [1080, 40],
+      "source": "project",
+      "comment": "5 · Explode: pieces lift off and re-stack",
+      "props": {
+        "mode": "explode",
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "combo",
+      "module": "project.nc-block",
+      "position": [40, 240],
+      "source": "project",
+      "comment": "Combo · three modes chained, 11 s",
+      "props": {
+        "mode": "combo",
+        "loopFrames": 264,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "video",
+      "module": "project.frames-to-video",
+      "position": [300, 240],
+      "source": "project",
+      "comment": "Encode a frame folder to mp4. Cook alone with enabled on, then off.",
+      "props": {
+        "frames": "renders/page-nc-block/combo/combo.%04d.png",
+        "fps": 24,
+        "out": "renders/page-nc-block/page-nc-block-combo.mp4"
+      }
+    },
+    {
+      "id": "spread",
+      "module": "project.nc-block",
+      "position": [820, 240],
+      "source": "project",
+      "comment": "4 · Spread: the stack slides out into a stepped staircase and gathers back (replaces Wave)",
+      "props": {
+        "mode": "spread",
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "pallet",
+      "module": "project.nc-block",
+      "position": [40, 440],
+      "source": "project",
+      "comment": "Run · Pallet: 500 copies (4 × 5 × 25 books, 36,000 sheets) sheared as one block",
+      "props": {
+        "copies": 500,
+        "layout": "pallet",
+        "colScale": 1.6,
+        "ss": 2,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        },
+        "gridX": 2
+      }
+    },
+    {
+      "id": "tower",
+      "module": "project.nc-block",
+      "position": [300, 440],
+      "source": "project",
+      "comment": "Run · Tower: 500 copies in one column (~7.7 m), cropped to a 40 cm window; shear + twist travel up",
+      "props": {
+        "copies": 500,
+        "fit": "crop",
+        "pitch": 9,
+        "twist": 7.5,
+        "ss": 2,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "hero",
+      "module": "project.nc-block-hero",
+      "position": [40, 660],
+      "source": "project",
+      "comment": "Hero (6 Nov, Layer stack): a year of research piles up and condenses into the book. 192 frames = 8 s loop",
+      "props": {
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "hero_early",
+      "module": "project.nc-block-hero",
+      "position": [300, 660],
+      "source": "project",
+      "comment": "Hero still · early chaos (winter after Claude Code)",
+      "props": { "still": true, "at": 0.2, "ss": 3 }
+    },
+    {
+      "id": "hero_mid",
+      "module": "project.nc-block-hero",
+      "position": [560, 660],
+      "source": "project",
+      "comment": "Hero still · mid-year: topics and colour forming, pages landing",
+      "props": { "still": true, "at": 0.5, "ss": 3 }
+    },
+    {
+      "id": "hero_book",
+      "module": "project.nc-block-hero",
+      "position": [820, 660],
+      "source": "project",
+      "comment": "Hero still · the book",
+      "props": { "still": true, "at": 0.88, "ss": 3 }
+    }
+  ],
+  "connections": []
+}

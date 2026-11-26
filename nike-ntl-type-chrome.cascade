@@ -1,0 +1,60 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL · Typography: Liquid chrome (GPU sketches)"
+  },
+  "nodes": [
+    {
+      "id": "pink",
+      "module": "project.ntl-type-chrome",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "Pink gloss on deep berry, street contrast 5.9:1",
+      "props": { "variant": "pink", "font": 1, "text": "never|still.", "frame": { "value": 1, "expression": "$F" } }
+    },
+    {
+      "id": "black",
+      "module": "project.ntl-type-chrome",
+      "position": [300, 40],
+      "source": "project",
+      "comment": "Black liquid on concrete white, street contrast 4.2:1",
+      "props": { "variant": "black", "font": 0, "text": "LONDON|NEVER|STILL", "frame": { "value": 1, "expression": "$F" } }
+    },
+    {
+      "id": "silver",
+      "module": "project.ntl-type-chrome",
+      "position": [560, 40],
+      "source": "project",
+      "comment": "Silver chrome script on black, street contrast 6.9:1",
+      "props": { "variant": "silver", "font": 2, "size": 0.9, "text": "Still|London", "frame": { "value": 1, "expression": "$F" } }
+    },
+    {
+      "id": "blush",
+      "module": "project.ntl-type-chrome",
+      "position": [820, 40],
+      "source": "project",
+      "comment": "Control: pink on blush, 1.2:1, vanishes from across the road",
+      "props": { "variant": "blush", "font": 1, "text": "never|still.", "frame": { "value": 1, "expression": "$F" } }
+    },
+    {
+      "id": "sheet",
+      "module": "cascade.image.ContactSheet",
+      "position": [40, 230],
+      "source": "stdlib",
+      "props": {
+        "columns": 4,
+        "gap": 8,
+        "background": [0.08, 0.08, 0.09, 1],
+        "labels": "Pink gloss\nBlack liquid\nSilver\nControl: blush",
+        "labelColor": [0.9, 0.9, 0.9, 1],
+        "filename": "ntl-type-chrome-sheet.png"
+      }
+    }
+  ],
+  "connections": [
+    [["pink", 0, "image"], ["sheet", 0, "images"]],
+    [["black", 0, "image"], ["sheet", 0, "images"]],
+    [["silver", 0, "image"], ["sheet", 0, "images"]],
+    [["blush", 0, "image"], ["sheet", 0, "images"]]
+  ]
+}

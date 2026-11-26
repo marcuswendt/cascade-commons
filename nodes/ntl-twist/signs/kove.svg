@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="380" viewBox="0 0 720 380">
+  <!-- Chrome throw-up "KOVE" (invented). Drawn skeleton letters, no font. Silver two-tone fill, black outline, on a yellow cloud. Flat paint, no glow. -->
+  <defs>
+    <g id="w" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path transform="rotate(-3 30 50)" d="M0,0 L0,100 M60,0 L0,60 M18,42 L60,100"/>
+      <path transform="translate(96,-6)" d="M35,0 C78,0 78,100 35,100 C-8,100 -8,0 35,0 Z"/>
+      <path transform="translate(196,4)" d="M0,0 L33,100 L66,0"/>
+      <path transform="translate(300,-2) rotate(4 27 50)" d="M55,0 L0,0 L0,100 L55,100 M0,50 L42,50"/>
+    </g>
+    <clipPath id="lower"><path d="M-80,56 C30,66 110,46 200,60 C280,70 330,50 440,58 L440,220 L-80,220 Z"/></clipPath>
+  </defs>
+  <g transform="translate(114,112) scale(1.4)">
+    <path d="M-50,10 C-70,-40 -10,-70 40,-50 C80,-80 150,-70 170,-48 C210,-78 290,-74 310,-50 C350,-74 420,-50 405,0 C440,30 430,110 395,128 C400,165 330,170 300,150 C260,175 190,172 160,152 C120,175 50,170 30,150 C-20,170 -70,130 -55,100 C-85,80 -80,30 -50,10 Z" fill="#f3c41a" stroke="#0b0b0b" stroke-width="6"/>
+    <use xlink:href="#w" stroke="#0b0b0b" stroke-width="52"/>
+    <use xlink:href="#w" stroke="#cdd0d6" stroke-width="36"/>
+    <g clip-path="url(#lower)"><use xlink:href="#w" stroke="#8f949c" stroke-width="36"/></g>
+    <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+      <path transform="rotate(-3 30 50)" d="M-4,8 L-4,30"/>
+      <path transform="translate(96,-6)" d="M12,30 C14,16 22,8 32,6"/>
+      <path transform="translate(196,4)" d="M-2,-4 L6,20"/>
+      <path transform="translate(300,-2) rotate(4 27 50)" d="M8,-5 L30,-5"/>
+    </g>
+    <path d="M386,-30 l3,10 l10,3 l-10,3 l-3,10 l-3,-10 l-10,-3 l10,-3 Z" fill="#ffffff"/>
+  </g>
+</svg>

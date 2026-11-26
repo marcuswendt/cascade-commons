@@ -1,0 +1,54 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "World models test 3 video sheets"
+  },
+  "nodes": [
+    {
+      "id": "sheet-orbit",
+      "module": "project.video-contact-sheet",
+      "position": [
+        40,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "clips": "Veo 3.1=assets/wm-test3/veo-orbit.mp4\nKling v4=assets/wm-test3/kling4-orbit.mp4\nWan 3.0=assets/wm-test3/wan3-orbit.mp4\nHailuo H3 Max=assets/wm-test3/hailuo-h3max-orbit.mp4",
+        "frames": 6,
+        "thumbWidth": 240,
+        "out": "renders/wm-test3/sheet-orbit.png"
+      }
+    },
+    {
+      "id": "sheet-dive",
+      "module": "project.video-contact-sheet",
+      "position": [
+        40,
+        240
+      ],
+      "source": "project",
+      "props": {
+        "clips": "Veo 3.1=assets/wm-test3/veo-dive.mp4\nKling v4=assets/wm-test3/kling4-dive.mp4\nWan 3.0=assets/wm-test3/wan3-dive.mp4\nHailuo H3 Max=assets/wm-test3/hailuo-h3max-dive.mp4",
+        "frames": 6,
+        "thumbWidth": 240,
+        "out": "renders/wm-test3/sheet-dive.png"
+      }
+    },
+    {
+      "id": "sheet-rise",
+      "module": "project.video-contact-sheet",
+      "position": [
+        40,
+        440
+      ],
+      "source": "project",
+      "props": {
+        "clips": "Veo 3.1=assets/wm-test3/veo-rise.mp4\nKling v4=assets/wm-test3/kling4-rise.mp4\nWan 3.0=assets/wm-test3/wan3-rise.mp4\nHailuo H3 Max=assets/wm-test3/hailuo-h3max-rise.mp4",
+        "frames": 6,
+        "thumbWidth": 240,
+        "out": "renders/wm-test3/sheet-rise.png"
+      }
+    }
+  ],
+  "connections": []
+}

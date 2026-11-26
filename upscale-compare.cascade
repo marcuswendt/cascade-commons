@@ -1,0 +1,25 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Vikos upscale compare"
+  },
+  "nodes": [
+    {
+      "id": "compare",
+      "module": "project.still-contact-sheet",
+      "position": [
+        0,
+        0
+      ],
+      "source": "project",
+      "props": {
+        "items": "ridge: Lanczos|_compare/vikos-kitchen_medium_lanczos_crop_ridge.jpg\nridge: Real-ESRGAN x2|vikos-kitchen_medium_crop_ridge.jpg\nforest-edge: Lanczos|_compare/vikos-kitchen_medium_lanczos_crop_forest-edge.jpg\nforest-edge: Real-ESRGAN x2|vikos-kitchen_medium_crop_forest-edge.jpg\nmist: Lanczos|_compare/vikos-kitchen_medium_lanczos_crop_mist.jpg\nmist: Real-ESRGAN x2|vikos-kitchen_medium_crop_mist.jpg",
+        "tileWidth": 1600,
+        "columns": 2,
+        "out": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round1/_sheets/upscale-compare.png",
+        "base": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round1"
+      }
+    }
+  ],
+  "connections": []
+}

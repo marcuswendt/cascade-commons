@@ -1,0 +1,2760 @@
+{
+ "version": "0.2",
+ "metadata": {
+  "name": "Human First · opener 7 heads, rollercoaster cut",
+  "created": "2026-11-25T10:30:00Z"
+ },
+ "editor": {
+  "id": "heads-cut",
+  "title": "Heads cut",
+  "outputs": [
+   {
+    "id": "r_line",
+    "node": "r_line",
+    "port": "image",
+    "label": "r_line",
+    "format": "png",
+    "view": true
+   },
+   {
+    "id": "curious",
+    "node": "curious",
+    "port": "image",
+    "label": "curious",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "excited",
+    "node": "excited",
+    "port": "image",
+    "label": "excited",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "amazed",
+    "node": "amazed",
+    "port": "image",
+    "label": "amazed",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "hopeful",
+    "node": "hopeful",
+    "port": "image",
+    "label": "hopeful",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "unsure",
+    "node": "unsure",
+    "port": "image",
+    "label": "unsure",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "tired",
+    "node": "tired",
+    "port": "image",
+    "label": "tired",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "overwhelmed",
+    "node": "overwhelmed",
+    "port": "image",
+    "label": "overwhelmed",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "allofus",
+    "node": "allofus",
+    "port": "image",
+    "label": "allofus",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "curious2",
+    "node": "curious2",
+    "port": "image",
+    "label": "curious2",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "excited2",
+    "node": "excited2",
+    "port": "image",
+    "label": "excited2",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "tired2",
+    "node": "tired2",
+    "port": "image",
+    "label": "tired2",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "over2",
+    "node": "over2",
+    "port": "image",
+    "label": "over2",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "oneyear",
+    "node": "oneyear",
+    "port": "image",
+    "label": "oneyear",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "lockup",
+    "node": "lockup",
+    "port": "image",
+    "label": "lockup",
+    "format": "png",
+    "view": false
+   }
+  ]
+ },
+ "annotations": [
+  {
+   "id": "readme",
+   "type": "Text",
+   "position": [
+    40,
+    700
+   ],
+   "content": "Opener 7 v2 (rollercoaster). One word per head, type dead centre (social-layout 'centre'). Line layer varies: none, silver contour (chrome foil), cover-style holo dots. Sources: Ray's 12 heads, renders/heads-cut/_src. Masthead and lockup foil animate with $F; the rest are stills. Timeline is cut in ffmpeg (work/cut_heads.py)."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "r_line_src",
+   "module": "cascade.image.Image",
+   "position": [
+    40,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/h00.png"
+    }
+   }
+  },
+  {
+   "id": "r_line_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    40,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 1
+    },
+    "outlineWeight": {
+     "value": 2.6
+    },
+    "pixelSize": {
+     "value": 18
+    },
+    "ink": {
+     "value": "#eeeeee"
+    },
+    "pixelThreshold": {
+     "value": 0.22
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "r_line_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    40,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": ""
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "typeInk": {
+     "value": "#171513"
+    },
+    "knockout": {
+     "value": 14
+    },
+    "headlineSize": {
+     "value": 176
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "r_line",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    40,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "marks"
+    },
+    "look": {
+     "value": "chrome"
+    },
+    "silver": {
+     "value": 1.0
+    },
+    "relief": {
+     "value": 2
+    }
+   }
+  },
+  {
+   "id": "curious_src",
+   "module": "cascade.image.Image",
+   "position": [
+    300,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/h05.png"
+    }
+   }
+  },
+  {
+   "id": "curious_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    300,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 1
+    },
+    "outlineWeight": {
+     "value": 2.6
+    },
+    "pixelSize": {
+     "value": 18
+    },
+    "ink": {
+     "value": "#6e6e6e"
+    },
+    "pixelThreshold": {
+     "value": 0.42
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "curious_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    300,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": "Curious."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "typeInk": {
+     "value": "#171513"
+    },
+    "knockout": {
+     "value": 14
+    },
+    "headlineSize": {
+     "value": 176
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "curious",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    300,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "marks"
+    },
+    "look": {
+     "value": "chrome"
+    },
+    "silver": {
+     "value": 1.0
+    },
+    "relief": {
+     "value": 2
+    }
+   }
+  },
+  {
+   "id": "excited_src",
+   "module": "cascade.image.Image",
+   "position": [
+    560,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/h02.png"
+    }
+   }
+  },
+  {
+   "id": "excited_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    560,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": "Excited!"
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "typeInk": {
+     "value": "#171513"
+    },
+    "knockout": {
+     "value": 14
+    },
+    "headlineSize": {
+     "value": 176
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "excited",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    560,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  },
+  {
+   "id": "amazed_src",
+   "module": "cascade.image.Image",
+   "position": [
+    820,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/h04.png"
+    }
+   }
+  },
+  {
+   "id": "amazed_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    820,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 1
+    },
+    "outlineWeight": {
+     "value": 2.6
+    },
+    "pixelSize": {
+     "value": 18
+    },
+    "ink": {
+     "value": "#eeeeee"
+    },
+    "pixelThreshold": {
+     "value": 0.22
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "amazed_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    820,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": "Amazed."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "typeInk": {
+     "value": "#f4f2ed"
+    },
+    "knockout": {
+     "value": 14
+    },
+    "headlineSize": {
+     "value": 176
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "amazed",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    820,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "marks"
+    },
+    "look": {
+     "value": "chrome"
+    },
+    "silver": {
+     "value": 1.0
+    },
+    "relief": {
+     "value": 2
+    }
+   }
+  },
+  {
+   "id": "hopeful_src",
+   "module": "cascade.image.Image",
+   "position": [
+    1080,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/h03.png"
+    }
+   }
+  },
+  {
+   "id": "hopeful_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    1080,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": "Hopeful."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "typeInk": {
+     "value": "#171513"
+    },
+    "knockout": {
+     "value": 14
+    },
+    "headlineSize": {
+     "value": 176
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "hopeful",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    1080,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  },
+  {
+   "id": "unsure_src",
+   "module": "cascade.image.Image",
+   "position": [
+    1340,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/h08.png"
+    }
+   }
+  },
+  {
+   "id": "unsure_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    1340,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 1
+    },
+    "outlineWeight": {
+     "value": 2.6
+    },
+    "pixelSize": {
+     "value": 18
+    },
+    "ink": {
+     "value": "#6e6e6e"
+    },
+    "pixelThreshold": {
+     "value": 0.42
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "unsure_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    1340,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": "Unsure."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "typeInk": {
+     "value": "#171513"
+    },
+    "knockout": {
+     "value": 14
+    },
+    "headlineSize": {
+     "value": 176
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "unsure",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    1340,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "marks"
+    },
+    "look": {
+     "value": "chrome"
+    },
+    "silver": {
+     "value": 1.0
+    },
+    "relief": {
+     "value": 2
+    }
+   }
+  },
+  {
+   "id": "tired_src",
+   "module": "cascade.image.Image",
+   "position": [
+    1600,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/h01.png"
+    }
+   }
+  },
+  {
+   "id": "tired_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    1600,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": "Tired."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "typeInk": {
+     "value": "#f4f2ed"
+    },
+    "knockout": {
+     "value": 14
+    },
+    "headlineSize": {
+     "value": 176
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "tired",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    1600,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  },
+  {
+   "id": "overwhelmed_src",
+   "module": "cascade.image.Image",
+   "position": [
+    1860,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/h11.png"
+    }
+   }
+  },
+  {
+   "id": "overwhelmed_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    1860,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 3
+    },
+    "outlineWeight": {
+     "value": 2
+    },
+    "pixelSize": {
+     "value": 18
+    },
+    "ink": {
+     "value": "#777777"
+    },
+    "pixelThreshold": {
+     "value": 0.5
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "overwhelmed_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    1860,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": "Overwhelmed."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "typeInk": {
+     "value": "#171513"
+    },
+    "knockout": {
+     "value": 14
+    },
+    "headlineSize": {
+     "value": 136
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "overwhelmed",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    1860,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "marks"
+    },
+    "look": {
+     "value": "holo"
+    },
+    "silver": {
+     "value": 0.55
+    }
+   }
+  },
+  {
+   "id": "allofus_src",
+   "module": "cascade.image.Image",
+   "position": [
+    2120,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/g21.png"
+    }
+   }
+  },
+  {
+   "id": "allofus_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    2120,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 1
+    },
+    "outlineWeight": {
+     "value": 2.6
+    },
+    "pixelSize": {
+     "value": 18
+    },
+    "ink": {
+     "value": "#6e6e6e"
+    },
+    "pixelThreshold": {
+     "value": 0.42
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "allofus_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    2120,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": "All of us."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "typeInk": {
+     "value": "#171513"
+    },
+    "knockout": {
+     "value": 14
+    },
+    "headlineSize": {
+     "value": 176
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "allofus",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    2120,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "marks"
+    },
+    "look": {
+     "value": "chrome"
+    },
+    "silver": {
+     "value": 1.0
+    },
+    "relief": {
+     "value": 2
+    }
+   }
+  },
+  {
+   "id": "curious2_src",
+   "module": "cascade.image.Image",
+   "position": [
+    2380,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/h06.png"
+    }
+   }
+  },
+  {
+   "id": "curious2_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    2380,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 1
+    },
+    "outlineWeight": {
+     "value": 2.6
+    },
+    "pixelSize": {
+     "value": 18
+    },
+    "ink": {
+     "value": "#6e6e6e"
+    },
+    "pixelThreshold": {
+     "value": 0.42
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "curious2_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    2380,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": "Curious."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "typeInk": {
+     "value": "#171513"
+    },
+    "knockout": {
+     "value": 14
+    },
+    "headlineSize": {
+     "value": 176
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "curious2",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    2380,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "marks"
+    },
+    "look": {
+     "value": "chrome"
+    },
+    "silver": {
+     "value": 1.0
+    },
+    "relief": {
+     "value": 2
+    }
+   }
+  },
+  {
+   "id": "excited2_src",
+   "module": "cascade.image.Image",
+   "position": [
+    2640,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/h07.png"
+    }
+   }
+  },
+  {
+   "id": "excited2_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    2640,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": "Excited!"
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "typeInk": {
+     "value": "#171513"
+    },
+    "knockout": {
+     "value": 14
+    },
+    "headlineSize": {
+     "value": 176
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "excited2",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    2640,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  },
+  {
+   "id": "tired2_src",
+   "module": "cascade.image.Image",
+   "position": [
+    2900,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/h00.png"
+    }
+   }
+  },
+  {
+   "id": "tired2_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    2900,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 1
+    },
+    "outlineWeight": {
+     "value": 2.6
+    },
+    "pixelSize": {
+     "value": 18
+    },
+    "ink": {
+     "value": "#eeeeee"
+    },
+    "pixelThreshold": {
+     "value": 0.22
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "tired2_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    2900,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": "Tired."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "typeInk": {
+     "value": "#f4f2ed"
+    },
+    "knockout": {
+     "value": 14
+    },
+    "headlineSize": {
+     "value": 176
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "tired2",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    2900,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "marks"
+    },
+    "look": {
+     "value": "chrome"
+    },
+    "silver": {
+     "value": 1.0
+    },
+    "relief": {
+     "value": 2
+    }
+   }
+  },
+  {
+   "id": "over2_src",
+   "module": "cascade.image.Image",
+   "position": [
+    3160,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/h10.png"
+    }
+   }
+  },
+  {
+   "id": "over2_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    3160,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 3
+    },
+    "outlineWeight": {
+     "value": 2
+    },
+    "pixelSize": {
+     "value": 18
+    },
+    "ink": {
+     "value": "#777777"
+    },
+    "pixelThreshold": {
+     "value": 0.5
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "over2_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    3160,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": "Overwhelmed."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "typeInk": {
+     "value": "#171513"
+    },
+    "knockout": {
+     "value": 14
+    },
+    "headlineSize": {
+     "value": 136
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "over2",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    3160,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "marks"
+    },
+    "look": {
+     "value": "holo"
+    },
+    "silver": {
+     "value": 0.55
+    }
+   }
+  },
+  {
+   "id": "oneyear_src",
+   "module": "cascade.image.Image",
+   "position": [
+    3420,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/_src/card.png"
+    }
+   }
+  },
+  {
+   "id": "oneyear_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    3420,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 1
+    },
+    "outlineWeight": {
+     "value": 2.6
+    },
+    "pixelSize": {
+     "value": 18
+    },
+    "ink": {
+     "value": "#8a8a8a"
+    },
+    "pixelThreshold": {
+     "value": 0.45
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "oneyear_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    3420,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": "One year."
+    },
+    "headlineSize": {
+     "value": 176
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 0
+    },
+    "fit": {
+     "value": "contain"
+    },
+    "paper": {
+     "value": "#f2f1ee"
+    },
+    "knockout": {
+     "value": 18
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "oneyear",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    3420,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "marks"
+    },
+    "look": {
+     "value": "chrome"
+    },
+    "silver": {
+     "value": 1.0
+    },
+    "relief": {
+     "value": 2
+    }
+   }
+  },
+  {
+   "id": "lockup_src",
+   "module": "cascade.image.Image",
+   "position": [
+    3680,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-cut/master/m072.png"
+    }
+   }
+  },
+  {
+   "id": "lockup_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    3680,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "centre"
+    },
+    "headline": {
+     "value": ""
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": "Volume 01 · Human First · Pre-order now"
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1
+    },
+    "fit": {
+     "value": "cover"
+    },
+    "paper": {
+     "value": "#ffffff"
+    },
+    "grain": {
+     "value": 0
+    },
+    "typeInk": {
+     "value": "#f4f4f2"
+    },
+    "knockout": {
+     "value": 0
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "lockup",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    3680,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  }
+ ],
+ "connections": [
+  [
+   [
+    "r_line_src",
+    0,
+    "image"
+   ],
+   [
+    "r_line_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "r_line_plot",
+    0,
+    "image"
+   ],
+   [
+    "r_line_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "r_line_src",
+    0,
+    "image"
+   ],
+   [
+    "r_line_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "r_line_layout",
+    0,
+    "base"
+   ],
+   [
+    "r_line",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "r_line_layout",
+    0,
+    "marks"
+   ],
+   [
+    "r_line",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "r_line_layout",
+    0,
+    "type"
+   ],
+   [
+    "r_line",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "r_line_layout",
+    0,
+    "headline"
+   ],
+   [
+    "r_line",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "curious_src",
+    0,
+    "image"
+   ],
+   [
+    "curious_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "curious_plot",
+    0,
+    "image"
+   ],
+   [
+    "curious_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "curious_src",
+    0,
+    "image"
+   ],
+   [
+    "curious_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "curious_layout",
+    0,
+    "base"
+   ],
+   [
+    "curious",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "curious_layout",
+    0,
+    "marks"
+   ],
+   [
+    "curious",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "curious_layout",
+    0,
+    "type"
+   ],
+   [
+    "curious",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "curious_layout",
+    0,
+    "headline"
+   ],
+   [
+    "curious",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "excited_src",
+    0,
+    "image"
+   ],
+   [
+    "excited_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "excited_layout",
+    0,
+    "base"
+   ],
+   [
+    "excited",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "excited_layout",
+    0,
+    "marks"
+   ],
+   [
+    "excited",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "excited_layout",
+    0,
+    "type"
+   ],
+   [
+    "excited",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "excited_layout",
+    0,
+    "headline"
+   ],
+   [
+    "excited",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "amazed_src",
+    0,
+    "image"
+   ],
+   [
+    "amazed_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "amazed_plot",
+    0,
+    "image"
+   ],
+   [
+    "amazed_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "amazed_src",
+    0,
+    "image"
+   ],
+   [
+    "amazed_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "amazed_layout",
+    0,
+    "base"
+   ],
+   [
+    "amazed",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "amazed_layout",
+    0,
+    "marks"
+   ],
+   [
+    "amazed",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "amazed_layout",
+    0,
+    "type"
+   ],
+   [
+    "amazed",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "amazed_layout",
+    0,
+    "headline"
+   ],
+   [
+    "amazed",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "hopeful_src",
+    0,
+    "image"
+   ],
+   [
+    "hopeful_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "hopeful_layout",
+    0,
+    "base"
+   ],
+   [
+    "hopeful",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "hopeful_layout",
+    0,
+    "marks"
+   ],
+   [
+    "hopeful",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "hopeful_layout",
+    0,
+    "type"
+   ],
+   [
+    "hopeful",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "hopeful_layout",
+    0,
+    "headline"
+   ],
+   [
+    "hopeful",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "unsure_src",
+    0,
+    "image"
+   ],
+   [
+    "unsure_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "unsure_plot",
+    0,
+    "image"
+   ],
+   [
+    "unsure_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "unsure_src",
+    0,
+    "image"
+   ],
+   [
+    "unsure_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "unsure_layout",
+    0,
+    "base"
+   ],
+   [
+    "unsure",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "unsure_layout",
+    0,
+    "marks"
+   ],
+   [
+    "unsure",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "unsure_layout",
+    0,
+    "type"
+   ],
+   [
+    "unsure",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "unsure_layout",
+    0,
+    "headline"
+   ],
+   [
+    "unsure",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "tired_src",
+    0,
+    "image"
+   ],
+   [
+    "tired_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "tired_layout",
+    0,
+    "base"
+   ],
+   [
+    "tired",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "tired_layout",
+    0,
+    "marks"
+   ],
+   [
+    "tired",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "tired_layout",
+    0,
+    "type"
+   ],
+   [
+    "tired",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "tired_layout",
+    0,
+    "headline"
+   ],
+   [
+    "tired",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "overwhelmed_src",
+    0,
+    "image"
+   ],
+   [
+    "overwhelmed_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "overwhelmed_plot",
+    0,
+    "image"
+   ],
+   [
+    "overwhelmed_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "overwhelmed_src",
+    0,
+    "image"
+   ],
+   [
+    "overwhelmed_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "overwhelmed_layout",
+    0,
+    "base"
+   ],
+   [
+    "overwhelmed",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "overwhelmed_layout",
+    0,
+    "marks"
+   ],
+   [
+    "overwhelmed",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "overwhelmed_layout",
+    0,
+    "type"
+   ],
+   [
+    "overwhelmed",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "overwhelmed_layout",
+    0,
+    "headline"
+   ],
+   [
+    "overwhelmed",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "allofus_src",
+    0,
+    "image"
+   ],
+   [
+    "allofus_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "allofus_plot",
+    0,
+    "image"
+   ],
+   [
+    "allofus_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "allofus_src",
+    0,
+    "image"
+   ],
+   [
+    "allofus_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "allofus_layout",
+    0,
+    "base"
+   ],
+   [
+    "allofus",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "allofus_layout",
+    0,
+    "marks"
+   ],
+   [
+    "allofus",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "allofus_layout",
+    0,
+    "type"
+   ],
+   [
+    "allofus",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "allofus_layout",
+    0,
+    "headline"
+   ],
+   [
+    "allofus",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "curious2_src",
+    0,
+    "image"
+   ],
+   [
+    "curious2_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "curious2_plot",
+    0,
+    "image"
+   ],
+   [
+    "curious2_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "curious2_src",
+    0,
+    "image"
+   ],
+   [
+    "curious2_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "curious2_layout",
+    0,
+    "base"
+   ],
+   [
+    "curious2",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "curious2_layout",
+    0,
+    "marks"
+   ],
+   [
+    "curious2",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "curious2_layout",
+    0,
+    "type"
+   ],
+   [
+    "curious2",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "curious2_layout",
+    0,
+    "headline"
+   ],
+   [
+    "curious2",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "excited2_src",
+    0,
+    "image"
+   ],
+   [
+    "excited2_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "excited2_layout",
+    0,
+    "base"
+   ],
+   [
+    "excited2",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "excited2_layout",
+    0,
+    "marks"
+   ],
+   [
+    "excited2",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "excited2_layout",
+    0,
+    "type"
+   ],
+   [
+    "excited2",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "excited2_layout",
+    0,
+    "headline"
+   ],
+   [
+    "excited2",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "tired2_src",
+    0,
+    "image"
+   ],
+   [
+    "tired2_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "tired2_plot",
+    0,
+    "image"
+   ],
+   [
+    "tired2_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "tired2_src",
+    0,
+    "image"
+   ],
+   [
+    "tired2_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "tired2_layout",
+    0,
+    "base"
+   ],
+   [
+    "tired2",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "tired2_layout",
+    0,
+    "marks"
+   ],
+   [
+    "tired2",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "tired2_layout",
+    0,
+    "type"
+   ],
+   [
+    "tired2",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "tired2_layout",
+    0,
+    "headline"
+   ],
+   [
+    "tired2",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "over2_src",
+    0,
+    "image"
+   ],
+   [
+    "over2_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "over2_plot",
+    0,
+    "image"
+   ],
+   [
+    "over2_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "over2_src",
+    0,
+    "image"
+   ],
+   [
+    "over2_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "over2_layout",
+    0,
+    "base"
+   ],
+   [
+    "over2",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "over2_layout",
+    0,
+    "marks"
+   ],
+   [
+    "over2",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "over2_layout",
+    0,
+    "type"
+   ],
+   [
+    "over2",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "over2_layout",
+    0,
+    "headline"
+   ],
+   [
+    "over2",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "oneyear_src",
+    0,
+    "image"
+   ],
+   [
+    "oneyear_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "oneyear_plot",
+    0,
+    "image"
+   ],
+   [
+    "oneyear_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "oneyear_src",
+    0,
+    "image"
+   ],
+   [
+    "oneyear_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "oneyear_layout",
+    0,
+    "base"
+   ],
+   [
+    "oneyear",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "oneyear_layout",
+    0,
+    "marks"
+   ],
+   [
+    "oneyear",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "oneyear_layout",
+    0,
+    "type"
+   ],
+   [
+    "oneyear",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "oneyear_layout",
+    0,
+    "headline"
+   ],
+   [
+    "oneyear",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "lockup_src",
+    0,
+    "image"
+   ],
+   [
+    "lockup_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "lockup_layout",
+    0,
+    "base"
+   ],
+   [
+    "lockup",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "lockup_layout",
+    0,
+    "marks"
+   ],
+   [
+    "lockup",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "lockup_layout",
+    0,
+    "type"
+   ],
+   [
+    "lockup",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "lockup_layout",
+    0,
+    "headline"
+   ],
+   [
+    "lockup",
+    0,
+    "headline"
+   ]
+  ]
+ ]
+}

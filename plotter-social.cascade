@@ -1,0 +1,221 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Plotter social",
+    "created": "2026-11-05T15:40:00Z"
+  },
+  "editor": {
+    "id": "plotter-social",
+    "outputs": [
+      {
+        "id": "post",
+        "node": "foil",
+        "port": "image",
+        "label": "Post",
+        "format": "png",
+        "view": true
+      }
+    ],
+    "parameters": [
+      {
+        "id": "format",
+        "node": "layout",
+        "label": "Format",
+        "prop": "format"
+      },
+      {
+        "id": "layout",
+        "node": "layout",
+        "label": "Layout",
+        "prop": "layout"
+      },
+      {
+        "id": "headline",
+        "node": "layout",
+        "label": "Headline",
+        "prop": "headline"
+      },
+      {
+        "id": "subline",
+        "node": "layout",
+        "label": "Subline",
+        "prop": "subline"
+      },
+      {
+        "id": "credit",
+        "node": "layout",
+        "label": "Credit",
+        "prop": "credit"
+      },
+      {
+        "id": "mode",
+        "node": "plotter",
+        "label": "Marks",
+        "prop": "mode"
+      },
+      {
+        "id": "spacing",
+        "node": "plotter",
+        "label": "Line spacing",
+        "prop": "spacing"
+      },
+      {
+        "id": "threshold",
+        "node": "plotter",
+        "label": "Threshold",
+        "prop": "threshold"
+      },
+      {
+        "id": "weight",
+        "node": "plotter",
+        "label": "Stroke weight",
+        "prop": "weight"
+      },
+      {
+        "id": "detail",
+        "node": "plotter",
+        "label": "Detail",
+        "prop": "detail"
+      },
+      {
+        "id": "pixelSize",
+        "node": "plotter",
+        "label": "Pixel size",
+        "prop": "pixelSize"
+      },
+      {
+        "id": "pixelThreshold",
+        "node": "plotter",
+        "label": "Pixel threshold",
+        "prop": "pixelThreshold"
+      },
+      {
+        "id": "direction",
+        "node": "plotter",
+        "label": "Plot direction",
+        "prop": "direction"
+      },
+      {
+        "id": "duration",
+        "node": "plotter",
+        "label": "Plot duration (frames)",
+        "prop": "duration"
+      },
+      {
+        "id": "easing",
+        "node": "plotter",
+        "label": "Easing",
+        "prop": "easing"
+      },
+      {
+        "id": "foil",
+        "node": "foil",
+        "label": "Foil",
+        "prop": "enabled"
+      },
+      {
+        "id": "foilTarget",
+        "node": "foil",
+        "label": "Foil on",
+        "prop": "target"
+      },
+      {
+        "id": "foilLook",
+        "node": "foil",
+        "label": "Foil look",
+        "prop": "look"
+      },
+      {
+        "id": "sheen",
+        "node": "foil",
+        "label": "Sheen",
+        "prop": "sheen"
+      },
+      {
+        "id": "textDuration",
+        "node": "layout",
+        "prop": "textDuration",
+        "label": "Type plot duration (frames; 0 = always shown)"
+      }
+    ],
+    "title": "Plotter social",
+    "assets": [
+      "renders/plotter-social/_assets/hand.ttf",
+      "renders/plotter-social/_assets/wordmark.webp"
+    ],
+    "freeze": [
+      {
+        "node": "source",
+        "output": "image",
+        "snapshot": "frozen/source.json"
+      }
+    ]
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [460, 40],
+      "content": "New Conditions: Human First social posts from Marcus's HTML plotter tool.\n\nsource (file path, or a procedural rock) -> plotter (the tool's scanline / pixels / outline / quadtree marks and ink shader; plots in over `duration` frames in `direction`) -> layout (format, layout preset, headline / subline / credit, paper) -> foil (finishing pass; iridescent holo or chrome foil on the headline, the marks or both).\n\nStill: render one frame past the plot (e.g. 90). Animation: render 1-96 into renders/plotter-social/anim, then cook `video` alone with enabled on to write the mp4, and switch it off again."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "source",
+      "module": "project.plotter-source",
+      "position": [40, 40],
+      "source": "project"
+    },
+    {
+      "id": "plotter",
+      "module": "project.plotter",
+      "position": [40, 200],
+      "source": "project",
+      "props": {
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "layout",
+      "module": "project.social-layout",
+      "position": [40, 360],
+      "source": "project",
+      "props": {
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "foil",
+      "module": "project.foil",
+      "position": [40, 520],
+      "source": "project",
+      "props": {
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "video",
+      "module": "project.frames-to-video",
+      "position": [300, 520],
+      "source": "project"
+    }
+  ],
+  "connections": [
+     [["source", 0, "image"], ["plotter", 0, "image"]],
+     [["plotter", 0, "image"], ["layout", 0, "marks"]],
+     [["source", 0, "image"], ["layout", 0, "source"]],
+     [["layout", 0, "base"], ["foil", 0, "base"]],
+     [["layout", 0, "marks"], ["foil", 0, "marks"]],
+     [["layout", 0, "type"], ["foil", 0, "type"]],
+     [["layout", 0, "headline"], ["foil", 0, "headline"]]
+  ]
+}

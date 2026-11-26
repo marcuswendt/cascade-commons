@@ -1,0 +1,2299 @@
+{
+ "version": "0.2",
+ "metadata": {
+  "name": "Human First · opener 7 heads storyboard",
+  "created": "2026-11-25T09:30:00Z"
+ },
+ "editor": {
+  "id": "heads-storyboard",
+  "title": "Heads storyboard",
+  "outputs": [
+   {
+    "id": "pixhead",
+    "node": "pixhead",
+    "port": "image",
+    "label": "pixhead",
+    "format": "png",
+    "view": true
+   },
+   {
+    "id": "outlinehead",
+    "node": "outlinehead",
+    "port": "image",
+    "label": "outlinehead",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "mosaicpix",
+    "node": "mosaicpix",
+    "port": "image",
+    "label": "mosaicpix",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "outlinecrowd",
+    "node": "outlinecrowd",
+    "port": "image",
+    "label": "outlinecrowd",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "wordunsure",
+    "node": "wordunsure",
+    "port": "image",
+    "label": "wordunsure",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "wordtired",
+    "node": "wordtired",
+    "port": "image",
+    "label": "wordtired",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "wordcurious",
+    "node": "wordcurious",
+    "port": "image",
+    "label": "wordcurious",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "wordover",
+    "node": "wordover",
+    "port": "image",
+    "label": "wordover",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "allofus",
+    "node": "allofus",
+    "port": "image",
+    "label": "allofus",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "copyA",
+    "node": "copyA",
+    "port": "image",
+    "label": "copyA",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "copyB",
+    "node": "copyB",
+    "port": "image",
+    "label": "copyB",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "copyD",
+    "node": "copyD",
+    "port": "image",
+    "label": "copyD",
+    "format": "png",
+    "view": false
+   },
+   {
+    "id": "endcard",
+    "node": "endcard",
+    "port": "image",
+    "label": "endcard",
+    "format": "png",
+    "view": false
+   }
+  ]
+ },
+ "annotations": [
+  {
+   "id": "readme",
+   "type": "Text",
+   "position": [
+    40,
+    700
+   ],
+   "content": "Opener 7 (shutter-edit heads) storyboard frames. Sources: Ray's 12 Midjourney heads (Figma 419 Human First, page Ray) staged in renders/heads-storyboard/_src. Each column: file -> plotter -> social layout -> foil. Still frames only (duration 0)."
+  }
+ ],
+ "nodes": [
+  {
+   "id": "pixhead_src",
+   "module": "cascade.image.Image",
+   "position": [
+    40,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-storyboard/_src/card.png"
+    }
+   }
+  },
+  {
+   "id": "pixhead_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    40,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "pixels"
+    },
+    "pixelSize": {
+     "value": 9
+    },
+    "pixelThreshold": {
+     "value": 0.42
+    },
+    "tones": {
+     "value": 3
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "pixhead_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    40,
+    360
+   ],
+   "props": {
+    "headline": {
+     "value": ""
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "pixhead",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    40,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "marks"
+    },
+    "silver": {
+     "value": 0.4
+    }
+   }
+  },
+  {
+   "id": "outlinehead_src",
+   "module": "cascade.image.Image",
+   "position": [
+    300,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-storyboard/_src/head_big.png"
+    }
+   }
+  },
+  {
+   "id": "outlinehead_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    300,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 2
+    },
+    "outlineWeight": {
+     "value": 1.5
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "outlinehead_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    300,
+    360
+   ],
+   "props": {
+    "headline": {
+     "value": ""
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 0.85
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "outlinehead",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    300,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  },
+  {
+   "id": "mosaicpix_src",
+   "module": "cascade.image.Image",
+   "position": [
+    560,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-storyboard/_src/mosaic.png"
+    }
+   }
+  },
+  {
+   "id": "mosaicpix_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    560,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "pixels"
+    },
+    "pixelSize": {
+     "value": 8
+    },
+    "pixelThreshold": {
+     "value": 0.22
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "mosaicpix_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    560,
+    360
+   ],
+   "props": {
+    "headline": {
+     "value": ""
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "photo": {
+     "value": 1.0
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "mosaicpix",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    560,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "marks"
+    },
+    "silver": {
+     "value": 0.4
+    }
+   }
+  },
+  {
+   "id": "outlinecrowd_src",
+   "module": "cascade.image.Image",
+   "position": [
+    820,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-storyboard/_src/crowd5.png"
+    }
+   }
+  },
+  {
+   "id": "outlinecrowd_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    820,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 2
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "outlinecrowd_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    820,
+    360
+   ],
+   "props": {
+    "headline": {
+     "value": ""
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "outlinecrowd",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    820,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  },
+  {
+   "id": "wordunsure_src",
+   "module": "cascade.image.Image",
+   "position": [
+    1080,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-storyboard/_src/head_big.png"
+    }
+   }
+  },
+  {
+   "id": "wordunsure_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    1080,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 2
+    },
+    "outlineWeight": {
+     "value": 1.5
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "wordunsure_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    1080,
+    360
+   ],
+   "props": {
+    "headline": {
+     "value": "Unsure."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "layout": {
+     "value": "title-over"
+    },
+    "photo": {
+     "value": 0.85
+    },
+    "headlineSize": {
+     "value": 150
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "wordunsure",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    1080,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  },
+  {
+   "id": "wordtired_src",
+   "module": "cascade.image.Image",
+   "position": [
+    1340,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-storyboard/_src/head_b.png"
+    }
+   }
+  },
+  {
+   "id": "wordtired_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    1340,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 2
+    },
+    "outlineWeight": {
+     "value": 1.5
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "wordtired_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    1340,
+    360
+   ],
+   "props": {
+    "headline": {
+     "value": "Tired."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "layout": {
+     "value": "title-over"
+    },
+    "photo": {
+     "value": 0.85
+    },
+    "headlineSize": {
+     "value": 150
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "wordtired",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    1340,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  },
+  {
+   "id": "wordcurious_src",
+   "module": "cascade.image.Image",
+   "position": [
+    1600,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-storyboard/_src/head_c.png"
+    }
+   }
+  },
+  {
+   "id": "wordcurious_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    1600,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 2
+    },
+    "outlineWeight": {
+     "value": 1.5
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "wordcurious_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    1600,
+    360
+   ],
+   "props": {
+    "headline": {
+     "value": "Curious."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "layout": {
+     "value": "title-over"
+    },
+    "photo": {
+     "value": 0.85
+    },
+    "headlineSize": {
+     "value": 150
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "wordcurious",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    1600,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  },
+  {
+   "id": "wordover_src",
+   "module": "cascade.image.Image",
+   "position": [
+    1860,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-storyboard/_src/head_d.png"
+    }
+   }
+  },
+  {
+   "id": "wordover_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    1860,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 2
+    },
+    "outlineWeight": {
+     "value": 1.5
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "wordover_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    1860,
+    360
+   ],
+   "props": {
+    "headline": {
+     "value": "Overwhelmed."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "layout": {
+     "value": "title-over"
+    },
+    "photo": {
+     "value": 0.85
+    },
+    "headlineSize": {
+     "value": 112
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "wordover",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    1860,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  },
+  {
+   "id": "allofus_src",
+   "module": "cascade.image.Image",
+   "position": [
+    2120,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-storyboard/_src/crowd5.png"
+    }
+   }
+  },
+  {
+   "id": "allofus_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    2120,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "outline"
+    },
+    "outlineDetail": {
+     "value": 2
+    },
+    "outlineWeight": {
+     "value": 1.5
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "allofus_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    2120,
+    360
+   ],
+   "props": {
+    "headline": {
+     "value": "All of us."
+    },
+    "subline": {
+     "value": ""
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "layout": {
+     "value": "title-over"
+    },
+    "photo": {
+     "value": 0.85
+    },
+    "headlineSize": {
+     "value": 150
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "allofus",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    2120,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  },
+  {
+   "id": "copyA_src",
+   "module": "cascade.image.Image",
+   "position": [
+    2380,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-storyboard/_src/crowd55.png"
+    }
+   }
+  },
+  {
+   "id": "copyA_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    2380,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "pixels"
+    },
+    "pixelSize": {
+     "value": 9
+    },
+    "pixelThreshold": {
+     "value": 0.16
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "copyA_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    2380,
+    360
+   ],
+   "props": {
+    "headline": {
+     "value": "Everyone\nfelt it."
+    },
+    "subline": {
+     "value": "We gave it a year."
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "layout": {
+     "value": "title-top"
+    },
+    "headlineSize": {
+     "value": 104
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "copyA",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    2380,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  },
+  {
+   "id": "copyB_src",
+   "module": "cascade.image.Image",
+   "position": [
+    2640,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-storyboard/_src/crowd55.png"
+    }
+   }
+  },
+  {
+   "id": "copyB_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    2640,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "pixels"
+    },
+    "pixelSize": {
+     "value": 9
+    },
+    "pixelThreshold": {
+     "value": 0.16
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "copyB_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    2640,
+    360
+   ],
+   "props": {
+    "headline": {
+     "value": "Too much,\ntoo fast."
+    },
+    "subline": {
+     "value": "For everyone. We took a year to find our footing."
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "layout": {
+     "value": "title-top"
+    },
+    "headlineSize": {
+     "value": 104
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "copyB",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    2640,
+    520
+   ],
+   "props": {
+    "enabled": {
+     "value": false
+    }
+   }
+  },
+  {
+   "id": "copyD_src",
+   "module": "cascade.image.Image",
+   "position": [
+    2900,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-storyboard/_src/mosaic.png"
+    }
+   }
+  },
+  {
+   "id": "copyD_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    2900,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "pixels"
+    },
+    "pixelSize": {
+     "value": 8
+    },
+    "pixelThreshold": {
+     "value": 0.16
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "copyD_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    2900,
+    360
+   ],
+   "props": {
+    "headline": {
+     "value": "Not one face."
+    },
+    "subline": {
+     "value": "All of us. A year of learning to see again."
+    },
+    "credit": {
+     "value": ""
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "layout": {
+     "value": "title-top"
+    },
+    "headlineSize": {
+     "value": 104
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "copyD",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    2900,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "marks"
+    },
+    "silver": {
+     "value": 0.4
+    }
+   }
+  },
+  {
+   "id": "endcard_src",
+   "module": "cascade.image.Image",
+   "position": [
+    3160,
+    40
+   ],
+   "props": {
+    "file": {
+     "value": "renders/heads-storyboard/_src/card.png"
+    }
+   }
+  },
+  {
+   "id": "endcard_plot",
+   "module": "project.plotter",
+   "source": "project",
+   "position": [
+    3160,
+    200
+   ],
+   "props": {
+    "mode": {
+     "value": "pixels"
+    },
+    "pixelSize": {
+     "value": 9
+    },
+    "pixelThreshold": {
+     "value": 0.42
+    },
+    "tones": {
+     "value": 3
+    },
+    "duration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "endcard_layout",
+   "module": "project.social-layout",
+   "source": "project",
+   "position": [
+    3160,
+    360
+   ],
+   "props": {
+    "layout": {
+     "value": "title-top"
+    },
+    "headline": {
+     "value": "New\nConditions"
+    },
+    "subline": {
+     "value": "Human First. Coming December."
+    },
+    "credit": {
+     "value": "Volume 01 · by FIELD.IO"
+    },
+    "masthead": {
+     "value": "none"
+    },
+    "textDuration": {
+     "value": 0
+    }
+   }
+  },
+  {
+   "id": "endcard",
+   "module": "project.foil",
+   "source": "project",
+   "position": [
+    3160,
+    520
+   ],
+   "props": {
+    "target": {
+     "value": "both"
+    },
+    "silver": {
+     "value": 0.25
+    }
+   }
+  }
+ ],
+ "connections": [
+  [
+   [
+    "pixhead_src",
+    0,
+    "image"
+   ],
+   [
+    "pixhead_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "pixhead_plot",
+    0,
+    "image"
+   ],
+   [
+    "pixhead_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "pixhead_src",
+    0,
+    "image"
+   ],
+   [
+    "pixhead_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "pixhead_layout",
+    0,
+    "base"
+   ],
+   [
+    "pixhead",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "pixhead_layout",
+    0,
+    "marks"
+   ],
+   [
+    "pixhead",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "pixhead_layout",
+    0,
+    "type"
+   ],
+   [
+    "pixhead",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "pixhead_layout",
+    0,
+    "headline"
+   ],
+   [
+    "pixhead",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "outlinehead_src",
+    0,
+    "image"
+   ],
+   [
+    "outlinehead_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "outlinehead_plot",
+    0,
+    "image"
+   ],
+   [
+    "outlinehead_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "outlinehead_src",
+    0,
+    "image"
+   ],
+   [
+    "outlinehead_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "outlinehead_layout",
+    0,
+    "base"
+   ],
+   [
+    "outlinehead",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "outlinehead_layout",
+    0,
+    "marks"
+   ],
+   [
+    "outlinehead",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "outlinehead_layout",
+    0,
+    "type"
+   ],
+   [
+    "outlinehead",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "outlinehead_layout",
+    0,
+    "headline"
+   ],
+   [
+    "outlinehead",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "mosaicpix_src",
+    0,
+    "image"
+   ],
+   [
+    "mosaicpix_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "mosaicpix_plot",
+    0,
+    "image"
+   ],
+   [
+    "mosaicpix_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "mosaicpix_src",
+    0,
+    "image"
+   ],
+   [
+    "mosaicpix_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "mosaicpix_layout",
+    0,
+    "base"
+   ],
+   [
+    "mosaicpix",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "mosaicpix_layout",
+    0,
+    "marks"
+   ],
+   [
+    "mosaicpix",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "mosaicpix_layout",
+    0,
+    "type"
+   ],
+   [
+    "mosaicpix",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "mosaicpix_layout",
+    0,
+    "headline"
+   ],
+   [
+    "mosaicpix",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "outlinecrowd_src",
+    0,
+    "image"
+   ],
+   [
+    "outlinecrowd_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "outlinecrowd_plot",
+    0,
+    "image"
+   ],
+   [
+    "outlinecrowd_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "outlinecrowd_src",
+    0,
+    "image"
+   ],
+   [
+    "outlinecrowd_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "outlinecrowd_layout",
+    0,
+    "base"
+   ],
+   [
+    "outlinecrowd",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "outlinecrowd_layout",
+    0,
+    "marks"
+   ],
+   [
+    "outlinecrowd",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "outlinecrowd_layout",
+    0,
+    "type"
+   ],
+   [
+    "outlinecrowd",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "outlinecrowd_layout",
+    0,
+    "headline"
+   ],
+   [
+    "outlinecrowd",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "wordunsure_src",
+    0,
+    "image"
+   ],
+   [
+    "wordunsure_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "wordunsure_plot",
+    0,
+    "image"
+   ],
+   [
+    "wordunsure_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "wordunsure_src",
+    0,
+    "image"
+   ],
+   [
+    "wordunsure_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "wordunsure_layout",
+    0,
+    "base"
+   ],
+   [
+    "wordunsure",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "wordunsure_layout",
+    0,
+    "marks"
+   ],
+   [
+    "wordunsure",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "wordunsure_layout",
+    0,
+    "type"
+   ],
+   [
+    "wordunsure",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "wordunsure_layout",
+    0,
+    "headline"
+   ],
+   [
+    "wordunsure",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "wordtired_src",
+    0,
+    "image"
+   ],
+   [
+    "wordtired_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "wordtired_plot",
+    0,
+    "image"
+   ],
+   [
+    "wordtired_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "wordtired_src",
+    0,
+    "image"
+   ],
+   [
+    "wordtired_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "wordtired_layout",
+    0,
+    "base"
+   ],
+   [
+    "wordtired",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "wordtired_layout",
+    0,
+    "marks"
+   ],
+   [
+    "wordtired",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "wordtired_layout",
+    0,
+    "type"
+   ],
+   [
+    "wordtired",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "wordtired_layout",
+    0,
+    "headline"
+   ],
+   [
+    "wordtired",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "wordcurious_src",
+    0,
+    "image"
+   ],
+   [
+    "wordcurious_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "wordcurious_plot",
+    0,
+    "image"
+   ],
+   [
+    "wordcurious_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "wordcurious_src",
+    0,
+    "image"
+   ],
+   [
+    "wordcurious_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "wordcurious_layout",
+    0,
+    "base"
+   ],
+   [
+    "wordcurious",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "wordcurious_layout",
+    0,
+    "marks"
+   ],
+   [
+    "wordcurious",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "wordcurious_layout",
+    0,
+    "type"
+   ],
+   [
+    "wordcurious",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "wordcurious_layout",
+    0,
+    "headline"
+   ],
+   [
+    "wordcurious",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "wordover_src",
+    0,
+    "image"
+   ],
+   [
+    "wordover_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "wordover_plot",
+    0,
+    "image"
+   ],
+   [
+    "wordover_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "wordover_src",
+    0,
+    "image"
+   ],
+   [
+    "wordover_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "wordover_layout",
+    0,
+    "base"
+   ],
+   [
+    "wordover",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "wordover_layout",
+    0,
+    "marks"
+   ],
+   [
+    "wordover",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "wordover_layout",
+    0,
+    "type"
+   ],
+   [
+    "wordover",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "wordover_layout",
+    0,
+    "headline"
+   ],
+   [
+    "wordover",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "allofus_src",
+    0,
+    "image"
+   ],
+   [
+    "allofus_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "allofus_plot",
+    0,
+    "image"
+   ],
+   [
+    "allofus_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "allofus_src",
+    0,
+    "image"
+   ],
+   [
+    "allofus_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "allofus_layout",
+    0,
+    "base"
+   ],
+   [
+    "allofus",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "allofus_layout",
+    0,
+    "marks"
+   ],
+   [
+    "allofus",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "allofus_layout",
+    0,
+    "type"
+   ],
+   [
+    "allofus",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "allofus_layout",
+    0,
+    "headline"
+   ],
+   [
+    "allofus",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "copyA_src",
+    0,
+    "image"
+   ],
+   [
+    "copyA_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "copyA_plot",
+    0,
+    "image"
+   ],
+   [
+    "copyA_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "copyA_src",
+    0,
+    "image"
+   ],
+   [
+    "copyA_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "copyA_layout",
+    0,
+    "base"
+   ],
+   [
+    "copyA",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "copyA_layout",
+    0,
+    "marks"
+   ],
+   [
+    "copyA",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "copyA_layout",
+    0,
+    "type"
+   ],
+   [
+    "copyA",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "copyA_layout",
+    0,
+    "headline"
+   ],
+   [
+    "copyA",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "copyB_src",
+    0,
+    "image"
+   ],
+   [
+    "copyB_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "copyB_plot",
+    0,
+    "image"
+   ],
+   [
+    "copyB_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "copyB_src",
+    0,
+    "image"
+   ],
+   [
+    "copyB_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "copyB_layout",
+    0,
+    "base"
+   ],
+   [
+    "copyB",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "copyB_layout",
+    0,
+    "marks"
+   ],
+   [
+    "copyB",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "copyB_layout",
+    0,
+    "type"
+   ],
+   [
+    "copyB",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "copyB_layout",
+    0,
+    "headline"
+   ],
+   [
+    "copyB",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "copyD_src",
+    0,
+    "image"
+   ],
+   [
+    "copyD_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "copyD_plot",
+    0,
+    "image"
+   ],
+   [
+    "copyD_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "copyD_src",
+    0,
+    "image"
+   ],
+   [
+    "copyD_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "copyD_layout",
+    0,
+    "base"
+   ],
+   [
+    "copyD",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "copyD_layout",
+    0,
+    "marks"
+   ],
+   [
+    "copyD",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "copyD_layout",
+    0,
+    "type"
+   ],
+   [
+    "copyD",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "copyD_layout",
+    0,
+    "headline"
+   ],
+   [
+    "copyD",
+    0,
+    "headline"
+   ]
+  ],
+  [
+   [
+    "endcard_src",
+    0,
+    "image"
+   ],
+   [
+    "endcard_plot",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "endcard_plot",
+    0,
+    "image"
+   ],
+   [
+    "endcard_layout",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "endcard_src",
+    0,
+    "image"
+   ],
+   [
+    "endcard_layout",
+    0,
+    "source"
+   ]
+  ],
+  [
+   [
+    "endcard_layout",
+    0,
+    "base"
+   ],
+   [
+    "endcard",
+    0,
+    "base"
+   ]
+  ],
+  [
+   [
+    "endcard_layout",
+    0,
+    "marks"
+   ],
+   [
+    "endcard",
+    0,
+    "marks"
+   ]
+  ],
+  [
+   [
+    "endcard_layout",
+    0,
+    "type"
+   ],
+   [
+    "endcard",
+    0,
+    "type"
+   ]
+  ],
+  [
+   [
+    "endcard_layout",
+    0,
+    "headline"
+   ],
+   [
+    "endcard",
+    0,
+    "headline"
+   ]
+  ]
+ ]
+}

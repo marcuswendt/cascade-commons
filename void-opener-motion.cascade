@@ -1,0 +1,600 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Void opener motion test: A to C3, 10s"
+  },
+  "nodes": [
+    {
+      "id": "p-a1",
+      "module": "cascade.image.Image",
+      "position": [4200, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/void-opener-motion/plates/a1.png"
+      }
+    },
+    {
+      "id": "p-s00",
+      "module": "cascade.image.Image",
+      "position": [3680, 230],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/void-opener-motion/plates-paper/smear-00.png"
+      }
+    },
+    {
+      "id": "p-s01",
+      "module": "cascade.image.Image",
+      "position": [4460, 230],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/void-opener-motion/plates-paper/smear-01.png"
+      }
+    },
+    {
+      "id": "p-s02",
+      "module": "cascade.image.Image",
+      "position": [3420, 230],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/void-opener-motion/plates-paper/smear-02.png"
+      }
+    },
+    {
+      "id": "p-s03",
+      "module": "cascade.image.Image",
+      "position": [4720, 230],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/void-opener-motion/plates-paper/smear-03.png"
+      }
+    },
+    {
+      "id": "p-s04",
+      "module": "cascade.image.Image",
+      "position": [3160, 230],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/void-opener-motion/plates-paper/smear-04.png"
+      }
+    },
+    {
+      "id": "p-s05",
+      "module": "cascade.image.Image",
+      "position": [4980, 230],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/void-opener-motion/plates-paper/smear-05.png"
+      }
+    },
+    {
+      "id": "p-s06",
+      "module": "cascade.image.Image",
+      "position": [2900, 230],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/void-opener-motion/plates-paper/smear-06.png"
+      }
+    },
+    {
+      "id": "p-s07",
+      "module": "cascade.image.Image",
+      "position": [5240, 230],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/void-opener-motion/plates-paper/smear-07.png"
+      }
+    },
+    {
+      "id": "p-s08",
+      "module": "cascade.image.Image",
+      "position": [2640, 230],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/void-opener-motion/plates-paper/smear-08.png"
+      }
+    },
+    {
+      "id": "p-a2",
+      "module": "cascade.image.Image",
+      "position": [5500, 230],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/void-opener-motion/plates/a2.png"
+      }
+    },
+    {
+      "id": "p-a3",
+      "module": "cascade.image.Image",
+      "position": [2380, 230],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/void-opener-motion/plates/a3-pic.png"
+      }
+    },
+    {
+      "id": "p-c3",
+      "module": "cascade.image.Image",
+      "position": [4460, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/void-opener-motion/plates/c3-pic.png"
+      }
+    },
+    {
+      "id": "a1-drift",
+      "module": "cascade.image.Composite",
+      "position": [3940, 230],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal",
+        "placeScale": {
+          "value": 1,
+          "channel": {
+            "keys": [
+              {
+                "frame": 1,
+                "value": 1,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 60,
+                "value": 1.03,
+                "interpolation": "linear"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "c3-push",
+      "module": "cascade.image.Composite",
+      "position": [4200, 230],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal",
+        "placeScale": {
+          "value": 1,
+          "channel": {
+            "keys": [
+              {
+                "frame": 145,
+                "value": 1,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 192,
+                "value": 1.1,
+                "interpolation": "linear"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "end-ground",
+      "module": "cascade.image.Color",
+      "position": [3940, 40],
+      "source": "stdlib",
+      "props": {
+        "color": [0.04, 0.04, 0.04, 1],
+        "resolution": [1080, 1350]
+      }
+    },
+    {
+      "id": "cut",
+      "module": "cascade.core.Switch",
+      "position": [3940, 420],
+      "source": "stdlib",
+      "props": {
+        "index": {
+          "value": 0,
+          "channel": {
+            "keys": [
+              {
+                "frame": 1,
+                "value": 0,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 61,
+                "value": 1,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 75,
+                "value": 2,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 87,
+                "value": 3,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 97,
+                "value": 4,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 105,
+                "value": 5,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 112,
+                "value": 6,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 118,
+                "value": 7,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 123,
+                "value": 8,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 127,
+                "value": 9,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 130,
+                "value": 10,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 133,
+                "value": 11,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 145,
+                "value": 12,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 193,
+                "value": 13,
+                "interpolation": "constant"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "scrim-ramp",
+      "module": "cascade.image.Ramp",
+      "position": [4200, 420],
+      "source": "stdlib",
+      "props": {
+        "type": "vertical",
+        "resolution": [1080, 1350],
+        "points": [
+          {
+            "position": 0,
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.55,
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "interpolation": "smooth"
+          },
+          {
+            "position": 0.93,
+            "color": {
+              "r": 0.32,
+              "g": 0.32,
+              "b": 0.32
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 1,
+            "color": {
+              "r": 0.32,
+              "g": 0.32,
+              "b": 0.32
+            },
+            "interpolation": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "scrim",
+      "module": "cascade.image.Composite",
+      "position": [3940, 610],
+      "source": "stdlib",
+      "props": {
+        "fitMode": "stretch",
+        "opacity": {
+          "value": 1,
+          "channel": {
+            "keys": [
+              {
+                "frame": 24,
+                "value": 0,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 36,
+                "value": 1,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 132,
+                "value": 1,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 133,
+                "value": 0,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 156,
+                "value": 0,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 168,
+                "value": 1,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 192,
+                "value": 1,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 193,
+                "value": 0,
+                "interpolation": "linear"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "beat-1",
+      "module": "cascade.image.Text",
+      "position": [4200, 610],
+      "source": "stdlib",
+      "props": {
+        "text": "We're not short of images.",
+        "font": "assets/void-opener/HelveticaNowDisplay.otf",
+        "fontSize": 46,
+        "resolution": [1080, 1350],
+        "offset": [0, 540],
+        "letterSpacing": -0.5
+      }
+    },
+    {
+      "id": "beat-1-over",
+      "module": "cascade.image.Composite",
+      "position": [3940, 800],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal",
+        "fitMode": "stretch",
+        "opacity": {
+          "value": 1,
+          "channel": {
+            "keys": [
+              {
+                "frame": 24,
+                "value": 0,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 36,
+                "value": 1,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 132,
+                "value": 1,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 133,
+                "value": 0,
+                "interpolation": "linear"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "beat-2",
+      "module": "cascade.image.Text",
+      "position": [4200, 800],
+      "source": "stdlib",
+      "props": {
+        "text": "We're short of seeing.",
+        "font": "assets/void-opener/HelveticaNowDisplay.otf",
+        "fontSize": 46,
+        "resolution": [1080, 1350],
+        "offset": [0, 540],
+        "letterSpacing": -0.5
+      }
+    },
+    {
+      "id": "beat-2-over",
+      "module": "cascade.image.Composite",
+      "position": [3940, 990],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal",
+        "fitMode": "stretch",
+        "opacity": {
+          "value": 1,
+          "channel": {
+            "keys": [
+              {
+                "frame": 156,
+                "value": 0,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 168,
+                "value": 1,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 192,
+                "value": 1,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 193,
+                "value": 0,
+                "interpolation": "linear"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "wordmark",
+      "module": "cascade.image.Image",
+      "position": [4200, 990],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/heads-cut/_src/wordmark-stacked.png",
+        "resolutionMode": "fixed",
+        "fixedResolution": [800, 281]
+      }
+    },
+    {
+      "id": "wordmark-over",
+      "module": "cascade.image.Composite",
+      "position": [3940, 1180],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "screen",
+        "fitMode": "native",
+        "place": [0, -90],
+        "opacity": {
+          "value": 1,
+          "channel": {
+            "keys": [
+              {
+                "frame": 193,
+                "value": 0,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 207,
+                "value": 1,
+                "interpolation": "linear"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "lockup-line",
+      "module": "cascade.image.Text",
+      "position": [4200, 1180],
+      "source": "stdlib",
+      "props": {
+        "text": "Volume 01, Human First. Pre-order now.",
+        "font": "assets/void-opener/HelveticaNowDisplay.otf",
+        "fontSize": 40,
+        "color": [0.9, 0.9, 0.9, 1],
+        "resolution": [1080, 1350],
+        "offset": [0, 170],
+        "letterSpacing": -0.4
+      }
+    },
+    {
+      "id": "lockup-over",
+      "module": "cascade.image.Composite",
+      "position": [3940, 1370],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal",
+        "fitMode": "stretch",
+        "opacity": {
+          "value": 1,
+          "channel": {
+            "keys": [
+              {
+                "frame": 208,
+                "value": 0,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 222,
+                "value": 1,
+                "interpolation": "linear"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "final",
+      "module": "cascade.image.Composite",
+      "position": [5760, 230],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal"
+      }
+    }
+  ],
+  "connections": [
+     [["end-ground", 0, "image"], ["a1-drift", 0, "image1"]],
+     [["p-a1", 0, "image"], ["a1-drift", 1, "image2"]],
+     [["end-ground", 0, "image"], ["c3-push", 0, "image1"]],
+     [["p-c3", 0, "image"], ["c3-push", 1, "image2"]],
+     [["a1-drift", 0, "image"], ["cut", 0, "inputs"]],
+     [["p-s00", 0, "image"], ["cut", 0, "inputs"]],
+     [["p-s01", 0, "image"], ["cut", 0, "inputs"]],
+     [["p-s02", 0, "image"], ["cut", 0, "inputs"]],
+     [["p-s03", 0, "image"], ["cut", 0, "inputs"]],
+     [["p-s04", 0, "image"], ["cut", 0, "inputs"]],
+     [["p-s05", 0, "image"], ["cut", 0, "inputs"]],
+     [["p-s06", 0, "image"], ["cut", 0, "inputs"]],
+     [["p-s07", 0, "image"], ["cut", 0, "inputs"]],
+     [["p-s08", 0, "image"], ["cut", 0, "inputs"]],
+     [["p-a2", 0, "image"], ["cut", 0, "inputs"]],
+     [["p-a3", 0, "image"], ["cut", 0, "inputs"]],
+     [["c3-push", 0, "image"], ["cut", 0, "inputs"]],
+     [["cut", 0, "output"], ["scrim", 0, "image1"]],
+     [["scrim-ramp", 0, "image"], ["scrim", 1, "image2"]],
+     [["scrim", 0, "image"], ["beat-1-over", 0, "image1"]],
+     [["beat-1", 0, "image"], ["beat-1-over", 1, "image2"]],
+     [["beat-1-over", 0, "image"], ["beat-2-over", 0, "image1"]],
+     [["beat-2", 0, "image"], ["beat-2-over", 1, "image2"]],
+     [["wordmark", 0, "image"], ["wordmark-over", 1, "image2"]],
+     [["wordmark-over", 0, "image"], ["lockup-over", 0, "image1"]],
+     [["lockup-line", 0, "image"], ["lockup-over", 1, "image2"]],
+     [["end-ground", 0, "image"], ["final", 0, "image1"]],
+     [["end-ground", 0, "image"], ["wordmark-over", 0, "image1"]],
+     [["lockup-over", 0, "image"], ["cut", 0, "inputs"]],
+     [["beat-2-over", 0, "image"], ["final", 1, "image2"]]
+  ]
+}

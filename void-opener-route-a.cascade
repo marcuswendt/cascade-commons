@@ -1,0 +1,1184 @@
+{
+ "version": "0.2",
+ "metadata": {
+  "name": "Void opener route A: the press run"
+ },
+ "nodes": [
+  {
+   "id": "ground-black",
+   "module": "cascade.image.Color",
+   "position": [
+    40,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "color": [
+     0.04,
+     0.04,
+     0.04,
+     1
+    ],
+    "resolution": [
+     1080,
+     1350
+    ]
+   }
+  },
+  {
+   "id": "hf",
+   "module": "cascade.image.Image",
+   "position": [
+    260,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/ps-hf.jpeg"
+   }
+  },
+  {
+   "id": "a1",
+   "module": "cascade.image.Composite",
+   "position": [
+    480,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "smear-img-00",
+   "module": "cascade.image.Image",
+   "position": [
+    700,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/ps-agency.jpeg"
+   }
+  },
+  {
+   "id": "smear-off-00",
+   "module": "cascade.image.Transform",
+   "position": [
+    920,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "translate": [
+     -28,
+     -450.0
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "smear-00",
+   "module": "cascade.image.Composite",
+   "position": [
+    1140,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 0.42,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "smear-img-01",
+   "module": "cascade.image.Image",
+   "position": [
+    1360,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/ps-sound.jpeg"
+   }
+  },
+  {
+   "id": "smear-off-01",
+   "module": "cascade.image.Transform",
+   "position": [
+    1580,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "translate": [
+     0,
+     -350.0
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "smear-01",
+   "module": "cascade.image.Composite",
+   "position": [
+    40,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 0.42,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "smear-img-02",
+   "module": "cascade.image.Image",
+   "position": [
+    260,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/on-press.jpeg"
+   }
+  },
+  {
+   "id": "smear-off-02",
+   "module": "cascade.image.Transform",
+   "position": [
+    480,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "translate": [
+     28,
+     -250.0
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "smear-02",
+   "module": "cascade.image.Composite",
+   "position": [
+    700,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 0.42,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "smear-img-03",
+   "module": "cascade.image.Image",
+   "position": [
+    920,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/ps-material.jpeg"
+   }
+  },
+  {
+   "id": "smear-off-03",
+   "module": "cascade.image.Transform",
+   "position": [
+    1140,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "translate": [
+     -14,
+     -150.0
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "smear-03",
+   "module": "cascade.image.Composite",
+   "position": [
+    1360,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 0.42,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "smear-img-04",
+   "module": "cascade.image.Image",
+   "position": [
+    1580,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/ps-wordmark.jpeg"
+   }
+  },
+  {
+   "id": "smear-off-04",
+   "module": "cascade.image.Transform",
+   "position": [
+    40,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "translate": [
+     14,
+     -50.0
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "smear-04",
+   "module": "cascade.image.Composite",
+   "position": [
+    260,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 0.42,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "smear-img-05",
+   "module": "cascade.image.Image",
+   "position": [
+    480,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/ps-handaxe.jpeg"
+   }
+  },
+  {
+   "id": "smear-off-05",
+   "module": "cascade.image.Transform",
+   "position": [
+    700,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "translate": [
+     -28,
+     50.0
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "smear-05",
+   "module": "cascade.image.Composite",
+   "position": [
+    920,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 0.42,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "smear-img-06",
+   "module": "cascade.image.Image",
+   "position": [
+    1140,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/ps-wheel.jpeg"
+   }
+  },
+  {
+   "id": "smear-off-06",
+   "module": "cascade.image.Transform",
+   "position": [
+    1360,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "translate": [
+     0,
+     150.0
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "smear-06",
+   "module": "cascade.image.Composite",
+   "position": [
+    1580,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 0.42,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "smear-img-07",
+   "module": "cascade.image.Image",
+   "position": [
+    40,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/ps-hf.jpeg"
+   }
+  },
+  {
+   "id": "smear-off-07",
+   "module": "cascade.image.Transform",
+   "position": [
+    260,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "translate": [
+     28,
+     250.0
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "smear-07",
+   "module": "cascade.image.Composite",
+   "position": [
+    480,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 0.42,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "smear-img-08",
+   "module": "cascade.image.Image",
+   "position": [
+    700,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/ps-agency.jpeg"
+   }
+  },
+  {
+   "id": "smear-off-08",
+   "module": "cascade.image.Transform",
+   "position": [
+    920,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "translate": [
+     -14,
+     350.0
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "smear-08",
+   "module": "cascade.image.Composite",
+   "position": [
+    1140,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 0.42,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "smear-img-09",
+   "module": "cascade.image.Image",
+   "position": [
+    1360,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/ps-sound.jpeg"
+   }
+  },
+  {
+   "id": "smear-off-09",
+   "module": "cascade.image.Transform",
+   "position": [
+    1580,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "translate": [
+     14,
+     450.0
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "a2",
+   "module": "cascade.image.Composite",
+   "position": [
+    40,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 0.6,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "handaxe-sheet",
+   "module": "cascade.image.Image",
+   "position": [
+    260,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/ps-handaxe.jpeg"
+   }
+  },
+  {
+   "id": "handaxe-crop",
+   "module": "cascade.image.Transform",
+   "position": [
+    480,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.7,
+     1.7
+    ],
+    "translate": [
+     60,
+     330
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "a3-pic",
+   "module": "cascade.image.Composite",
+   "position": [
+    700,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "a3-line",
+   "module": "cascade.image.Text",
+   "position": [
+    920,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "text": "We're short of seeing.",
+    "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+    "fontSize": 38,
+    "alignH": "left",
+    "alignV": "bottom",
+    "color": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "backgroundColor": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "resolution": [
+     1080,
+     1350
+    ],
+    "offset": [
+     60,
+     -70
+    ],
+    "lineHeight": 1.15,
+    "letterSpacing": -0.5
+   }
+  },
+  {
+   "id": "a3",
+   "module": "cascade.image.Composite",
+   "position": [
+    1140,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "screen",
+    "opacity": 1.0,
+    "fitMode": "stretch"
+   }
+  },
+  {
+   "id": "a1f",
+   "module": "cascade.image.Composite",
+   "position": [
+    1360,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "a2f",
+   "module": "cascade.image.Composite",
+   "position": [
+    1580,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "a3f",
+   "module": "cascade.image.Composite",
+   "position": [
+    40,
+    740
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  }
+ ],
+ "connections": [
+  [
+   [
+    "ground-black",
+    0,
+    "image"
+   ],
+   [
+    "a1",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "hf",
+    0,
+    "image"
+   ],
+   [
+    "a1",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "smear-img-00",
+    0,
+    "image"
+   ],
+   [
+    "smear-off-00",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "ground-black",
+    0,
+    "image"
+   ],
+   [
+    "smear-00",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "smear-off-00",
+    0,
+    "image"
+   ],
+   [
+    "smear-00",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "smear-img-01",
+    0,
+    "image"
+   ],
+   [
+    "smear-off-01",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "smear-00",
+    0,
+    "image"
+   ],
+   [
+    "smear-01",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "smear-off-01",
+    0,
+    "image"
+   ],
+   [
+    "smear-01",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "smear-img-02",
+    0,
+    "image"
+   ],
+   [
+    "smear-off-02",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "smear-01",
+    0,
+    "image"
+   ],
+   [
+    "smear-02",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "smear-off-02",
+    0,
+    "image"
+   ],
+   [
+    "smear-02",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "smear-img-03",
+    0,
+    "image"
+   ],
+   [
+    "smear-off-03",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "smear-02",
+    0,
+    "image"
+   ],
+   [
+    "smear-03",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "smear-off-03",
+    0,
+    "image"
+   ],
+   [
+    "smear-03",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "smear-img-04",
+    0,
+    "image"
+   ],
+   [
+    "smear-off-04",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "smear-03",
+    0,
+    "image"
+   ],
+   [
+    "smear-04",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "smear-off-04",
+    0,
+    "image"
+   ],
+   [
+    "smear-04",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "smear-img-05",
+    0,
+    "image"
+   ],
+   [
+    "smear-off-05",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "smear-04",
+    0,
+    "image"
+   ],
+   [
+    "smear-05",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "smear-off-05",
+    0,
+    "image"
+   ],
+   [
+    "smear-05",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "smear-img-06",
+    0,
+    "image"
+   ],
+   [
+    "smear-off-06",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "smear-05",
+    0,
+    "image"
+   ],
+   [
+    "smear-06",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "smear-off-06",
+    0,
+    "image"
+   ],
+   [
+    "smear-06",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "smear-img-07",
+    0,
+    "image"
+   ],
+   [
+    "smear-off-07",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "smear-06",
+    0,
+    "image"
+   ],
+   [
+    "smear-07",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "smear-off-07",
+    0,
+    "image"
+   ],
+   [
+    "smear-07",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "smear-img-08",
+    0,
+    "image"
+   ],
+   [
+    "smear-off-08",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "smear-07",
+    0,
+    "image"
+   ],
+   [
+    "smear-08",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "smear-off-08",
+    0,
+    "image"
+   ],
+   [
+    "smear-08",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "smear-img-09",
+    0,
+    "image"
+   ],
+   [
+    "smear-off-09",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "smear-08",
+    0,
+    "image"
+   ],
+   [
+    "a2",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "smear-off-09",
+    0,
+    "image"
+   ],
+   [
+    "a2",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "handaxe-sheet",
+    0,
+    "image"
+   ],
+   [
+    "handaxe-crop",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "ground-black",
+    0,
+    "image"
+   ],
+   [
+    "a3-pic",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "handaxe-crop",
+    0,
+    "image"
+   ],
+   [
+    "a3-pic",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "a3-pic",
+    0,
+    "image"
+   ],
+   [
+    "a3",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "a3-line",
+    0,
+    "image"
+   ],
+   [
+    "a3",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "ground-black",
+    0,
+    "image"
+   ],
+   [
+    "a1f",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "a1",
+    0,
+    "image"
+   ],
+   [
+    "a1f",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "ground-black",
+    0,
+    "image"
+   ],
+   [
+    "a2f",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "a2",
+    0,
+    "image"
+   ],
+   [
+    "a2f",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "ground-black",
+    0,
+    "image"
+   ],
+   [
+    "a3f",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "a3",
+    0,
+    "image"
+   ],
+   [
+    "a3f",
+    0,
+    "image2"
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,418 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Vikos desk: mix and remix the cloud layers (live GPU)"
+  },
+  "nodes": [
+    {
+      "id": "as-shot",
+      "module": "project.cloud-view-source",
+      "position": [
+        40,
+        40
+      ],
+      "source": "project"
+    },
+    {
+      "id": "orthogonal",
+      "module": "project.cloud-view-source",
+      "position": [
+        40,
+        200
+      ],
+      "source": "project",
+      "props": {
+        "view": "orthogonal"
+      }
+    },
+    {
+      "id": "top-down",
+      "module": "project.cloud-view-source",
+      "position": [
+        40,
+        360
+      ],
+      "source": "project",
+      "props": {
+        "view": "top-down"
+      }
+    },
+    {
+      "id": "oblique-left",
+      "module": "project.cloud-view-source",
+      "position": [
+        40,
+        520
+      ],
+      "source": "project",
+      "props": {
+        "view": "oblique-left"
+      }
+    },
+    {
+      "id": "desk",
+      "module": "project.cloud-volume-gpu",
+      "position": [
+        420,
+        280
+      ],
+      "source": "project",
+      "props": {
+        "poseFrom": {
+          "value": 0,
+          "channel": {
+            "keys": [
+              {
+                "frame": 1,
+                "value": 0,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 107,
+                "value": 1,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 213,
+                "value": 2,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 319,
+                "value": 3,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 425,
+                "value": 0,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 483,
+                "value": 0
+              }
+            ]
+          }
+        },
+        "poseTo": {
+          "value": 1,
+          "channel": {
+            "keys": [
+              {
+                "frame": 1,
+                "value": 1,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 107,
+                "value": 2,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 213,
+                "value": 3,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 319,
+                "value": 0,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 425,
+                "value": 0,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 483,
+                "value": 0
+              }
+            ]
+          }
+        },
+        "poseAmt": {
+          "value": 0,
+          "channel": {
+            "keys": [
+              {
+                "frame": 1,
+                "value": 0,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 59,
+                "value": 0,
+                "interpolation": "smooth"
+              },
+              {
+                "frame": 106,
+                "value": 1,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 107,
+                "value": 0,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 165,
+                "value": 0,
+                "interpolation": "smooth"
+              },
+              {
+                "frame": 212,
+                "value": 1,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 213,
+                "value": 0,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 271,
+                "value": 0,
+                "interpolation": "smooth"
+              },
+              {
+                "frame": 318,
+                "value": 1,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 319,
+                "value": 0,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 377,
+                "value": 0,
+                "interpolation": "smooth"
+              },
+              {
+                "frame": 424,
+                "value": 1,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 425,
+                "value": 0,
+                "interpolation": "constant"
+              },
+              {
+                "frame": 483,
+                "value": 0
+              }
+            ]
+          }
+        },
+        "clip": {
+          "value": 4,
+          "channel": {
+            "keys": [
+              {
+                "frame": 1,
+                "value": 2,
+                "interpolation": "linear"
+              },
+              {
+                "frame": 483,
+                "value": 18,
+                "interpolation": "linear"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "connections": [
+    [
+      [
+        "as-shot",
+        0,
+        "view"
+      ],
+      [
+        "desk",
+        1,
+        "view1"
+      ]
+    ],
+    [
+      [
+        "orthogonal",
+        0,
+        "view"
+      ],
+      [
+        "desk",
+        2,
+        "view2"
+      ]
+    ],
+    [
+      [
+        "top-down",
+        0,
+        "view"
+      ],
+      [
+        "desk",
+        3,
+        "view3"
+      ]
+    ],
+    [
+      [
+        "oblique-left",
+        0,
+        "view"
+      ],
+      [
+        "desk",
+        4,
+        "view4"
+      ]
+    ]
+  ],
+  "editor": {
+    "id": "vikos-desk",
+    "parameters": [
+      {
+        "id": "poseFrom",
+        "node": "desk",
+        "prop": "poseFrom",
+        "label": "Pose from (0 as-shot, 1 orthogonal, 2 top-down, 3 oblique-left)"
+      },
+      {
+        "id": "poseTo",
+        "node": "desk",
+        "prop": "poseTo",
+        "label": "Pose to"
+      },
+      {
+        "id": "poseAmt",
+        "node": "desk",
+        "prop": "poseAmt",
+        "label": "Dissolve (from to to)"
+      },
+      {
+        "id": "viewLayer1",
+        "node": "desk",
+        "prop": "viewLayer1",
+        "label": "As-shot layer (0 real, 1 supernatural, 2 + dust)"
+      },
+      {
+        "id": "viewLayer2",
+        "node": "desk",
+        "prop": "viewLayer2",
+        "label": "Orthogonal layer"
+      },
+      {
+        "id": "viewLayer3",
+        "node": "desk",
+        "prop": "viewLayer3",
+        "label": "Top-down layer"
+      },
+      {
+        "id": "viewLayer4",
+        "node": "desk",
+        "prop": "viewLayer4",
+        "label": "Oblique-left layer"
+      },
+      {
+        "id": "flight",
+        "node": "desk",
+        "prop": "flight",
+        "label": "Scatter in the dissolve"
+      },
+      {
+        "id": "flightHue",
+        "node": "desk",
+        "prop": "flightHue"
+      },
+      {
+        "id": "flightChroma",
+        "node": "desk",
+        "prop": "flightChroma"
+      },
+      {
+        "id": "flightDust",
+        "node": "desk",
+        "prop": "flightDust"
+      },
+      {
+        "id": "rayGain",
+        "node": "desk",
+        "prop": "rayGain",
+        "label": "Sun rays strength"
+      },
+      {
+        "id": "rayLen",
+        "node": "desk",
+        "prop": "rayLen"
+      },
+      {
+        "id": "rayFrac",
+        "node": "desk",
+        "prop": "rayFrac"
+      },
+      {
+        "id": "supernatural",
+        "node": "desk",
+        "prop": "supernatural"
+      },
+      {
+        "id": "dust",
+        "node": "desk",
+        "prop": "dust"
+      },
+      {
+        "id": "wGrain",
+        "node": "desk",
+        "prop": "wGrain"
+      },
+      {
+        "id": "shadowLift",
+        "node": "desk",
+        "prop": "shadowLift"
+      },
+      {
+        "id": "detailSuper",
+        "node": "desk",
+        "prop": "detailSuper"
+      },
+      {
+        "id": "parallax",
+        "node": "desk",
+        "prop": "parallax"
+      },
+      {
+        "id": "focus",
+        "node": "desk",
+        "prop": "focus"
+      },
+      {
+        "id": "lens",
+        "node": "desk",
+        "prop": "lens"
+      },
+      {
+        "id": "exposure",
+        "node": "desk",
+        "prop": "exposure"
+      },
+      {
+        "id": "haze",
+        "node": "desk",
+        "prop": "haze"
+      },
+      {
+        "id": "clip",
+        "node": "desk",
+        "prop": "clip"
+      }
+    ]
+  }
+}

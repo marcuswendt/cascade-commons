@@ -1,0 +1,142 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Heads v30 type"
+  },
+  "nodes": [
+    {
+      "id": "source",
+      "module": "project.plotter-source",
+      "position": [40, 40],
+      "source": "project",
+      "props": {
+        "path": "assets/hf-v30-corners-source.png"
+      }
+    },
+    {
+      "id": "plotter",
+      "module": "project.plotter",
+      "position": [40, 230],
+      "source": "project",
+      "props": {
+        "invert": true,
+        "ink": "#f2ebdd",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "mode": "outline",
+        "duration": 16
+      }
+    },
+    {
+      "id": "sense",
+      "module": "project.social-layout",
+      "position": [40, 420],
+      "source": "project",
+      "props": {
+        "layout": "centre",
+        "headline": "Making sense of it",
+        "subline": "",
+        "credit": "",
+        "masthead": "none",
+        "treatment": "scanline",
+        "typeInk": "#f2ebdd",
+        "paper": "#0d0d0c",
+        "textStart": 0,
+        "textDuration": 40,
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "vol",
+      "module": "project.social-layout",
+      "position": [560, 40],
+      "source": "project",
+      "props": {
+        "layout": "centre",
+        "headline": "Human First\nVol. 1",
+        "subline": "",
+        "credit": "",
+        "masthead": "none",
+        "treatment": "scanline",
+        "typeInk": "#f2ebdd",
+        "paper": "#0d0d0c",
+        "textStart": 6,
+        "textDuration": 36,
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "grain": 0
+      }
+    },
+    {
+      "id": "cta",
+      "module": "project.social-layout",
+      "position": [820, 40],
+      "source": "project",
+      "props": {
+        "layout": "centre",
+        "headline": "Coming December\nPre-order now.",
+        "subline": "",
+        "credit": "www.new-conditions.io",
+        "masthead": "none",
+        "headlineSize": 104,
+        "treatment": "scanline",
+        "typeInk": "#f2ebdd",
+        "paper": "#0d0d0c",
+        "textStart": 4,
+        "textDuration": 40,
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "vol-foil",
+      "module": "project.foil",
+      "position": [300, 230],
+      "source": "project",
+      "props": {
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "volf",
+      "module": "project.social-layout",
+      "position": [300, 40],
+      "source": "project",
+      "props": {
+        "layout": "centre",
+        "headline": "Human First\nVol. 1",
+        "subline": "",
+        "credit": "",
+        "masthead": "none",
+        "treatment": "scanline",
+        "grain": 0,
+        "textStart": 6,
+        "textDuration": 36,
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    }
+  ],
+  "connections": [
+     [["source", 0, "image"], ["plotter", 0, "image"]],
+     [["plotter", 0, "image"], ["sense", 0, "marks"]],
+     [["source", 0, "image"], ["sense", 1, "source"]],
+     [["volf", 0, "base"], ["vol-foil", 0, "base"]],
+     [["volf", 2, "type"], ["vol-foil", 2, "type"]],
+     [["volf", 3, "headline"], ["vol-foil", 3, "headline"]]
+  ]
+}

@@ -1,0 +1,696 @@
+{
+  "format": "cascade.ladder",
+  "version": 1,
+  "id": "ripple-wavelength",
+  "name": "ripple wavelength",
+  "created": "2026-11-07T05:16:17.283Z",
+  "graph": {
+    "file": "ripples-resonant.cascade",
+    "node": "drop",
+    "object": "sha256:91a7c5975716139560295d53374274fa6dbac149af0759804eb786c7b0037a66"
+  },
+  "vary": {
+    "drop.wavelength": [
+      24,
+      38,
+      60
+    ]
+  },
+  "code": {
+    "files": 56,
+    "modules": {
+      "project.ripple-plot": "sha256:9856f22a7e4a6c4b2fecc6ac70102407cd67bb76dc52e1b628e76206b2c0982a"
+    },
+    "stages": {
+      "runtime/node_cli.py": "sha256:6a13ec03476b3e0e6c1cc90e28a9491a1d592d997d897fc7cc74534870fe22eb"
+    },
+    "tree": "sha256:1df78ab6d3bae61a0045a596bf1656935c5ca0ef91586d355dfaa4da8b1d44f9"
+  },
+  "host": {
+    "cooked": "live",
+    "kind": "headless",
+    "platform": "darwin-arm64"
+  },
+  "picks": [
+    {
+      "at": "2026-11-07T05:16:22.931Z",
+      "lock": "ripple-wavelength-2",
+      "variant": 2
+    }
+  ],
+  "sheet": {
+    "columns": 3,
+    "file": "ladders/ripple-wavelength/sheet.png",
+    "sha256": "sha256:4760c70a2a89b2787c66e9557d568190da9ddb7fe725aec1606b8485338a94d3"
+  },
+  "variants": [
+    {
+      "graph": "sha256:90f615568bb2c06ce7a1bdacbac418320b6ba575e29da9b501408c03920989c9",
+      "image": "ladders/ripple-wavelength/01.png",
+      "index": 1,
+      "inputs": {},
+      "label": "1  drop.wavelength=24",
+      "output": {
+        "durationMs": 350,
+        "ports": {
+          "image": {
+            "bytes": 553494,
+            "height": 960,
+            "kind": "file",
+            "path": "renders/ripples-resonant/_work/drop.png",
+            "pixels": "sha256:56ad49f2c74153e499220d733067eed391c271d8083be7ebbf9e5979ad7345e3",
+            "sha256": "sha256:78d52848675df065b8b01d02a3c9279557ca12e32c6553367adfdf87d365828c",
+            "width": 540
+          }
+        },
+        "trace": ".cascade/runs/2026-11-07T05-16-16-121Z-ripples-resonant.json"
+      },
+      "params": {
+        "boil-wide.concept": "boil",
+        "boil-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "boil-wide.height": 540,
+        "boil-wide.sources": "0.5,0.5",
+        "boil-wide.width": 960,
+        "boil.concept": "boil",
+        "boil.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "drop-invert.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "drop-invert.invert": true,
+        "drop-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "drop-wide.height": 540,
+        "drop-wide.sources": "0.5,0.5",
+        "drop-wide.width": 960,
+        "drop.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "drop.wavelength": 24,
+        "final-drop-invert.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-drop-invert.height": 1920,
+        "final-drop-invert.invert": true,
+        "final-drop-invert.width": 1080,
+        "final-drop-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-drop-wide.height": 1080,
+        "final-drop-wide.sources": "0.5,0.5",
+        "final-drop-wide.width": 1920,
+        "final-drop.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-drop.height": 1920,
+        "final-drop.width": 1080,
+        "final-interference-wide.concept": "interference",
+        "final-interference-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-interference-wide.height": 1080,
+        "final-interference-wide.sources": "0.3,0.42;0.68,0.6",
+        "final-interference-wide.width": 1920,
+        "final-interference.concept": "interference",
+        "final-interference.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-interference.height": 1920,
+        "final-interference.width": 1080,
+        "final-layers-l0.background": "transparent",
+        "final-layers-l0.concept": "layers",
+        "final-layers-l0.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-l0.height": 1920,
+        "final-layers-l0.layerOnly": 0,
+        "final-layers-l0.width": 1080,
+        "final-layers-l1.background": "transparent",
+        "final-layers-l1.concept": "layers",
+        "final-layers-l1.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-l1.height": 1920,
+        "final-layers-l1.layerOnly": 1,
+        "final-layers-l1.width": 1080,
+        "final-layers-l2.background": "transparent",
+        "final-layers-l2.concept": "layers",
+        "final-layers-l2.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-l2.height": 1920,
+        "final-layers-l2.layerOnly": 2,
+        "final-layers-l2.width": 1080,
+        "final-layers-l3.background": "transparent",
+        "final-layers-l3.concept": "layers",
+        "final-layers-l3.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-l3.height": 1920,
+        "final-layers-l3.layerOnly": 3,
+        "final-layers-l3.width": 1080,
+        "final-layers-wide-l0.background": "transparent",
+        "final-layers-wide-l0.concept": "layers",
+        "final-layers-wide-l0.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide-l0.height": 1080,
+        "final-layers-wide-l0.layerOnly": 0,
+        "final-layers-wide-l0.sources": "0.5,0.5",
+        "final-layers-wide-l0.width": 1920,
+        "final-layers-wide-l1.background": "transparent",
+        "final-layers-wide-l1.concept": "layers",
+        "final-layers-wide-l1.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide-l1.height": 1080,
+        "final-layers-wide-l1.layerOnly": 1,
+        "final-layers-wide-l1.sources": "0.5,0.5",
+        "final-layers-wide-l1.width": 1920,
+        "final-layers-wide-l2.background": "transparent",
+        "final-layers-wide-l2.concept": "layers",
+        "final-layers-wide-l2.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide-l2.height": 1080,
+        "final-layers-wide-l2.layerOnly": 2,
+        "final-layers-wide-l2.sources": "0.5,0.5",
+        "final-layers-wide-l2.width": 1920,
+        "final-layers-wide-l3.background": "transparent",
+        "final-layers-wide-l3.concept": "layers",
+        "final-layers-wide-l3.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide-l3.height": 1080,
+        "final-layers-wide-l3.layerOnly": 3,
+        "final-layers-wide-l3.sources": "0.5,0.5",
+        "final-layers-wide-l3.width": 1920,
+        "final-layers-wide.concept": "layers",
+        "final-layers-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide.height": 1080,
+        "final-layers-wide.sources": "0.5,0.5",
+        "final-layers-wide.width": 1920,
+        "final-layers.concept": "layers",
+        "final-layers.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers.height": 1920,
+        "final-layers.width": 1080,
+        "interference-wide.concept": "interference",
+        "interference-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "interference-wide.height": 540,
+        "interference-wide.sources": "0.3,0.42;0.68,0.6",
+        "interference-wide.width": 960,
+        "interference.concept": "interference",
+        "interference.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "layers-wide.concept": "layers",
+        "layers-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "layers-wide.height": 540,
+        "layers-wide.sources": "0.5,0.5",
+        "layers-wide.width": 960,
+        "layers.concept": "layers",
+        "layers.frame": {
+          "expression": "$F",
+          "value": 0
+        }
+      },
+      "seed": 0,
+      "seeds": {
+        "graph": 0
+      },
+      "set": {
+        "drop.wavelength": 24
+      }
+    },
+    {
+      "graph": "sha256:8f745d91c8e75135e210e9127023d91fb40deb37eb2ab8fe78157163be1bd077",
+      "image": "ladders/ripple-wavelength/02.png",
+      "index": 2,
+      "inputs": {},
+      "label": "2  drop.wavelength=38",
+      "output": {
+        "durationMs": 214,
+        "ports": {
+          "image": {
+            "bytes": 530211,
+            "height": 960,
+            "kind": "file",
+            "path": "renders/ripples-resonant/_work/drop.png",
+            "pixels": "sha256:8625d180a6421dfd967132d7465e63fa99d458d979286076440ee307366727d6",
+            "sha256": "sha256:907f1436f9e91e1cf1370d86bf9e639fb44911c9ee0512291d73d59e3eae2dda",
+            "width": 540
+          }
+        },
+        "trace": ".cascade/runs/2026-11-07T05-16-16-598Z-ripples-resonant.json"
+      },
+      "params": {
+        "boil-wide.concept": "boil",
+        "boil-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "boil-wide.height": 540,
+        "boil-wide.sources": "0.5,0.5",
+        "boil-wide.width": 960,
+        "boil.concept": "boil",
+        "boil.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "drop-invert.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "drop-invert.invert": true,
+        "drop-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "drop-wide.height": 540,
+        "drop-wide.sources": "0.5,0.5",
+        "drop-wide.width": 960,
+        "drop.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "drop.wavelength": 38,
+        "final-drop-invert.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-drop-invert.height": 1920,
+        "final-drop-invert.invert": true,
+        "final-drop-invert.width": 1080,
+        "final-drop-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-drop-wide.height": 1080,
+        "final-drop-wide.sources": "0.5,0.5",
+        "final-drop-wide.width": 1920,
+        "final-drop.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-drop.height": 1920,
+        "final-drop.width": 1080,
+        "final-interference-wide.concept": "interference",
+        "final-interference-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-interference-wide.height": 1080,
+        "final-interference-wide.sources": "0.3,0.42;0.68,0.6",
+        "final-interference-wide.width": 1920,
+        "final-interference.concept": "interference",
+        "final-interference.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-interference.height": 1920,
+        "final-interference.width": 1080,
+        "final-layers-l0.background": "transparent",
+        "final-layers-l0.concept": "layers",
+        "final-layers-l0.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-l0.height": 1920,
+        "final-layers-l0.layerOnly": 0,
+        "final-layers-l0.width": 1080,
+        "final-layers-l1.background": "transparent",
+        "final-layers-l1.concept": "layers",
+        "final-layers-l1.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-l1.height": 1920,
+        "final-layers-l1.layerOnly": 1,
+        "final-layers-l1.width": 1080,
+        "final-layers-l2.background": "transparent",
+        "final-layers-l2.concept": "layers",
+        "final-layers-l2.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-l2.height": 1920,
+        "final-layers-l2.layerOnly": 2,
+        "final-layers-l2.width": 1080,
+        "final-layers-l3.background": "transparent",
+        "final-layers-l3.concept": "layers",
+        "final-layers-l3.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-l3.height": 1920,
+        "final-layers-l3.layerOnly": 3,
+        "final-layers-l3.width": 1080,
+        "final-layers-wide-l0.background": "transparent",
+        "final-layers-wide-l0.concept": "layers",
+        "final-layers-wide-l0.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide-l0.height": 1080,
+        "final-layers-wide-l0.layerOnly": 0,
+        "final-layers-wide-l0.sources": "0.5,0.5",
+        "final-layers-wide-l0.width": 1920,
+        "final-layers-wide-l1.background": "transparent",
+        "final-layers-wide-l1.concept": "layers",
+        "final-layers-wide-l1.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide-l1.height": 1080,
+        "final-layers-wide-l1.layerOnly": 1,
+        "final-layers-wide-l1.sources": "0.5,0.5",
+        "final-layers-wide-l1.width": 1920,
+        "final-layers-wide-l2.background": "transparent",
+        "final-layers-wide-l2.concept": "layers",
+        "final-layers-wide-l2.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide-l2.height": 1080,
+        "final-layers-wide-l2.layerOnly": 2,
+        "final-layers-wide-l2.sources": "0.5,0.5",
+        "final-layers-wide-l2.width": 1920,
+        "final-layers-wide-l3.background": "transparent",
+        "final-layers-wide-l3.concept": "layers",
+        "final-layers-wide-l3.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide-l3.height": 1080,
+        "final-layers-wide-l3.layerOnly": 3,
+        "final-layers-wide-l3.sources": "0.5,0.5",
+        "final-layers-wide-l3.width": 1920,
+        "final-layers-wide.concept": "layers",
+        "final-layers-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide.height": 1080,
+        "final-layers-wide.sources": "0.5,0.5",
+        "final-layers-wide.width": 1920,
+        "final-layers.concept": "layers",
+        "final-layers.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers.height": 1920,
+        "final-layers.width": 1080,
+        "interference-wide.concept": "interference",
+        "interference-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "interference-wide.height": 540,
+        "interference-wide.sources": "0.3,0.42;0.68,0.6",
+        "interference-wide.width": 960,
+        "interference.concept": "interference",
+        "interference.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "layers-wide.concept": "layers",
+        "layers-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "layers-wide.height": 540,
+        "layers-wide.sources": "0.5,0.5",
+        "layers-wide.width": 960,
+        "layers.concept": "layers",
+        "layers.frame": {
+          "expression": "$F",
+          "value": 0
+        }
+      },
+      "seed": 0,
+      "seeds": {
+        "graph": 0
+      },
+      "set": {
+        "drop.wavelength": 38
+      }
+    },
+    {
+      "graph": "sha256:f9c1ef56d1a5feb15e93527ac4e85cc851216de26aa34089deb4c2c26a19e756",
+      "image": "ladders/ripple-wavelength/03.png",
+      "index": 3,
+      "inputs": {},
+      "label": "3  drop.wavelength=60",
+      "output": {
+        "durationMs": 209,
+        "ports": {
+          "image": {
+            "bytes": 519832,
+            "height": 960,
+            "kind": "file",
+            "path": "renders/ripples-resonant/_work/drop.png",
+            "pixels": "sha256:bdc1366823eeaeeb2c0c82351b370c3dc108c16ed18fb75bdde37563e5e377db",
+            "sha256": "sha256:bf56b2ec7d1dd697e1277ce9b18b7a30674d88f3d55e832ea26209acbebbedb1",
+            "width": 540
+          }
+        },
+        "trace": ".cascade/runs/2026-11-07T05-16-16-821Z-ripples-resonant.json"
+      },
+      "params": {
+        "boil-wide.concept": "boil",
+        "boil-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "boil-wide.height": 540,
+        "boil-wide.sources": "0.5,0.5",
+        "boil-wide.width": 960,
+        "boil.concept": "boil",
+        "boil.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "drop-invert.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "drop-invert.invert": true,
+        "drop-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "drop-wide.height": 540,
+        "drop-wide.sources": "0.5,0.5",
+        "drop-wide.width": 960,
+        "drop.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "drop.wavelength": 60,
+        "final-drop-invert.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-drop-invert.height": 1920,
+        "final-drop-invert.invert": true,
+        "final-drop-invert.width": 1080,
+        "final-drop-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-drop-wide.height": 1080,
+        "final-drop-wide.sources": "0.5,0.5",
+        "final-drop-wide.width": 1920,
+        "final-drop.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-drop.height": 1920,
+        "final-drop.width": 1080,
+        "final-interference-wide.concept": "interference",
+        "final-interference-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-interference-wide.height": 1080,
+        "final-interference-wide.sources": "0.3,0.42;0.68,0.6",
+        "final-interference-wide.width": 1920,
+        "final-interference.concept": "interference",
+        "final-interference.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-interference.height": 1920,
+        "final-interference.width": 1080,
+        "final-layers-l0.background": "transparent",
+        "final-layers-l0.concept": "layers",
+        "final-layers-l0.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-l0.height": 1920,
+        "final-layers-l0.layerOnly": 0,
+        "final-layers-l0.width": 1080,
+        "final-layers-l1.background": "transparent",
+        "final-layers-l1.concept": "layers",
+        "final-layers-l1.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-l1.height": 1920,
+        "final-layers-l1.layerOnly": 1,
+        "final-layers-l1.width": 1080,
+        "final-layers-l2.background": "transparent",
+        "final-layers-l2.concept": "layers",
+        "final-layers-l2.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-l2.height": 1920,
+        "final-layers-l2.layerOnly": 2,
+        "final-layers-l2.width": 1080,
+        "final-layers-l3.background": "transparent",
+        "final-layers-l3.concept": "layers",
+        "final-layers-l3.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-l3.height": 1920,
+        "final-layers-l3.layerOnly": 3,
+        "final-layers-l3.width": 1080,
+        "final-layers-wide-l0.background": "transparent",
+        "final-layers-wide-l0.concept": "layers",
+        "final-layers-wide-l0.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide-l0.height": 1080,
+        "final-layers-wide-l0.layerOnly": 0,
+        "final-layers-wide-l0.sources": "0.5,0.5",
+        "final-layers-wide-l0.width": 1920,
+        "final-layers-wide-l1.background": "transparent",
+        "final-layers-wide-l1.concept": "layers",
+        "final-layers-wide-l1.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide-l1.height": 1080,
+        "final-layers-wide-l1.layerOnly": 1,
+        "final-layers-wide-l1.sources": "0.5,0.5",
+        "final-layers-wide-l1.width": 1920,
+        "final-layers-wide-l2.background": "transparent",
+        "final-layers-wide-l2.concept": "layers",
+        "final-layers-wide-l2.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide-l2.height": 1080,
+        "final-layers-wide-l2.layerOnly": 2,
+        "final-layers-wide-l2.sources": "0.5,0.5",
+        "final-layers-wide-l2.width": 1920,
+        "final-layers-wide-l3.background": "transparent",
+        "final-layers-wide-l3.concept": "layers",
+        "final-layers-wide-l3.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide-l3.height": 1080,
+        "final-layers-wide-l3.layerOnly": 3,
+        "final-layers-wide-l3.sources": "0.5,0.5",
+        "final-layers-wide-l3.width": 1920,
+        "final-layers-wide.concept": "layers",
+        "final-layers-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers-wide.height": 1080,
+        "final-layers-wide.sources": "0.5,0.5",
+        "final-layers-wide.width": 1920,
+        "final-layers.concept": "layers",
+        "final-layers.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "final-layers.height": 1920,
+        "final-layers.width": 1080,
+        "interference-wide.concept": "interference",
+        "interference-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "interference-wide.height": 540,
+        "interference-wide.sources": "0.3,0.42;0.68,0.6",
+        "interference-wide.width": 960,
+        "interference.concept": "interference",
+        "interference.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "layers-wide.concept": "layers",
+        "layers-wide.frame": {
+          "expression": "$F",
+          "value": 0
+        },
+        "layers-wide.height": 540,
+        "layers-wide.sources": "0.5,0.5",
+        "layers-wide.width": 960,
+        "layers.concept": "layers",
+        "layers.frame": {
+          "expression": "$F",
+          "value": 0
+        }
+      },
+      "seed": 0,
+      "seeds": {
+        "graph": 0
+      },
+      "set": {
+        "drop.wavelength": 60
+      }
+    }
+  ],
+  "versions": {
+    "cascade": {
+      "commit": "99b12791ce06c814d04a662e6f6ddceb04f6dcb3",
+      "dirty": true,
+      "version": "0.11.0"
+    },
+    "node": "v24.12.0",
+    "project": {}
+  }
+}

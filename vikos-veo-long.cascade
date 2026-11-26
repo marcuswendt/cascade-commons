@@ -1,0 +1,74 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Vikos video round 2: long, stable (Veo 3.1 extend)"
+  },
+  "nodes": [
+    {
+      "id": "ext1",
+      "module": "project.fal-video",
+      "position": [40, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "endpoint": "fal-ai/veo3.1/extend-video",
+        "videoPath": "renders/vikos-veo/veo31-gentle.mp4",
+        "prompt": "Locked-off camera, no camera move, no new objects, no people, no birds, keep the composition and colours of the input exactly. Slow time-lapse: fog in the valley breathes, rising and settling; high clouds drift slowly right. Static camera. Soft, quiet, very little motion. Locked-off camera, same light, same time of morning, slow steady drift.",
+        "negativePrompt": "camera movement, zoom, pan, new objects, people, birds, text, sunrise, warming light, new hills",
+        "duration": "7s",
+        "resolution": "720p",
+        "params": "{\"generate_audio\": false}",
+        "out": "renders/vikos-veo-long/ext1.mp4",
+        "by": "MW-CLOUD-OBSERVATORY"
+      }
+    },
+    {
+      "id": "ext2",
+      "module": "project.fal-video",
+      "position": [300, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "endpoint": "fal-ai/veo3.1/extend-video",
+        "videoPath": "renders/vikos-veo-long/ext1.mp4",
+        "prompt": "Locked-off camera, no camera move, no new objects, no people, no birds, keep the composition and colours of the input exactly. Slow time-lapse: fog in the valley breathes, rising and settling; high clouds drift slowly right. Static camera. Soft, quiet, very little motion. Locked-off camera, same light, same time of morning, slow steady drift.",
+        "negativePrompt": "camera movement, zoom, pan, new objects, people, birds, text, sunrise, warming light, new hills",
+        "duration": "7s",
+        "resolution": "720p",
+        "params": "{\"generate_audio\": false}",
+        "out": "renders/vikos-veo-long/ext2.mp4",
+        "by": "MW-CLOUD-OBSERVATORY"
+      }
+    },
+    {
+      "id": "ext3",
+      "module": "project.fal-video",
+      "position": [560, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "endpoint": "fal-ai/veo3.1/extend-video",
+        "videoPath": "renders/vikos-veo-long/ext2.mp4",
+        "prompt": "Locked-off camera, no camera move, no new objects, no people, no birds, keep the composition and colours of the input exactly. Slow time-lapse: fog in the valley breathes, rising and settling; high clouds drift slowly right. Static camera. Soft, quiet, very little motion. Locked-off camera, same light, same time of morning, slow steady drift.",
+        "negativePrompt": "camera movement, zoom, pan, new objects, people, birds, text, sunrise, warming light, new hills",
+        "duration": "7s",
+        "resolution": "720p",
+        "params": "{\"generate_audio\": false}",
+        "out": "renders/vikos-veo-long/ext3.mp4",
+        "by": "MW-CLOUD-OBSERVATORY"
+      }
+    },
+    {
+      "id": "grain-long",
+      "module": "project.video-grain",
+      "position": [820, 40],
+      "source": "project",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/video-round2/veo-gentle-long.mp4",
+        "out": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/video-round2/veo-gentle-long-grained.mp4",
+        "seed": "vikos"
+      }
+    }
+  ],
+  "connections": []
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <!-- Mustard heavy semi-condensed grotesque caps with squared, round-cornered O and slot counters
+       (DIN Condensed Bold widened to 142% and thickened), condensed bold subline with a red dot separator and red trailing dash. -->
+  <defs>
+    <filter id="glow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="wide"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="near"/>
+      <feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="400" fill="#050505"/>
+  <g filter="url(#glow)">
+    <text transform="translate(590 240) scale(1.42 1)" text-anchor="middle" font-family="'DIN Condensed', Impact, sans-serif" font-weight="bold" font-size="200" letter-spacing="9" fill="#f2b23a" stroke="#f2b23a" stroke-width="5" stroke-linejoin="round">TOLVANA</text>
+    <text transform="translate(232 304) scale(1.05 1)" font-family="'DIN Condensed', 'Arial Narrow', sans-serif" font-weight="bold" font-size="50" letter-spacing="3" fill="#f2b23a">FRIED CHICKEN</text>
+    <circle cx="537" cy="287" r="6" fill="#e0402e"/>
+    <text transform="translate(553 304) scale(1.05 1)" font-family="'DIN Condensed', 'Arial Narrow', sans-serif" font-weight="bold" font-size="50" letter-spacing="3" fill="#f2b23a">GRILLED</text>
+    <rect x="782" y="284" width="64" height="5" fill="#e0402e"/>
+  </g>
+</svg>

@@ -1,0 +1,164 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Heads v30 type"
+  },
+  "nodes": [
+    {
+      "id": "source",
+      "module": "project.plotter-source",
+      "position": [40, 40],
+      "source": "project",
+      "props": {
+        "path": "assets/hf-v30-corners-source.png"
+      }
+    },
+    {
+      "id": "plotter",
+      "module": "project.plotter",
+      "position": [40, 230],
+      "source": "project",
+      "props": {
+        "invert": true,
+        "ink": "#f2ebdd",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "mode": "outline",
+        "duration": 16
+      }
+    },
+    {
+      "id": "sense",
+      "module": "project.social-layout",
+      "position": [40, 420],
+      "source": "project",
+      "props": {
+        "layout": "centre",
+        "headline": "What do we keep?",
+        "headlineSize": 64,
+        "subline": "",
+        "credit": "",
+        "masthead": "none",
+        "treatment": "scanline",
+        "typeInk": "#f2ebdd",
+        "paper": "#0d0d0c",
+        "textStart": 0,
+        "textDuration": 40,
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "vol",
+      "module": "project.social-layout",
+      "position": [560, 40],
+      "source": "project",
+      "props": {
+        "layout": "centre",
+        "headline": "Human First\nVol. 1",
+        "subline": "",
+        "credit": "",
+        "masthead": "none",
+        "treatment": "scanline",
+        "typeInk": "#f2ebdd",
+        "paper": "#0d0d0c",
+        "textStart": 6,
+        "textDuration": 36,
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        },
+        "grain": 0
+      }
+    },
+    {
+      "id": "cta",
+      "module": "project.social-layout",
+      "position": [820, 40],
+      "source": "project",
+      "props": {
+        "layout": "centre",
+        "headline": "Coming December\nPre-order now.",
+        "subline": "",
+        "credit": "www.new-conditions.io",
+        "masthead": "none",
+        "headlineSize": 104,
+        "treatment": "scanline",
+        "typeInk": "#f2ebdd",
+        "paper": "#0d0d0c",
+        "textStart": 4,
+        "textDuration": 40,
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "vol-foil",
+      "module": "project.foil",
+      "position": [300, 230],
+      "source": "project",
+      "props": {
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "volf",
+      "module": "project.social-layout",
+      "position": [300, 40],
+      "source": "project",
+      "props": {
+        "layout": "centre",
+        "headline": "Human First\nVol. 1",
+        "subline": "",
+        "credit": "",
+        "masthead": "none",
+        "treatment": "scanline",
+        "grain": 0,
+        "textStart": 6,
+        "textDuration": 36,
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {"id": "w_q1_sh", "module": "cascade.image.Text", "position": [40, 700], "props": {"text": {"value": "?"}, "font": {"value": "assets/void-opener/HelveticaNowDisplayMedium.otf"}, "fontSize": {"value": 64}, "resolution": {"value": [1080, 1350]}, "letterSpacing": {"value": 0}, "color": {"value": [0, 0, 0, 0.7]}, "offset": {"value": [0, 0]}}},
+    {"id": "w_q1_blur", "module": "cascade.image.Blur", "position": [40, 860], "props": {"method": {"value": "gaussian"}, "radius": {"value": 22}}},
+    {"id": "w_q1_ink", "module": "cascade.image.Text", "position": [160, 700], "props": {"text": {"value": "?"}, "font": {"value": "assets/void-opener/HelveticaNowDisplayMedium.otf"}, "fontSize": {"value": 64}, "resolution": {"value": [1080, 1350]}, "letterSpacing": {"value": 0}, "color": {"value": [0.91, 0.92, 0.93, 1]}, "offset": {"value": [0, 0]}}},
+    {"id": "w_q1", "module": "cascade.image.Composite", "position": [40, 1020], "props": {"blendMode": {"value": "normal"}, "fitMode": {"value": "native"}}},
+    {"id": "w_q3_sh", "module": "cascade.image.Text", "position": [300, 700], "props": {"text": {"value": "???"}, "font": {"value": "assets/void-opener/HelveticaNowDisplayMedium.otf"}, "fontSize": {"value": 64}, "resolution": {"value": [1080, 1350]}, "letterSpacing": {"value": 0}, "color": {"value": [0, 0, 0, 0.7]}, "offset": {"value": [0, 0]}}},
+    {"id": "w_q3_blur", "module": "cascade.image.Blur", "position": [300, 860], "props": {"method": {"value": "gaussian"}, "radius": {"value": 22}}},
+    {"id": "w_q3_ink", "module": "cascade.image.Text", "position": [420, 700], "props": {"text": {"value": "???"}, "font": {"value": "assets/void-opener/HelveticaNowDisplayMedium.otf"}, "fontSize": {"value": 64}, "resolution": {"value": [1080, 1350]}, "letterSpacing": {"value": 0}, "color": {"value": [0.91, 0.92, 0.93, 1]}, "offset": {"value": [0, 0]}}},
+    {"id": "w_q3", "module": "cascade.image.Composite", "position": [300, 1020], "props": {"blendMode": {"value": "normal"}, "fitMode": {"value": "native"}}},
+    {"id": "w_x3_sh", "module": "cascade.image.Text", "position": [560, 700], "props": {"text": {"value": "!!!"}, "font": {"value": "assets/void-opener/HelveticaNowDisplayMedium.otf"}, "fontSize": {"value": 64}, "resolution": {"value": [1080, 1350]}, "letterSpacing": {"value": 0}, "color": {"value": [0, 0, 0, 0.7]}, "offset": {"value": [0, 0]}}},
+    {"id": "w_x3_blur", "module": "cascade.image.Blur", "position": [560, 860], "props": {"method": {"value": "gaussian"}, "radius": {"value": 22}}},
+    {"id": "w_x3_ink", "module": "cascade.image.Text", "position": [680, 700], "props": {"text": {"value": "!!!"}, "font": {"value": "assets/void-opener/HelveticaNowDisplayMedium.otf"}, "fontSize": {"value": 64}, "resolution": {"value": [1080, 1350]}, "letterSpacing": {"value": 0}, "color": {"value": [0.91, 0.92, 0.93, 1]}, "offset": {"value": [0, 0]}}},
+    {"id": "w_x3", "module": "cascade.image.Composite", "position": [560, 1020], "props": {"blendMode": {"value": "normal"}, "fitMode": {"value": "native"}}}
+  ],
+  "connections": [
+     [["w_q1_sh", 0, "image"], ["w_q1_blur", 0, "image"]],
+     [["w_q1_blur", 0, "image"], ["w_q1", 0, "image1"]],
+     [["w_q1_ink", 0, "image"], ["w_q1", 0, "image2"]],
+     [["w_q3_sh", 0, "image"], ["w_q3_blur", 0, "image"]],
+     [["w_q3_blur", 0, "image"], ["w_q3", 0, "image1"]],
+     [["w_q3_ink", 0, "image"], ["w_q3", 0, "image2"]],
+     [["w_x3_sh", 0, "image"], ["w_x3_blur", 0, "image"]],
+     [["w_x3_blur", 0, "image"], ["w_x3", 0, "image1"]],
+     [["w_x3_ink", 0, "image"], ["w_x3", 0, "image2"]],
+     [["source", 0, "image"], ["plotter", 0, "image"]],
+     [["plotter", 0, "image"], ["sense", 0, "marks"]],
+     [["source", 0, "image"], ["sense", 1, "source"]],
+     [["volf", 0, "base"], ["vol-foil", 0, "base"]],
+     [["volf", 2, "type"], ["vol-foil", 2, "type"]],
+     [["volf", 3, "headline"], ["vol-foil", 3, "headline"]]
+  ]
+}

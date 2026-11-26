@@ -1,0 +1,78 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Pen Live · New Conditions Vol 1 page",
+    "created": "2026-11-06T12:00:00Z"
+  },
+  "editor": {
+    "id": "page-nc-penlive",
+    "outputs": [
+      { "id": "loop", "node": "loop", "port": "image", "label": "Loop (4:5)" }
+    ],
+    "parameters": [
+      { "id": "order", "node": "loop", "param": "order", "label": "Piece order" },
+      { "id": "loopSeconds", "node": "loop", "param": "loopSeconds", "label": "Loop length (s)" },
+      { "id": "wobble", "node": "loop", "param": "wobble", "label": "Wobble" },
+      { "id": "pool", "node": "loop", "param": "pool", "label": "Pooling" }
+    ]
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [40, 400],
+      "content": "Motion direction 4, Pen Live (brief: New Conditions/briefs/2026-11-06 Motion directions, section 4).\n\nloop: the plotter draws the header and the 8 pieces in the reader's order, a pen change at the rack per piece, then the sheet feeds out and a blank one feeds in. Render 1-240 at 24 fps = one 10 s loop.\nreorder: the same plot in another order (the page interaction), still at a set time.\ncover: the cover plotted, timelapse on: every pen-up travel left as a graphite hairline.\n\nPreviews at 540 wide (50%). Finals: width 1080, only after Marcus has seen the previews."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "loop",
+      "module": "project.pen-live",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "The loop: header + 8 pieces in book order",
+      "props": { "frame": { "value": 1, "expression": "$F" } }
+    },
+    {
+      "id": "reorder",
+      "module": "project.pen-live",
+      "position": [300, 40],
+      "source": "project",
+      "comment": "A reader's reorder, mid-plot",
+      "props": { "order": "8,3,5,1,7,2,6,4", "time": 6.4 }
+    },
+    {
+      "id": "cover",
+      "module": "project.pen-live",
+      "position": [560, 40],
+      "source": "project",
+      "comment": "Cover timelapse: the finished plot with every travel move",
+      "props": { "layout": "cover", "timelapse": true, "pen": 3.2 }
+    },
+    {
+      "id": "year-loop",
+      "module": "project.pen-live",
+      "position": [40, 220],
+      "source": "project",
+      "comment": "Hero, 6 Nov: a year of research plotted layer on layer (Dec 2025 to Nov 2026), ending on Human First. Placeholder year data in lib/pen-live-year.ts until New Conditions/data/ lands",
+      "props": { "layout": "year", "frame": { "value": 1, "expression": "$F" }, "changeSeconds": 0.05, "feedSeconds": 1.0, "holdSeconds": 0.9, "pen": 2.6 }
+    },
+    {
+      "id": "year-mid",
+      "module": "project.pen-live",
+      "position": [300, 220],
+      "source": "project",
+      "comment": "Hero still: spring, the work still scattered",
+      "props": { "layout": "year", "time": 3.6, "changeSeconds": 0.05, "feedSeconds": 1.0, "holdSeconds": 0.9, "pen": 2.6 }
+    },
+    {
+      "id": "year-end",
+      "module": "project.pen-live",
+      "position": [560, 220],
+      "source": "project",
+      "comment": "Hero still: the finished year with every pen-up travel left as a hairline",
+      "props": { "layout": "year", "timelapse": true, "changeSeconds": 0.05, "feedSeconds": 1.0, "holdSeconds": 0.9, "pen": 2.6 }
+    }
+  ],
+  "connections": []
+}

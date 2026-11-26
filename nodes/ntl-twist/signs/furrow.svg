@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <!-- Furrow. Real sign: cream brush-pen script, only slightly slanted, low contrast with soft round ends,
+       joined letters, tall capital built from a curling stem and a wavy flag, round small letters, generous
+       height; a tall slender wheat ear right after the last letter. Drawn as stroked brush paths. -->
+  <defs>
+    <filter id="g" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <ellipse id="grain" rx="7" ry="17"/>
+  </defs>
+  <rect width="1200" height="400" fill="#050505"/>
+  <g filter="url(#g)">
+    <g transform="translate(70,-38) scale(1.3) skewX(-8)" fill="none" stroke="#f3eedf" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <!-- F: wavy flag, curling stem, short crossbar entering the u -->
+      <path d="M 96 108 C 120 80 160 74 200 78 C 240 82 270 76 306 60"/>
+      <path d="M 186 82 C 176 140 166 210 156 250 C 150 272 120 278 104 262 C 96 252 104 240 118 244"/>
+      <path d="M 128 176 C 160 166 196 164 228 170"/>
+      <!-- u -->
+      <path d="M 238 174 C 232 210 228 250 246 258 C 266 264 284 230 292 176 C 288 210 286 240 292 254 C 298 262 308 258 318 248"/>
+      <!-- r r -->
+      <path d="M 318 248 C 326 222 330 196 334 170 C 338 184 346 188 356 178 C 362 174 364 180 362 188 C 358 214 358 240 376 250"/>
+      <path d="M 376 250 C 384 222 388 196 392 170 C 396 184 404 188 414 178 C 420 174 422 180 420 188 C 416 214 416 240 434 250"/>
+      <!-- o with exit stroke -->
+      <path d="M 434 250 C 446 256 460 260 476 260 C 504 260 520 236 520 210 C 520 184 504 170 482 170 C 458 170 442 194 442 218 C 442 236 450 250 466 254 M 512 186 C 526 180 538 178 552 182"/>
+      <!-- w -->
+      <path d="M 552 182 C 548 220 550 254 568 258 C 584 260 594 232 598 202 C 600 236 608 258 626 258 C 646 258 658 222 654 176 C 664 182 676 180 688 170"/>
+    </g>
+    <!-- wheat ear: curved stalk with paired grains -->
+    <g fill="#f3eedf" transform="translate(-48,6)">
+      <path d="M 958 316 C 972 240 990 160 1030 70" fill="none" stroke="#f3eedf" stroke-width="7" stroke-linecap="round"/>
+      <use href="#grain" transform="translate(1036,66) rotate(22)"/>
+      <use href="#grain" transform="translate(1012,96) rotate(-8)"/>
+      <use href="#grain" transform="translate(1038,104) rotate(48)"/>
+      <use href="#grain" transform="translate(1000,128) rotate(-12)"/>
+      <use href="#grain" transform="translate(1026,138) rotate(46)"/>
+      <use href="#grain" transform="translate(990,160) rotate(-16)"/>
+      <use href="#grain" transform="translate(1016,172) rotate(42)"/>
+      <use href="#grain" transform="translate(982,194) rotate(-20)"/>
+      <use href="#grain" transform="translate(1006,206) rotate(38)"/>
+      <path d="M 1040 54 L 1052 14 M 1030 52 L 1030 12" fill="none" stroke="#f3eedf" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

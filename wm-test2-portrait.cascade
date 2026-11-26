@@ -1,0 +1,30 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "World models test 2: Greece portrait source"
+  },
+  "nodes": [
+    {
+      "id": "src",
+      "module": "cascade.image.Image",
+      "position": [40, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/wm-test2/greece-full.jpg"
+      }
+    },
+    {
+      "id": "portrait",
+      "module": "cascade.image.Crop",
+      "position": [40, 230],
+      "source": "stdlib",
+      "props": {
+        "mode": "cover",
+        "size": [1080, 1920]
+      }
+    }
+  ],
+  "connections": [
+     [["src", 0, "image"], ["portrait", 0, "image"]]
+  ]
+}

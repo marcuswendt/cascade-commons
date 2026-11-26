@@ -1,0 +1,183 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Vikos video round 1"
+  },
+  "nodes": [
+    {
+      "id": "veo31-ambient",
+      "module": "project.fal-video",
+      "position": [40, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "imagePath": "assets/vikos-veo/in_photo_16x9.png",
+        "prompt": "Locked-off camera, no camera move, no new objects, no people, no birds, keep the composition and colours of the input exactly. Time-lapse of a mountain valley at dawn seen from a high ridge. A sea of fog fills the valley and flows slowly from left to right, rolling over the low ridges like a tide. Cloud banks drift across the sky; the light warms gradually. Static tripod shot, calm, painterly.",
+        "negativePrompt": "camera movement, zoom, pan, new objects, people, birds, text",
+        "resolution": "720p",
+        "params": "{\"generate_audio\": false}",
+        "out": "renders/vikos-veo/veo31-ambient.mp4",
+        "by": "MW-CLOUD-OBSERVATORY"
+      }
+    },
+    {
+      "id": "veo31-gentle",
+      "module": "project.fal-video",
+      "position": [300, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "imagePath": "assets/vikos-veo/in_photo_16x9.png",
+        "prompt": "Locked-off camera, no camera move, no new objects, no people, no birds, keep the composition and colours of the input exactly. Slow time-lapse: fog in the valley breathes, rising and settling; high clouds drift slowly right. Static camera. Soft, quiet, very little motion.",
+        "negativePrompt": "camera movement, zoom, pan, new objects, people, birds, text",
+        "resolution": "720p",
+        "params": "{\"generate_audio\": false}",
+        "out": "renders/vikos-veo/veo31-gentle.mp4",
+        "by": "MW-CLOUD-OBSERVATORY"
+      }
+    },
+    {
+      "id": "veo31-subtle",
+      "module": "project.fal-video",
+      "position": [560, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "imagePath": "assets/vikos-veo/in_photo_16x9.png",
+        "prompt": "Locked-off camera, no camera move, no new objects, no people, no birds, keep the composition and colours of the input exactly. Almost still. The valley fog moves very slightly, a faint drift; the sky glows a little brighter. Static camera, minimal motion, like a living photograph.",
+        "negativePrompt": "camera movement, zoom, pan, new objects, people, birds, text",
+        "resolution": "720p",
+        "params": "{\"generate_audio\": false}",
+        "out": "renders/vikos-veo/veo31-subtle.mp4",
+        "by": "MW-CLOUD-OBSERVATORY"
+      }
+    },
+    {
+      "id": "veo31-light-only",
+      "module": "project.fal-video",
+      "position": [820, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "imagePath": "assets/vikos-veo/in_photo_16x9.png",
+        "prompt": "Locked-off camera, no camera move, no new objects, no people, no birds, keep the composition and colours of the input exactly. No cloud motion. Only the dawn light changes: a slow warm bloom from the horizon spreading through the fog. Static camera.",
+        "negativePrompt": "camera movement, zoom, pan, new objects, people, birds, text, cloud motion",
+        "resolution": "720p",
+        "params": "{\"generate_audio\": false}",
+        "out": "renders/vikos-veo/veo31-light-only.mp4",
+        "by": "MW-CLOUD-OBSERVATORY"
+      }
+    },
+    {
+      "id": "kling-ambient",
+      "module": "project.fal-video",
+      "position": [1080, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "endpoint": "kling/v4/image-to-video",
+        "imageField": "start_image_url",
+        "imagePath": "assets/vikos-veo/in_photo_16x9.png",
+        "prompt": "Locked-off camera, no camera move, no new objects, no people, no birds, keep the composition and colours of the input exactly. Slow time-lapse: fog in the valley breathes, rising and settling; high clouds drift slowly right. Static camera. Soft, quiet, very little motion.",
+        "aspectRatio": "",
+        "duration": "",
+        "resolution": "720p",
+        "params": "{\"duration\": 5}",
+        "out": "renders/vikos-veo/kling-gentle.mp4",
+        "by": "MW-CLOUD-OBSERVATORY"
+      }
+    },
+    {
+      "id": "luma-ambient",
+      "module": "project.fal-video",
+      "position": [1340, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "endpoint": "luma/agent/ray/v3.2/image-to-video",
+        "imagePath": "assets/vikos-veo/in_photo_16x9.png",
+        "prompt": "Locked-off camera, no camera move, no new objects, no people, no birds, keep the composition and colours of the input exactly. Slow time-lapse: fog in the valley breathes, rising and settling; high clouds drift slowly right. Static camera. Soft, quiet, very little motion.",
+        "duration": "5s",
+        "resolution": "720p",
+        "out": "renders/vikos-veo/luma-gentle.mp4",
+        "by": "MW-CLOUD-OBSERVATORY"
+      }
+    },
+    {
+      "id": "hailuo-ambient",
+      "module": "project.fal-video",
+      "position": [1600, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "endpoint": "fal-ai/minimax/hailuo-2.3/pro/image-to-video",
+        "imagePath": "assets/vikos-veo/in_photo_16x9.png",
+        "prompt": "Locked-off camera, no camera move, no new objects, no people, no birds, keep the composition and colours of the input exactly. Slow time-lapse: fog in the valley breathes, rising and settling; high clouds drift slowly right. Static camera. Soft, quiet, very little motion.",
+        "aspectRatio": "",
+        "duration": "",
+        "out": "renders/vikos-veo/hailuo-gentle.mp4",
+        "by": "MW-CLOUD-OBSERVATORY"
+      }
+    },
+    {
+      "id": "seedance-ambient",
+      "module": "project.fal-video",
+      "position": [1860, 40],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "endpoint": "bytedance/seedance-2.5/flash/image-to-video",
+        "imagePath": "assets/vikos-veo/in_photo_16x9.png",
+        "prompt": "Locked-off camera, no camera move, no new objects, no people, no birds, keep the composition and colours of the input exactly. Slow time-lapse: fog in the valley breathes, rising and settling; high clouds drift slowly right. Static camera. Soft, quiet, very little motion.",
+        "duration": "8",
+        "resolution": "720p",
+        "params": "{\"generate_audio\": false}",
+        "out": "renders/vikos-veo/seedance-gentle.mp4",
+        "by": "MW-CLOUD-OBSERVATORY"
+      }
+    },
+    {
+      "id": "sheet-veo",
+      "module": "project.video-contact-sheet",
+      "position": [2120, 40],
+      "source": "project",
+      "props": {
+        "clips": "Veo 3.1 Ambient=renders/vikos-veo/veo31-ambient.mp4\nVeo 3.1 Gentle=renders/vikos-veo/veo31-gentle.mp4\nVeo 3.1 Subtle=renders/vikos-veo/veo31-subtle.mp4\nVeo 3.1 Light only=renders/vikos-veo/veo31-light-only.mp4",
+        "out": "renders/vikos-veo/contact-veo31.png"
+      }
+    },
+    {
+      "id": "grain-veo-gentle",
+      "module": "project.video-grain",
+      "position": [2380, 40],
+      "source": "project",
+      "props": {
+        "src": "renders/vikos-veo/veo31-gentle.mp4",
+        "out": "renders/vikos-veo/veo31-gentle-grained.mp4",
+        "seed": "vikos"
+      }
+    },
+    {
+      "id": "sheet-models",
+      "module": "project.video-contact-sheet",
+      "position": [2640, 40],
+      "source": "project",
+      "props": {
+        "clips": "Veo 3.1 Gentle=renders/vikos-veo/veo31-gentle.mp4\nKling v4=renders/vikos-veo/kling-gentle.mp4\nLuma Ray 3.2=renders/vikos-veo/luma-gentle.mp4\nHailuo 2.3 Pro=renders/vikos-veo/hailuo-gentle.mp4\nSeedance 2.5 Flash=renders/vikos-veo/seedance-gentle.mp4",
+        "out": "renders/vikos-veo/contact-models.png"
+      }
+    },
+    {
+      "id": "grain-kling-gentle",
+      "module": "project.video-grain",
+      "position": [2900, 40],
+      "source": "project",
+      "props": {
+        "src": "renders/vikos-veo/kling-gentle.mp4",
+        "out": "renders/vikos-veo/kling-gentle-grained.mp4",
+        "seed": "vikos"
+      }
+    }
+  ],
+  "connections": []
+}

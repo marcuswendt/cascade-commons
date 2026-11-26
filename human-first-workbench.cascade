@@ -1,0 +1,2249 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Human First workbench",
+    "created": "2026-11-25T12:00:00Z"
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [
+        0,
+        -420
+      ],
+      "content": "Human First, social films workbench. Every key visual we have, real assets only (no generated art). Light paper look.\n\nHow to use: drag a picture to move it. Drag a group's header to move the whole group with its pictures. Drop a picture inside another group's box to move it into that film. Groups 1-7 are the seven posts of the series plan (the question, the mark, the compass, the year, the stone, on press, pre-order); the rest are material piles. Pictures that were videos or gifs show one frame; the label says so. Each picture's label carries its name and source (Basecamp message, Drive folder, Cascade or vault).\n\nFiles: assets/human-first/board/. Overview contact sheet: Human First/_attachments/2026-11-25 workbench overview.png.",
+      "size": {
+        "width": 1700,
+        "height": 340
+      }
+    },
+    {
+      "id": "group-question",
+      "type": "Group",
+      "position": [
+        0,
+        0
+      ],
+      "content": "1 The question",
+      "size": {
+        "width": 930,
+        "height": 1120
+      },
+      "containedElements": [
+        "cascade-plotter-sky-feeling",
+        "cascade-plotter-what-holds-value",
+        "render-question-1",
+        "render-question-3"
+      ]
+    },
+    {
+      "id": "group-mark",
+      "type": "Group",
+      "position": [
+        1050,
+        0
+      ],
+      "content": "2 The mark",
+      "size": {
+        "width": 930,
+        "height": 620
+      },
+      "containedElements": [
+        "scan-plotter-fingerprint-hatch",
+        "scan-plotter-scribble-hatch"
+      ]
+    },
+    {
+      "id": "group-compass",
+      "type": "Group",
+      "position": [
+        2100,
+        0
+      ],
+      "content": "3 The compass",
+      "size": {
+        "width": 930,
+        "height": 620
+      },
+      "containedElements": [
+        "cascade-plotter-compass-needle",
+        "film-compass-1",
+        "film-compass-1-contact-sheet"
+      ]
+    },
+    {
+      "id": "group-year",
+      "type": "Group",
+      "position": [
+        3150,
+        0
+      ],
+      "content": "4 The year",
+      "size": {
+        "width": 930,
+        "height": 1120
+      },
+      "containedElements": [
+        "film-map-follow-thread-2",
+        "film-map-follow-thread-1",
+        "film-map-zoom-in-soft-light",
+        "film-map-follow-thread-2-contact-sheet",
+        "pencil-map"
+      ]
+    },
+    {
+      "id": "group-stone",
+      "type": "Group",
+      "position": [
+        4200,
+        0
+      ],
+      "content": "5 The stone",
+      "size": {
+        "width": 930,
+        "height": 1120
+      },
+      "containedElements": [
+        "scan-handaxe-stipple-turntable",
+        "scan-handaxe-wireframe-turntable",
+        "cascade-plotter-handaxe-contours",
+        "render-rock-fracture"
+      ]
+    },
+    {
+      "id": "group-onpress",
+      "type": "Group",
+      "position": [
+        5250,
+        0
+      ],
+      "content": "6 On press",
+      "size": {
+        "width": 930,
+        "height": 620
+      },
+      "containedElements": [
+        "scan-on-press-sheet-feeding",
+        "scan-press-hf-opener-colour-bar",
+        "scan-press-handaxe-colour-bar"
+      ]
+    },
+    {
+      "id": "group-preorder",
+      "type": "Group",
+      "position": [
+        0,
+        1280
+      ],
+      "content": "7 Pre-order",
+      "size": {
+        "width": 930,
+        "height": 620
+      },
+      "containedElements": [
+        "web-cover-video",
+        "drive-cover-handaxe-main-highres"
+      ]
+    },
+    {
+      "id": "group-unsorted",
+      "type": "Group",
+      "position": [
+        1050,
+        1280
+      ],
+      "content": "Unsorted",
+      "size": {
+        "width": 1510,
+        "height": 2120
+      },
+      "containedElements": [
+        "invite-ray-final-card",
+        "invite-ray-route-01",
+        "invite-ray-route-02",
+        "invite-ray-route-03",
+        "invite-instagram-post-gif",
+        "invite-opening-b-6-gif",
+        "invite-final-rsvp-reel",
+        "invite-new-conditions-c-gif",
+        "max-teaser-map-light",
+        "max-teaser-map-dark",
+        "max-teaser-articles",
+        "daan-hero-converge",
+        "daan-hero-descent",
+        "daan-human-first-post-dark",
+        "web-screenshot-mike-1",
+        "mockup-nc-mu14",
+        "mockup-nc-mu46",
+        "site-home"
+      ]
+    },
+    {
+      "id": "group-plotter",
+      "type": "Group",
+      "position": [
+        2680,
+        1280
+      ],
+      "content": "Plotter marks",
+      "size": {
+        "width": 1220,
+        "height": 2120
+      },
+      "containedElements": [
+        "ray-plotter-tool-outline",
+        "ray-plotter-tool-scanline",
+        "ray-plotter-tool-pixels",
+        "plotter-photo-img-1237",
+        "plotter-photo-img-1245",
+        "plotter-scan-53",
+        "plotter-scan-60",
+        "plotter-scan-56",
+        "plotter-scan-90",
+        "portrait-plotter-1",
+        "portrait-plotter-3",
+        "scan-plotter-broken-rings",
+        "scan-plotter-contour-lines",
+        "scan-plotter-pixel-clouds",
+        "cascade-plotter-paths-from-centre",
+        "cascade-plotter-paths-animation"
+      ]
+    },
+    {
+      "id": "group-rock",
+      "type": "Group",
+      "position": [
+        4020,
+        1280
+      ],
+      "content": "Rock",
+      "size": {
+        "width": 1220,
+        "height": 1620
+      },
+      "containedElements": [
+        "cover-render-jb-001-v001",
+        "cover-render-jb-006",
+        "cover-render-jb-004",
+        "cover-scan-01",
+        "cover-scan-16",
+        "cover-scan-17",
+        "drive-uv-spread-wireframe-jb-05",
+        "drive-turntable-wireframe-dense-0025",
+        "scan-handaxe-uv-spread",
+        "render-rock-quadtree",
+        "asset-rock-curvature",
+        "asset-rock-matte"
+      ]
+    },
+    {
+      "id": "group-press",
+      "type": "Group",
+      "position": [
+        0,
+        3560
+      ],
+      "content": "Press",
+      "size": {
+        "width": 930,
+        "height": 1120
+      },
+      "containedElements": [
+        "press-pallets-flagged",
+        "press-pallets-stack",
+        "scan-press-sound-space-rings",
+        "scan-press-stone-wheel-density-strip"
+      ]
+    },
+    {
+      "id": "group-type",
+      "type": "Group",
+      "position": [
+        1050,
+        3560
+      ],
+      "content": "Type & masthead",
+      "size": {
+        "width": 930,
+        "height": 1120
+      },
+      "containedElements": [
+        "scan-press-agency-pixel-type",
+        "scan-press-material-library-type",
+        "scan-press-nc-wordmark",
+        "nc-wordmark"
+      ]
+    },
+    {
+      "id": "group-colour",
+      "type": "Group",
+      "position": [
+        2100,
+        3560
+      ],
+      "content": "Colour / iridescence",
+      "size": {
+        "width": 930,
+        "height": 620
+      },
+      "containedElements": [
+        "press-iridescent-pages-1",
+        "press-iridescent-pages-2",
+        "cascade-plotter-rock-blue-hatch"
+      ]
+    },
+    {
+      "id": "group-opener-mockups",
+      "type": "Group",
+      "position": [
+        0,
+        4400
+      ],
+      "content": "Opener mockups",
+      "size": {
+        "width": 1800,
+        "height": 1900
+      },
+      "containedElements": [
+        "opener-01",
+        "opener-02",
+        "opener-03",
+        "opener-04",
+        "opener-05",
+        "opener-06",
+        "opener-07",
+        "opener-08",
+        "opener-09",
+        "opener-10",
+        "opener-11",
+        "opener-12",
+        "opener-13",
+        "opener-14",
+        "opener-15",
+        "opener-16",
+        "opener-17",
+        "opener-18",
+        "opener-19",
+        "opener-20",
+        "opener-21",
+        "opener-22",
+        "opener-23",
+        "opener-24",
+        "opener-25",
+        "opener-26"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cascade-plotter-sky-feeling",
+      "module": "cascade.image.Image",
+      "position": [
+        30,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Cascade plotter, can a sky name a feeling\nSource: Cascade commons human-first-plotter, 25 Nov",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-sky-feeling.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "cascade-plotter-what-holds-value",
+      "module": "cascade.image.Image",
+      "position": [
+        320,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Cascade plotter, what holds value\nSource: Cascade commons human-first-plotter, 25 Nov",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-what-holds-value.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "render-question-1",
+      "module": "cascade.image.Image",
+      "position": [
+        610,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Question plot 1\nSource: Cascade commons renders/human-first-plotter",
+      "props": {
+        "file": "assets/human-first/board/render-question-1.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "render-question-3",
+      "module": "cascade.image.Image",
+      "position": [
+        30,
+        590
+      ],
+      "source": "stdlib",
+      "comment": "Question plot 3\nSource: Cascade commons renders/human-first-plotter",
+      "props": {
+        "file": "assets/human-first/board/render-question-3.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-plotter-fingerprint-hatch",
+      "module": "cascade.image.Image",
+      "position": [
+        1080,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Plotter fingerprint hatch, agency\nSource: Drive 07_Plotter Files/agency.tif",
+      "props": {
+        "file": "assets/human-first/board/scan-plotter-fingerprint-hatch.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-plotter-scribble-hatch",
+      "module": "cascade.image.Image",
+      "position": [
+        1370,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Plotter scribble hatch, Human First\nSource: Drive 07_Plotter Files/human_first.tif",
+      "props": {
+        "file": "assets/human-first/board/scan-plotter-scribble-hatch.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "cascade-plotter-compass-needle",
+      "module": "cascade.image.Image",
+      "position": [
+        2130,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Cascade plotter, compass needle\nSource: Cascade commons human-first-plotter, 25 Nov",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-compass-needle.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "film-compass-1",
+      "module": "cascade.image.Image",
+      "position": [
+        2420,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Film: compass-1 (frame)\nSource: Vault Human First _attachments, film",
+      "props": {
+        "file": "assets/human-first/board/film-compass-1.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "film-compass-1-contact-sheet",
+      "module": "cascade.image.Image",
+      "position": [
+        2710,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Contact sheet: compass-1\nSource: Vault Human First _attachments",
+      "props": {
+        "file": "assets/human-first/board/film-compass-1-contact-sheet.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "film-map-follow-thread-2",
+      "module": "cascade.image.Image",
+      "position": [
+        3180,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Film: map-follow-thread-2 (frame)\nSource: Vault Human First _attachments, film",
+      "props": {
+        "file": "assets/human-first/board/film-map-follow-thread-2.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "film-map-follow-thread-1",
+      "module": "cascade.image.Image",
+      "position": [
+        3470,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Film: map-follow-thread-1 (frame)\nSource: Vault Human First _attachments, film",
+      "props": {
+        "file": "assets/human-first/board/film-map-follow-thread-1.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "film-map-zoom-in-soft-light",
+      "module": "cascade.image.Image",
+      "position": [
+        3760,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Film: map-zoom-in-soft light (frame)\nSource: Vault Human First _attachments, film",
+      "props": {
+        "file": "assets/human-first/board/film-map-zoom-in-soft-light.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "film-map-follow-thread-2-contact-sheet",
+      "module": "cascade.image.Image",
+      "position": [
+        3180,
+        590
+      ],
+      "source": "stdlib",
+      "comment": "Contact sheet: map-follow-thread-2\nSource: Vault Human First _attachments",
+      "props": {
+        "file": "assets/human-first/board/film-map-follow-thread-2-contact-sheet.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "pencil-map",
+      "module": "cascade.image.Image",
+      "position": [
+        3470,
+        590
+      ],
+      "source": "stdlib",
+      "comment": "New Conditions pencil map\nSource: Vault Human First _attachments",
+      "props": {
+        "file": "assets/human-first/board/pencil-map.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-handaxe-stipple-turntable",
+      "module": "cascade.image.Image",
+      "position": [
+        4230,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Handaxe stipple turntable, frame 0001\nSource: Drive 01_Rock Assets/Cover/Seq_360_points",
+      "props": {
+        "file": "assets/human-first/board/scan-handaxe-stipple-turntable.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-handaxe-wireframe-turntable",
+      "module": "cascade.image.Image",
+      "position": [
+        4520,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Handaxe wireframe turntable, frame 0001\nSource: Drive 01_Rock Assets/Cover/Seq_360_wireframe_v1",
+      "props": {
+        "file": "assets/human-first/board/scan-handaxe-wireframe-turntable.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "cascade-plotter-handaxe-contours",
+      "module": "cascade.image.Image",
+      "position": [
+        4810,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Cascade plotter, handaxe contours and fractures\nSource: Cascade commons human-first-plotter, 25 Nov",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-handaxe-contours.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "render-rock-fracture",
+      "module": "cascade.image.Image",
+      "position": [
+        4230,
+        590
+      ],
+      "source": "stdlib",
+      "comment": "Rock fracture sheet\nSource: Cascade commons renders/human-first-plotter",
+      "props": {
+        "file": "assets/human-first/board/render-rock-fracture.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-on-press-sheet-feeding",
+      "module": "cascade.image.Image",
+      "position": [
+        5280,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Sheet feeding through the press\nSource: Basecamp On press, 23 Nov 13.12.35 (5)",
+      "props": {
+        "file": "assets/human-first/board/scan-on-press-sheet-feeding.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-press-hf-opener-colour-bar",
+      "module": "cascade.image.Image",
+      "position": [
+        5570,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Press sheet, Human First opener, scatter and colour bar\nSource: Basecamp On press, 23 Nov 13.12.35 (4)",
+      "props": {
+        "file": "assets/human-first/board/scan-press-hf-opener-colour-bar.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-press-handaxe-colour-bar",
+      "module": "cascade.image.Image",
+      "position": [
+        5860,
+        90
+      ],
+      "source": "stdlib",
+      "comment": "Press sheet, handaxe with pixel contour and colour bar\nSource: Basecamp On press, 23 Nov 13.12.35 (8)",
+      "props": {
+        "file": "assets/human-first/board/scan-press-handaxe-colour-bar.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "web-cover-video",
+      "module": "cascade.image.Image",
+      "position": [
+        30,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "Final web assets, cover.mp4 (video frame)\nSource: Basecamp 419 Human First, Final web assets, Alexa 2026-11-23",
+      "props": {
+        "file": "assets/human-first/board/web-cover-video.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "drive-cover-handaxe-main-highres",
+      "module": "cascade.image.Image",
+      "position": [
+        320,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "Cover handaxe, main render JB_03\nSource: Drive 01_Rock Assets/Cover",
+      "props": {
+        "file": "assets/human-first/board/drive-cover-handaxe-main-highres.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "invite-ray-final-card",
+      "module": "cascade.image.Image",
+      "position": [
+        1080,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "RSVP invite, final card\nSource: Basecamp 419 Human First, RSVP Invite, Ray 2026-11-19",
+      "props": {
+        "file": "assets/human-first/board/invite-ray-final-card.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "invite-ray-route-01",
+      "module": "cascade.image.Image",
+      "position": [
+        1370,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "RSVP invite, route 01\nSource: Basecamp 419 Human First, RSVP Invite, Ray 2026-11-19",
+      "props": {
+        "file": "assets/human-first/board/invite-ray-route-01.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "invite-ray-route-02",
+      "module": "cascade.image.Image",
+      "position": [
+        1660,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "RSVP invite, route 02\nSource: Basecamp 419 Human First, RSVP Invite, Ray 2026-11-19",
+      "props": {
+        "file": "assets/human-first/board/invite-ray-route-02.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "invite-ray-route-03",
+      "module": "cascade.image.Image",
+      "position": [
+        1950,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "RSVP invite, route 03\nSource: Basecamp 419 Human First, RSVP Invite, Ray 2026-11-19",
+      "props": {
+        "file": "assets/human-first/board/invite-ray-route-03.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "invite-instagram-post-gif",
+      "module": "cascade.image.Image",
+      "position": [
+        2240,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "RSVP invite, final Instagram post (gif frame)\nSource: Basecamp 419 Human First, RSVP Invite, Ray 2026-11-20",
+      "props": {
+        "file": "assets/human-first/board/invite-instagram-post-gif.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "invite-opening-b-6-gif",
+      "module": "cascade.image.Image",
+      "position": [
+        1080,
+        1870
+      ],
+      "source": "stdlib",
+      "comment": "RSVP invite, opening b-6 (gif frame)\nSource: Basecamp 419 Human First, RSVP Invite, Ray 2026-11-20",
+      "props": {
+        "file": "assets/human-first/board/invite-opening-b-6-gif.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "invite-final-rsvp-reel",
+      "module": "cascade.image.Image",
+      "position": [
+        1370,
+        1870
+      ],
+      "source": "stdlib",
+      "comment": "RSVP invite, final reel (video frame)\nSource: Basecamp 419 Human First, RSVP Invite, Ray 2026-11-20",
+      "props": {
+        "file": "assets/human-first/board/invite-final-rsvp-reel.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "invite-new-conditions-c-gif",
+      "module": "cascade.image.Image",
+      "position": [
+        1660,
+        1870
+      ],
+      "source": "stdlib",
+      "comment": "RSVP invite, option c (gif frame)\nSource: Basecamp 419 Human First, RSVP Invite, Ray 2026-11-20",
+      "props": {
+        "file": "assets/human-first/board/invite-new-conditions-c-gif.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "max-teaser-map-light",
+      "module": "cascade.image.Image",
+      "position": [
+        1950,
+        1870
+      ],
+      "source": "stdlib",
+      "comment": "Max teaser, map v02 light (video frame)\nSource: Basecamp 419 Human First, Socials, Max 2026-11-18",
+      "props": {
+        "file": "assets/human-first/board/max-teaser-map-light.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "max-teaser-map-dark",
+      "module": "cascade.image.Image",
+      "position": [
+        2240,
+        1870
+      ],
+      "source": "stdlib",
+      "comment": "Max teaser, map v02 dark (video frame)\nSource: Basecamp 419 Human First, Socials, Max 2026-11-18",
+      "props": {
+        "file": "assets/human-first/board/max-teaser-map-dark.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "max-teaser-articles",
+      "module": "cascade.image.Image",
+      "position": [
+        1080,
+        2370
+      ],
+      "source": "stdlib",
+      "comment": "Max teaser, articles v01 (video frame)\nSource: Basecamp 419 Human First, Socials, Max 2026-11-13",
+      "props": {
+        "file": "assets/human-first/board/max-teaser-articles.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "daan-hero-converge",
+      "module": "cascade.image.Image",
+      "position": [
+        1370,
+        2370
+      ],
+      "source": "stdlib",
+      "comment": "Daan social, hero converge (video frame)\nSource: Basecamp 419 Human First, Socials, Daan 2026-11-11",
+      "props": {
+        "file": "assets/human-first/board/daan-hero-converge.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "daan-hero-descent",
+      "module": "cascade.image.Image",
+      "position": [
+        1660,
+        2370
+      ],
+      "source": "stdlib",
+      "comment": "Daan social, hero descent (video frame)\nSource: Basecamp 419 Human First, Socials, Daan 2026-11-12",
+      "props": {
+        "file": "assets/human-first/board/daan-hero-descent.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "daan-human-first-post-dark",
+      "module": "cascade.image.Image",
+      "position": [
+        1950,
+        2370
+      ],
+      "source": "stdlib",
+      "comment": "Daan social, human-first post (video frame)\nSource: Basecamp 419 Human First, Socials, Daan 2026-11-10",
+      "props": {
+        "file": "assets/human-first/board/daan-human-first-post-dark.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "web-screenshot-mike-1",
+      "module": "cascade.image.Image",
+      "position": [
+        2240,
+        2370
+      ],
+      "source": "stdlib",
+      "comment": "Final web assets, site screenshot 1\nSource: Basecamp 419 Human First, Final web assets, Mike 2026-11-23",
+      "props": {
+        "file": "assets/human-first/board/web-screenshot-mike-1.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "mockup-nc-mu14",
+      "module": "cascade.image.Image",
+      "position": [
+        1080,
+        2870
+      ],
+      "source": "stdlib",
+      "comment": "Mockup NC_MU14, Jann\nSource: Basecamp 419 Human First, New Conditions mockups/in-situ visuals, Jann 2026-11-06",
+      "props": {
+        "file": "assets/human-first/board/mockup-NC-MU14.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "mockup-nc-mu46",
+      "module": "cascade.image.Image",
+      "position": [
+        1370,
+        2870
+      ],
+      "source": "stdlib",
+      "comment": "Mockup NC_MU46, Jann\nSource: Basecamp 419 Human First, New Conditions mockups/in-situ visuals, Jann 2026-11-06",
+      "props": {
+        "file": "assets/human-first/board/mockup-NC-MU46.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "site-home",
+      "module": "cascade.image.Image",
+      "position": [
+        1660,
+        2870
+      ],
+      "source": "stdlib",
+      "comment": "new-conditions.io home screenshot\nSource: Vault Human First _attachments",
+      "props": {
+        "file": "assets/human-first/board/site-home.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "ray-plotter-tool-outline",
+      "module": "cascade.image.Image",
+      "position": [
+        2710,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "Ray plotter tool, outline marks\nSource: Basecamp 419 Human First, RSVP Invite, Ray 2026-11-19",
+      "props": {
+        "file": "assets/human-first/board/ray-plotter-tool-outline.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "ray-plotter-tool-scanline",
+      "module": "cascade.image.Image",
+      "position": [
+        3000,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "Ray plotter tool, scanline marks\nSource: Basecamp 419 Human First, RSVP Invite, Ray 2026-11-19",
+      "props": {
+        "file": "assets/human-first/board/ray-plotter-tool-scanline.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "ray-plotter-tool-pixels",
+      "module": "cascade.image.Image",
+      "position": [
+        3290,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "Ray plotter tool, pixel marks\nSource: Basecamp 419 Human First, RSVP Invite, Ray 2026-11-19",
+      "props": {
+        "file": "assets/human-first/board/ray-plotter-tool-pixels.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "plotter-photo-img-1237",
+      "module": "cascade.image.Image",
+      "position": [
+        3580,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "Real plotter photo IMG_1237\nSource: Basecamp 419 Human First, Plotter, Derya 2026-08-11",
+      "props": {
+        "file": "assets/human-first/board/plotter-photo-IMG-1237.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "plotter-photo-img-1245",
+      "module": "cascade.image.Image",
+      "position": [
+        2710,
+        1870
+      ],
+      "source": "stdlib",
+      "comment": "Real plotter photo IMG_1245\nSource: Basecamp 419 Human First, Plotter, Derya 2026-08-11",
+      "props": {
+        "file": "assets/human-first/board/plotter-photo-IMG-1245.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "plotter-scan-53",
+      "module": "cascade.image.Image",
+      "position": [
+        3000,
+        1870
+      ],
+      "source": "stdlib",
+      "comment": "Plotter scan 53\nSource: Basecamp 419 Human First, Plotter, Derya 2026-08-21",
+      "props": {
+        "file": "assets/human-first/board/plotter-scan-53.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "plotter-scan-60",
+      "module": "cascade.image.Image",
+      "position": [
+        3290,
+        1870
+      ],
+      "source": "stdlib",
+      "comment": "Plotter scan 60\nSource: Basecamp 419 Human First, Plotter, Derya 2026-08-21",
+      "props": {
+        "file": "assets/human-first/board/plotter-scan-60.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "plotter-scan-56",
+      "module": "cascade.image.Image",
+      "position": [
+        3580,
+        1870
+      ],
+      "source": "stdlib",
+      "comment": "Plotter scan 56\nSource: Basecamp 419 Human First, Plotter, Derya 2026-08-21",
+      "props": {
+        "file": "assets/human-first/board/plotter-scan-56.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "plotter-scan-90",
+      "module": "cascade.image.Image",
+      "position": [
+        2710,
+        2370
+      ],
+      "source": "stdlib",
+      "comment": "Plotter scan 90\nSource: Basecamp 419 Human First, Plotter, Derya 2026-08-21",
+      "props": {
+        "file": "assets/human-first/board/plotter-scan-90.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "portrait-plotter-1",
+      "module": "cascade.image.Image",
+      "position": [
+        3000,
+        2370
+      ],
+      "source": "stdlib",
+      "comment": "Portrait Plotter 1, Daan\nSource: Basecamp 419 Human First, Portrait Plotter, Daan 2026-11-24",
+      "props": {
+        "file": "assets/human-first/board/portrait-plotter-1.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "portrait-plotter-3",
+      "module": "cascade.image.Image",
+      "position": [
+        3290,
+        2370
+      ],
+      "source": "stdlib",
+      "comment": "Portrait Plotter 3, Daan\nSource: Basecamp 419 Human First, Portrait Plotter, Daan 2026-11-24",
+      "props": {
+        "file": "assets/human-first/board/portrait-plotter-3.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-plotter-broken-rings",
+      "module": "cascade.image.Image",
+      "position": [
+        3580,
+        2370
+      ],
+      "source": "stdlib",
+      "comment": "Plotter broken rings, resonant spaces\nSource: Drive 07_Plotter Files/resonant_spaces.tif",
+      "props": {
+        "file": "assets/human-first/board/scan-plotter-broken-rings.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-plotter-contour-lines",
+      "module": "cascade.image.Image",
+      "position": [
+        2710,
+        2870
+      ],
+      "source": "stdlib",
+      "comment": "Plotter contour lines, material library\nSource: Drive 07_Plotter Files/material_library.tif",
+      "props": {
+        "file": "assets/human-first/board/scan-plotter-contour-lines.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-plotter-pixel-clouds",
+      "module": "cascade.image.Image",
+      "position": [
+        3000,
+        2870
+      ],
+      "source": "stdlib",
+      "comment": "Plotter pixel clouds, cloud observatory\nSource: Drive 07_Plotter Files/cloud_observatory",
+      "props": {
+        "file": "assets/human-first/board/scan-plotter-pixel-clouds.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "cascade-plotter-paths-from-centre",
+      "module": "cascade.image.Image",
+      "position": [
+        3290,
+        2870
+      ],
+      "source": "stdlib",
+      "comment": "Cascade plotter, paths from a centre\nSource: Cascade commons human-first-plotter, 25 Nov",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-paths-from-centre.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "cascade-plotter-paths-animation",
+      "module": "cascade.image.Image",
+      "position": [
+        3580,
+        2870
+      ],
+      "source": "stdlib",
+      "comment": "Cascade plotter, paths from a centre (animation frame)\nSource: Cascade commons human-first-plotter, 25 Nov",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-paths-animation.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "cover-render-jb-001-v001",
+      "module": "cascade.image.Image",
+      "position": [
+        4050,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "Cover round 1, Julien, 001 v001\nSource: Basecamp 419 Human First, New Cover, JuliEn 2026-08-17",
+      "props": {
+        "file": "assets/human-first/board/cover-render-JB-001-v001.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "cover-render-jb-006",
+      "module": "cascade.image.Image",
+      "position": [
+        4340,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "Cover round, Julien, 006\nSource: Basecamp 419 Human First, New Cover, JuliEn 2026-08-18",
+      "props": {
+        "file": "assets/human-first/board/cover-render-JB-006.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "cover-render-jb-004",
+      "module": "cascade.image.Image",
+      "position": [
+        4630,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "Cover round, Julien, 004\nSource: Basecamp 419 Human First, New Cover, JuliEn 2026-08-17",
+      "props": {
+        "file": "assets/human-first/board/cover-render-JB-004.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "cover-scan-01",
+      "module": "cascade.image.Image",
+      "position": [
+        4920,
+        1370
+      ],
+      "source": "stdlib",
+      "comment": "Cover scan 1, Derya\nSource: Basecamp 419 Human First, New Cover, Derya 2026-08-18",
+      "props": {
+        "file": "assets/human-first/board/cover-scan-01.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "cover-scan-16",
+      "module": "cascade.image.Image",
+      "position": [
+        4050,
+        1870
+      ],
+      "source": "stdlib",
+      "comment": "Cover scan 16, Derya\nSource: Basecamp 419 Human First, New Cover, Derya 2026-08-18",
+      "props": {
+        "file": "assets/human-first/board/cover-scan-16.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "cover-scan-17",
+      "module": "cascade.image.Image",
+      "position": [
+        4340,
+        1870
+      ],
+      "source": "stdlib",
+      "comment": "Cover scan 17, Derya\nSource: Basecamp 419 Human First, New Cover, Derya 2026-08-18",
+      "props": {
+        "file": "assets/human-first/board/cover-scan-17.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "drive-uv-spread-wireframe-jb-05",
+      "module": "cascade.image.Image",
+      "position": [
+        4630,
+        1870
+      ],
+      "source": "stdlib",
+      "comment": "Handaxe UV spread, wireframe JB_05\nSource: Drive 01_Rock Assets/Deconstruction",
+      "props": {
+        "file": "assets/human-first/board/drive-uv-spread-wireframe-JB-05.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "drive-turntable-wireframe-dense-0025",
+      "module": "cascade.image.Image",
+      "position": [
+        4920,
+        1870
+      ],
+      "source": "stdlib",
+      "comment": "Handaxe wireframe turntable, dense, frame 0025\nSource: Drive 01_Rock Assets/Cover/Seq_360_wireframe_dense",
+      "props": {
+        "file": "assets/human-first/board/drive-turntable-wireframe-dense-0025.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-handaxe-uv-spread",
+      "module": "cascade.image.Image",
+      "position": [
+        4050,
+        2370
+      ],
+      "source": "stdlib",
+      "comment": "Handaxe UV spread, cover deconstruction\nSource: Drive 01_Rock Assets/Deconstruction/UV_spread_JB_04",
+      "props": {
+        "file": "assets/human-first/board/scan-handaxe-uv-spread.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "render-rock-quadtree",
+      "module": "cascade.image.Image",
+      "position": [
+        4340,
+        2370
+      ],
+      "source": "stdlib",
+      "comment": "Rock quadtree sheet\nSource: Cascade commons renders/human-first-plotter",
+      "props": {
+        "file": "assets/human-first/board/render-rock-quadtree.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "asset-rock-curvature",
+      "module": "cascade.image.Image",
+      "position": [
+        4630,
+        2370
+      ],
+      "source": "stdlib",
+      "comment": "Rock curvature pass\nSource: Cascade commons assets/human-first (from Drive 01_Rock Assets/Cover)",
+      "props": {
+        "file": "assets/human-first/board/asset-rock-curvature.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "asset-rock-matte",
+      "module": "cascade.image.Image",
+      "position": [
+        4920,
+        2370
+      ],
+      "source": "stdlib",
+      "comment": "Rock matte\nSource: Cascade commons assets/human-first",
+      "props": {
+        "file": "assets/human-first/board/asset-rock-matte.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "press-pallets-flagged",
+      "module": "cascade.image.Image",
+      "position": [
+        30,
+        3650
+      ],
+      "source": "stdlib",
+      "comment": "Pallets of printed sections with flags (24 Nov 14.35.04)\nSource: Basecamp 419 Human First, On press, Jack 2026-11-24",
+      "props": {
+        "file": "assets/human-first/board/press-pallets-flagged.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "press-pallets-stack",
+      "module": "cascade.image.Image",
+      "position": [
+        320,
+        3650
+      ],
+      "source": "stdlib",
+      "comment": "Pallets of printed sections (24 Nov 12.55.48 no.1)\nSource: Basecamp 419 Human First, On press, Jack 2026-11-24",
+      "props": {
+        "file": "assets/human-first/board/press-pallets-stack.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-press-sound-space-rings",
+      "module": "cascade.image.Image",
+      "position": [
+        610,
+        3650
+      ],
+      "source": "stdlib",
+      "comment": "Press sheet, Sound Space type over plotted rings\nSource: Basecamp On press, 23 Nov 14.02.01",
+      "props": {
+        "file": "assets/human-first/board/scan-press-sound-space-rings.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-press-stone-wheel-density-strip",
+      "module": "cascade.image.Image",
+      "position": [
+        30,
+        4150
+      ],
+      "source": "stdlib",
+      "comment": "Press sheet, stone wheel with density strip\nSource: Basecamp On press, 24 Nov 12.55.47",
+      "props": {
+        "file": "assets/human-first/board/scan-press-stone-wheel-density-strip.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-press-agency-pixel-type",
+      "module": "cascade.image.Image",
+      "position": [
+        1080,
+        3650
+      ],
+      "source": "stdlib",
+      "comment": "Press sheet, Agency pixel type\nSource: Basecamp On press, 24 Nov 14.15.29",
+      "props": {
+        "file": "assets/human-first/board/scan-press-agency-pixel-type.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-press-material-library-type",
+      "module": "cascade.image.Image",
+      "position": [
+        1370,
+        3650
+      ],
+      "source": "stdlib",
+      "comment": "Press sheet, Material Library pixel-contour type\nSource: Basecamp On press, 24 Nov 12.55.48 (7)",
+      "props": {
+        "file": "assets/human-first/board/scan-press-material-library-type.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "scan-press-nc-wordmark",
+      "module": "cascade.image.Image",
+      "position": [
+        1660,
+        3650
+      ],
+      "source": "stdlib",
+      "comment": "Press sheet, New Conditions wordmark\nSource: Basecamp On press, 24 Nov 12.55.48",
+      "props": {
+        "file": "assets/human-first/board/scan-press-nc-wordmark.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "nc-wordmark",
+      "module": "cascade.image.Image",
+      "position": [
+        1080,
+        4150
+      ],
+      "source": "stdlib",
+      "comment": "New Conditions wordmark\nSource: Vault Human First _attachments",
+      "props": {
+        "file": "assets/human-first/board/nc-wordmark.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "press-iridescent-pages-1",
+      "module": "cascade.image.Image",
+      "position": [
+        2130,
+        3650
+      ],
+      "source": "stdlib",
+      "comment": "Iridescent gradient page (press photo, 24 Nov 14.15.44)\nSource: Basecamp 419 Human First, On press, Jack 2026-11-24",
+      "props": {
+        "file": "assets/human-first/board/press-iridescent-pages-1.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "press-iridescent-pages-2",
+      "module": "cascade.image.Image",
+      "position": [
+        2420,
+        3650
+      ],
+      "source": "stdlib",
+      "comment": "Iridescent sky page (press photo, 24 Nov 14.15.33)\nSource: Basecamp 419 Human First, On press, Jack 2026-11-24",
+      "props": {
+        "file": "assets/human-first/board/press-iridescent-pages-2.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "cascade-plotter-rock-blue-hatch",
+      "module": "cascade.image.Image",
+      "position": [
+        2710,
+        3650
+      ],
+      "source": "stdlib",
+      "comment": "Cascade plotter, rock blue hatch\nSource: Cascade commons human-first-plotter, 25 Nov",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-rock-blue-hatch.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-01",
+      "module": "cascade.image.Image",
+      "position": [
+        30,
+        4490
+      ],
+      "source": "stdlib",
+      "comment": "01 — didnt start with AI × type only\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/01 — didnt start with AI × type only.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-02",
+      "module": "cascade.image.Image",
+      "position": [
+        320,
+        4490
+      ],
+      "source": "stdlib",
+      "comment": "02 — didnt start with AI × handprint on rock\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/02 — didnt start with AI × handprint on rock.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-03",
+      "module": "cascade.image.Image",
+      "position": [
+        610,
+        4490
+      ],
+      "source": "stdlib",
+      "comment": "03 — image already dying × sea of images\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/03 — image already dying × sea of images.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-04",
+      "module": "cascade.image.Image",
+      "position": [
+        900,
+        4490
+      ],
+      "source": "stdlib",
+      "comment": "04 — image already dying × handaxe contours\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/04 — image already dying × handaxe contours.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-05",
+      "module": "cascade.image.Image",
+      "position": [
+        1190,
+        4490
+      ],
+      "source": "stdlib",
+      "comment": "05 — everything looks the same × sea of images\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/05 — everything looks the same × sea of images.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-06",
+      "module": "cascade.image.Image",
+      "position": [
+        1480,
+        4490
+      ],
+      "source": "stdlib",
+      "comment": "06 — everything looks the same × fingerprint plot\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/06 — everything looks the same × fingerprint plot.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-07",
+      "module": "cascade.image.Image",
+      "position": [
+        30,
+        4860
+      ],
+      "source": "stdlib",
+      "comment": "07 — too many images × sea of images\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/07 — too many images × sea of images.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-08",
+      "module": "cascade.image.Image",
+      "position": [
+        320,
+        4860
+      ],
+      "source": "stdlib",
+      "comment": "08 — too many images × type only\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/08 — too many images × type only.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-09",
+      "module": "cascade.image.Image",
+      "position": [
+        610,
+        4860
+      ],
+      "source": "stdlib",
+      "comment": "09 — first we shaped our tools × plotter at work\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/09 — first we shaped our tools × plotter at work.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-10",
+      "module": "cascade.image.Image",
+      "position": [
+        900,
+        4860
+      ],
+      "source": "stdlib",
+      "comment": "10 — first we shaped our tools × handaxe contours\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/10 — first we shaped our tools × handaxe contours.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-11",
+      "module": "cascade.image.Image",
+      "position": [
+        1190,
+        4860
+      ],
+      "source": "stdlib",
+      "comment": "11 — we stopped for a year × type only\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/11 — we stopped for a year × type only.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-12",
+      "module": "cascade.image.Image",
+      "position": [
+        1480,
+        4860
+      ],
+      "source": "stdlib",
+      "comment": "12 — we stopped for a year × press sheet + colour bar\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/12 — we stopped for a year × press sheet + colour bar.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-13",
+      "module": "cascade.image.Image",
+      "position": [
+        30,
+        5230
+      ],
+      "source": "stdlib",
+      "comment": "13 — Human, first × handprint on rock\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/13 — Human, first × handprint on rock.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-14",
+      "module": "cascade.image.Image",
+      "position": [
+        320,
+        5230
+      ],
+      "source": "stdlib",
+      "comment": "14 — Human, first × scribble hatch\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/14 — Human, first × scribble hatch.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-15",
+      "module": "cascade.image.Image",
+      "position": [
+        610,
+        5230
+      ],
+      "source": "stdlib",
+      "comment": "15 — faster made it louder × scribble hatch\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/15 — faster made it louder × scribble hatch.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-16",
+      "module": "cascade.image.Image",
+      "position": [
+        900,
+        5230
+      ],
+      "source": "stdlib",
+      "comment": "16 — faster made it louder × press sheet + colour bar\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/16 — faster made it louder × press sheet + colour bar.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-17",
+      "module": "cascade.image.Image",
+      "position": [
+        1190,
+        5230
+      ],
+      "source": "stdlib",
+      "comment": "17 — we were lost too × fingerprint plot\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/17 — we were lost too × fingerprint plot.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-18",
+      "module": "cascade.image.Image",
+      "position": [
+        1480,
+        5230
+      ],
+      "source": "stdlib",
+      "comment": "18 — we were lost too × type only\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/18 — we were lost too × type only.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-19",
+      "module": "cascade.image.Image",
+      "position": [
+        30,
+        5600
+      ],
+      "source": "stdlib",
+      "comment": "19 — nobody asked for more images × sea of images\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/19 — nobody asked for more images × sea of images.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-20",
+      "module": "cascade.image.Image",
+      "position": [
+        320,
+        5600
+      ],
+      "source": "stdlib",
+      "comment": "20 — coming for years × plotter at work\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/20 — coming for years × plotter at work.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-21",
+      "module": "cascade.image.Image",
+      "position": [
+        610,
+        5600
+      ],
+      "source": "stdlib",
+      "comment": "21 — so we picked up a pen × plotter at work\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/21 — so we picked up a pen × plotter at work.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-22",
+      "module": "cascade.image.Image",
+      "position": [
+        900,
+        5600
+      ],
+      "source": "stdlib",
+      "comment": "22 — craft got crowded × handprint on rock\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/22 — craft got crowded × handprint on rock.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-23",
+      "module": "cascade.image.Image",
+      "position": [
+        1190,
+        5600
+      ],
+      "source": "stdlib",
+      "comment": "23 — didnt start with AI × handaxe contours\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/23 — didnt start with AI × handaxe contours.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-24",
+      "module": "cascade.image.Image",
+      "position": [
+        1480,
+        5600
+      ],
+      "source": "stdlib",
+      "comment": "24 — image already dying × press sheet + colour bar\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/24 — image already dying × press sheet + colour bar.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-25",
+      "module": "cascade.image.Image",
+      "position": [
+        30,
+        5970
+      ],
+      "source": "stdlib",
+      "comment": "25 — we stopped for a year × handprint on rock\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/25 — we stopped for a year × handprint on rock.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    },
+    {
+      "id": "opener-26",
+      "module": "cascade.image.Image",
+      "position": [
+        320,
+        5970
+      ],
+      "source": "stdlib",
+      "comment": "26 — faster made it louder × fingerprint plot\nSource: opener mockups, Human First/_attachments/opener-mockups, 25 Nov",
+      "props": {
+        "file": "/Users/marcus/Documents/Substrate/Work/Projects/New Conditions/Human First/_attachments/opener-mockups/26 — faster made it louder × fingerprint plot.png",
+        "resolutionMode": "max",
+        "maxResolution": [
+          512,
+          512
+        ]
+      }
+    }
+  ],
+  "connections": []
+}

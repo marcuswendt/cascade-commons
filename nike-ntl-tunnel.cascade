@@ -1,0 +1,108 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL · Mare Street neon tunnel (Entrance screen, preview)"
+  },
+  "nodes": [
+    {
+      "id": "route",
+      "module": "project.ntl-sign-route",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "Rebuilt Mare Street signs in lane order a, b, c; wall from the Street View source (_left_ / _right_). kebab-house is orphaned, left out"
+    },
+    {
+      "id": "grade",
+      "module": "project.ntl-sign-grade",
+      "position": [40, 230],
+      "source": "project",
+      "comment": "One cool blue grade (OKLCH); facing-heaven stays true colour as the single glare accent",
+      "props": {
+        "hue": 240,
+        "chroma": 0.12
+      }
+    },
+    {
+      "id": "layout",
+      "module": "project.ntl-tunnel-layout",
+      "position": [40, 420],
+      "source": "project",
+      "comment": "Both walls, a jungle of heights and turns; each sign gets its own light. Route runs twice so the street never ends inside the preview",
+      "props": {
+        "spacing": 1.5,
+        "jitter": 0.6,
+        "loops": 3,
+        "minWidth": 2.8,
+        "maxWidth": 4.6,
+        "low": -0.5,
+        "high": 3.4
+      }
+    },
+    {
+      "id": "ride",
+      "module": "project.ntl-ride",
+      "position": [300, 420],
+      "source": "project",
+      "comment": "Ride clock: 120 BPM, a bridge every 4⅓ beats (2.17 s), drifting against the beat. Signs strike up off this clock",
+      "props": {
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "signs",
+      "module": "project.ntl-tunnel-signs",
+      "position": [40, 610],
+      "source": "project",
+      "comment": "Event layer: signs in perspective from the rider's eye, only the light animates. 960x540 = 50% preview",
+      "props": {
+        "clear": 12,
+        "depth": 34,
+        "shutter": 0.35
+      }
+    },
+    {
+      "id": "gate",
+      "module": "project.ntl-bridge-gate",
+      "position": [300, 610],
+      "source": "project",
+      "comment": "Clock layer: Cambridge Heath rail bridge as light lines, teal feet to lavender crown, passing overhead as a gate"
+    },
+    {
+      "id": "tunnel",
+      "module": "project.ntl-tunnel-finish",
+      "position": [40, 800],
+      "source": "project",
+      "comment": "OUT: signs + bridge on a dark street, wet-road reflection, bloom",
+      "props": {
+        "bloom": 0.4,
+        "halo": 0.3,
+        "vignette": 0
+      }
+    },
+    {
+      "id": "video",
+      "module": "project.frames-to-video",
+      "position": [1340, 130],
+      "source": "project",
+      "comment": "Off until the frames are rendered; cook alone with enabled on, then back off",
+      "props": {
+        "frames": "renders/nike-ntl-tunnel/v1/tunnel.%04d.png",
+        "fps": 24,
+        "crf": 18,
+        "out": "renders/nike-ntl-tunnel/v1/Mare Street tunnel v1.mp4"
+      }
+    }
+  ],
+  "connections": [
+     [["route", 0, "route"], ["grade", 0, "route"]],
+     [["grade", 0, "route"], ["layout", 0, "route"]],
+     [["layout", 0, "signs"], ["signs", 0, "signs"]],
+     [["ride", 0, "ride"], ["signs", 1, "ride"]],
+     [["ride", 0, "ride"], ["gate", 0, "ride"]],
+     [["signs", 0, "image"], ["tunnel", 0, "signs"]],
+     [["gate", 0, "image"], ["tunnel", 1, "gate"]]
+  ]
+}

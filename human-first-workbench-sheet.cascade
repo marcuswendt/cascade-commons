@@ -1,0 +1,2370 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Human First workbench overview sheet"
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [
+        40,
+        -200
+      ],
+      "content": "Overview contact sheet for human-first-workbench.cascade: same 80 pictures in group order, labelled [group] name. Render node `sheet`; output renders/human-first-workbench/. Regenerate by editing the workbench and rebuilding this graph."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "i00",
+      "module": "cascade.image.Image",
+      "position": [
+        40,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-sky-feeling.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i01",
+      "module": "cascade.image.Image",
+      "position": [
+        260,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-what-holds-value.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i02",
+      "module": "cascade.image.Image",
+      "position": [
+        480,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/render-question-1.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i03",
+      "module": "cascade.image.Image",
+      "position": [
+        700,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/render-question-3.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i04",
+      "module": "cascade.image.Image",
+      "position": [
+        920,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-plotter-fingerprint-hatch.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i05",
+      "module": "cascade.image.Image",
+      "position": [
+        1140,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-plotter-scribble-hatch.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i06",
+      "module": "cascade.image.Image",
+      "position": [
+        1360,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-compass-needle.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i07",
+      "module": "cascade.image.Image",
+      "position": [
+        1580,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/film-compass-1.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i08",
+      "module": "cascade.image.Image",
+      "position": [
+        1800,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/film-compass-1-contact-sheet.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i09",
+      "module": "cascade.image.Image",
+      "position": [
+        2020,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/film-map-follow-thread-2.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i10",
+      "module": "cascade.image.Image",
+      "position": [
+        40,
+        240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/film-map-follow-thread-1.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i11",
+      "module": "cascade.image.Image",
+      "position": [
+        260,
+        240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/film-map-zoom-in-soft-light.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i12",
+      "module": "cascade.image.Image",
+      "position": [
+        480,
+        240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/film-map-follow-thread-2-contact-sheet.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i13",
+      "module": "cascade.image.Image",
+      "position": [
+        700,
+        240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/pencil-map.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i14",
+      "module": "cascade.image.Image",
+      "position": [
+        920,
+        240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-handaxe-stipple-turntable.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i15",
+      "module": "cascade.image.Image",
+      "position": [
+        1140,
+        240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-handaxe-wireframe-turntable.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i16",
+      "module": "cascade.image.Image",
+      "position": [
+        1360,
+        240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-handaxe-contours.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i17",
+      "module": "cascade.image.Image",
+      "position": [
+        1580,
+        240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/render-rock-fracture.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i18",
+      "module": "cascade.image.Image",
+      "position": [
+        1800,
+        240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-on-press-sheet-feeding.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i19",
+      "module": "cascade.image.Image",
+      "position": [
+        2020,
+        240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-press-hf-opener-colour-bar.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i20",
+      "module": "cascade.image.Image",
+      "position": [
+        40,
+        440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-press-handaxe-colour-bar.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i21",
+      "module": "cascade.image.Image",
+      "position": [
+        260,
+        440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/web-cover-video.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i22",
+      "module": "cascade.image.Image",
+      "position": [
+        480,
+        440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/drive-cover-handaxe-main-highres.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i23",
+      "module": "cascade.image.Image",
+      "position": [
+        700,
+        440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/invite-ray-final-card.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i24",
+      "module": "cascade.image.Image",
+      "position": [
+        920,
+        440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/invite-ray-route-01.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i25",
+      "module": "cascade.image.Image",
+      "position": [
+        1140,
+        440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/invite-ray-route-02.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i26",
+      "module": "cascade.image.Image",
+      "position": [
+        1360,
+        440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/invite-ray-route-03.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i27",
+      "module": "cascade.image.Image",
+      "position": [
+        1580,
+        440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/invite-instagram-post-gif.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i28",
+      "module": "cascade.image.Image",
+      "position": [
+        1800,
+        440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/invite-opening-b-6-gif.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i29",
+      "module": "cascade.image.Image",
+      "position": [
+        2020,
+        440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/invite-final-rsvp-reel.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i30",
+      "module": "cascade.image.Image",
+      "position": [
+        40,
+        640
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/invite-new-conditions-c-gif.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i31",
+      "module": "cascade.image.Image",
+      "position": [
+        260,
+        640
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/max-teaser-map-light.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i32",
+      "module": "cascade.image.Image",
+      "position": [
+        480,
+        640
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/max-teaser-map-dark.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i33",
+      "module": "cascade.image.Image",
+      "position": [
+        700,
+        640
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/max-teaser-articles.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i34",
+      "module": "cascade.image.Image",
+      "position": [
+        920,
+        640
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/daan-hero-converge.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i35",
+      "module": "cascade.image.Image",
+      "position": [
+        1140,
+        640
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/daan-hero-descent.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i36",
+      "module": "cascade.image.Image",
+      "position": [
+        1360,
+        640
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/daan-human-first-post-dark.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i37",
+      "module": "cascade.image.Image",
+      "position": [
+        1580,
+        640
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/web-screenshot-mike-1.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i38",
+      "module": "cascade.image.Image",
+      "position": [
+        1800,
+        640
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/mockup-NC-MU14.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i39",
+      "module": "cascade.image.Image",
+      "position": [
+        2020,
+        640
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/mockup-NC-MU46.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i40",
+      "module": "cascade.image.Image",
+      "position": [
+        40,
+        840
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/site-home.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i41",
+      "module": "cascade.image.Image",
+      "position": [
+        260,
+        840
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/ray-plotter-tool-outline.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i42",
+      "module": "cascade.image.Image",
+      "position": [
+        480,
+        840
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/ray-plotter-tool-scanline.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i43",
+      "module": "cascade.image.Image",
+      "position": [
+        700,
+        840
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/ray-plotter-tool-pixels.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i44",
+      "module": "cascade.image.Image",
+      "position": [
+        920,
+        840
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/plotter-photo-IMG-1237.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i45",
+      "module": "cascade.image.Image",
+      "position": [
+        1140,
+        840
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/plotter-photo-IMG-1245.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i46",
+      "module": "cascade.image.Image",
+      "position": [
+        1360,
+        840
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/plotter-scan-53.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i47",
+      "module": "cascade.image.Image",
+      "position": [
+        1580,
+        840
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/plotter-scan-60.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i48",
+      "module": "cascade.image.Image",
+      "position": [
+        1800,
+        840
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/plotter-scan-56.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i49",
+      "module": "cascade.image.Image",
+      "position": [
+        2020,
+        840
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/plotter-scan-90.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i50",
+      "module": "cascade.image.Image",
+      "position": [
+        40,
+        1040
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/portrait-plotter-1.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i51",
+      "module": "cascade.image.Image",
+      "position": [
+        260,
+        1040
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/portrait-plotter-3.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i52",
+      "module": "cascade.image.Image",
+      "position": [
+        480,
+        1040
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-plotter-broken-rings.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i53",
+      "module": "cascade.image.Image",
+      "position": [
+        700,
+        1040
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-plotter-contour-lines.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i54",
+      "module": "cascade.image.Image",
+      "position": [
+        920,
+        1040
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-plotter-pixel-clouds.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i55",
+      "module": "cascade.image.Image",
+      "position": [
+        1140,
+        1040
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-paths-from-centre.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i56",
+      "module": "cascade.image.Image",
+      "position": [
+        1360,
+        1040
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-paths-animation.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i57",
+      "module": "cascade.image.Image",
+      "position": [
+        1580,
+        1040
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/cover-render-JB-001-v001.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i58",
+      "module": "cascade.image.Image",
+      "position": [
+        1800,
+        1040
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/cover-render-JB-006.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i59",
+      "module": "cascade.image.Image",
+      "position": [
+        2020,
+        1040
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/cover-render-JB-004.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i60",
+      "module": "cascade.image.Image",
+      "position": [
+        40,
+        1240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/cover-scan-01.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i61",
+      "module": "cascade.image.Image",
+      "position": [
+        260,
+        1240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/cover-scan-16.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i62",
+      "module": "cascade.image.Image",
+      "position": [
+        480,
+        1240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/cover-scan-17.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i63",
+      "module": "cascade.image.Image",
+      "position": [
+        700,
+        1240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/drive-uv-spread-wireframe-JB-05.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i64",
+      "module": "cascade.image.Image",
+      "position": [
+        920,
+        1240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/drive-turntable-wireframe-dense-0025.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i65",
+      "module": "cascade.image.Image",
+      "position": [
+        1140,
+        1240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-handaxe-uv-spread.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i66",
+      "module": "cascade.image.Image",
+      "position": [
+        1360,
+        1240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/render-rock-quadtree.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i67",
+      "module": "cascade.image.Image",
+      "position": [
+        1580,
+        1240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/asset-rock-curvature.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i68",
+      "module": "cascade.image.Image",
+      "position": [
+        1800,
+        1240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/asset-rock-matte.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i69",
+      "module": "cascade.image.Image",
+      "position": [
+        2020,
+        1240
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/press-pallets-flagged.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i70",
+      "module": "cascade.image.Image",
+      "position": [
+        40,
+        1440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/press-pallets-stack.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i71",
+      "module": "cascade.image.Image",
+      "position": [
+        260,
+        1440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-press-sound-space-rings.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i72",
+      "module": "cascade.image.Image",
+      "position": [
+        480,
+        1440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-press-stone-wheel-density-strip.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i73",
+      "module": "cascade.image.Image",
+      "position": [
+        700,
+        1440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-press-agency-pixel-type.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i74",
+      "module": "cascade.image.Image",
+      "position": [
+        920,
+        1440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-press-material-library-type.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i75",
+      "module": "cascade.image.Image",
+      "position": [
+        1140,
+        1440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/scan-press-nc-wordmark.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i76",
+      "module": "cascade.image.Image",
+      "position": [
+        1360,
+        1440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/nc-wordmark.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i77",
+      "module": "cascade.image.Image",
+      "position": [
+        1580,
+        1440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/press-iridescent-pages-1.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i78",
+      "module": "cascade.image.Image",
+      "position": [
+        1800,
+        1440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/press-iridescent-pages-2.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "i79",
+      "module": "cascade.image.Image",
+      "position": [
+        2020,
+        1440
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first/board/cascade-plotter-rock-blue-hatch.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [
+          480,
+          480
+        ]
+      }
+    },
+    {
+      "id": "sheet",
+      "module": "cascade.image.ContactSheet",
+      "position": [
+        40,
+        1840
+      ],
+      "source": "stdlib",
+      "props": {
+        "columns": 8,
+        "gap": 24,
+        "background": [
+          0.965,
+          0.953,
+          0.925,
+          1
+        ],
+        "cellWidth": 360,
+        "labels": "[1 The question] Cascade plotter, can a sky name a feeling\n[1 The question] Cascade plotter, what holds value\n[1 The question] Question plot 1\n[1 The question] Question plot 3\n[2 The mark] Plotter fingerprint hatch, agency\n[2 The mark] Plotter scribble hatch, Human First\n[3 The compass] Cascade plotter, compass needle\n[3 The compass] Film: compass-1 (frame)\n[3 The compass] Contact sheet: compass-1\n[4 The year] Film: map-follow-thread-2 (frame)\n[4 The year] Film: map-follow-thread-1 (frame)\n[4 The year] Film: map-zoom-in-soft light (frame)\n[4 The year] Contact sheet: map-follow-thread-2\n[4 The year] New Conditions pencil map\n[5 The stone] Handaxe stipple turntable, frame 0001\n[5 The stone] Handaxe wireframe turntable, frame 0001\n[5 The stone] Cascade plotter, handaxe contours and fractu\n[5 The stone] Rock fracture sheet\n[6 On press] Sheet feeding through the press\n[6 On press] Press sheet, Human First opener, scatter and\n[6 On press] Press sheet, handaxe with pixel contour and \n[7 Pre-order] Final web assets, cover.mp4 (video frame)\n[7 Pre-order] Cover handaxe, main render JB_03\n[Unsorted] RSVP invite, final card\n[Unsorted] RSVP invite, route 01\n[Unsorted] RSVP invite, route 02\n[Unsorted] RSVP invite, route 03\n[Unsorted] RSVP invite, final Instagram post (gif frame\n[Unsorted] RSVP invite, opening b-6 (gif frame)\n[Unsorted] RSVP invite, final reel (video frame)\n[Unsorted] RSVP invite, option c (gif frame)\n[Unsorted] Max teaser, map v02 light (video frame)\n[Unsorted] Max teaser, map v02 dark (video frame)\n[Unsorted] Max teaser, articles v01 (video frame)\n[Unsorted] Daan social, hero converge (video frame)\n[Unsorted] Daan social, hero descent (video frame)\n[Unsorted] Daan social, human-first post (video frame)\n[Unsorted] Final web assets, site screenshot 1\n[Unsorted] Mockup NC_MU14, Jann\n[Unsorted] Mockup NC_MU46, Jann\n[Unsorted] new-conditions.io home screenshot\n[Plotter marks] Ray plotter tool, outline marks\n[Plotter marks] Ray plotter tool, scanline marks\n[Plotter marks] Ray plotter tool, pixel marks\n[Plotter marks] Real plotter photo IMG_1237\n[Plotter marks] Real plotter photo IMG_1245\n[Plotter marks] Plotter scan 53\n[Plotter marks] Plotter scan 60\n[Plotter marks] Plotter scan 56\n[Plotter marks] Plotter scan 90\n[Plotter marks] Portrait Plotter 1, Daan\n[Plotter marks] Portrait Plotter 3, Daan\n[Plotter marks] Plotter broken rings, resonant spaces\n[Plotter marks] Plotter contour lines, material library\n[Plotter marks] Plotter pixel clouds, cloud observatory\n[Plotter marks] Cascade plotter, paths from a centre\n[Plotter marks] Cascade plotter, paths from a centre (animat\n[Rock] Cover round 1, Julien, 001 v001\n[Rock] Cover round, Julien, 006\n[Rock] Cover round, Julien, 004\n[Rock] Cover scan 1, Derya\n[Rock] Cover scan 16, Derya\n[Rock] Cover scan 17, Derya\n[Rock] Handaxe UV spread, wireframe JB_05\n[Rock] Handaxe wireframe turntable, dense, frame 00\n[Rock] Handaxe UV spread, cover deconstruction\n[Rock] Rock quadtree sheet\n[Rock] Rock curvature pass\n[Rock] Rock matte\n[Press] Pallets of printed sections with flags (24 N\n[Press] Pallets of printed sections (24 Nov 12.55.48\n[Press] Press sheet, Sound Space type over plotted r\n[Press] Press sheet, stone wheel with density strip\n[Type & masthead] Press sheet, Agency pixel type\n[Type & masthead] Press sheet, Material Library pixel-contour \n[Type & masthead] Press sheet, New Conditions wordmark\n[Type & masthead] New Conditions wordmark\n[Colour/iridescence] Iridescent gradient page (press photo, 24 No\n[Colour/iridescence] Iridescent sky page (press photo, 24 Nov 14.\n[Colour/iridescence] Cascade plotter, rock blue hatch",
+        "labelSize": 13,
+        "labelColor": [
+          0.12,
+          0.12,
+          0.12,
+          1
+        ],
+        "filename": "human-first-workbench-overview.png"
+      }
+    }
+  ],
+  "connections": [
+    [
+      [
+        "i00",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i01",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i02",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i03",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i04",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i05",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i06",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i07",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i08",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i09",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i10",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i11",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i12",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i13",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i14",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i15",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i16",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i17",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i18",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i19",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i20",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i21",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i22",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i23",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i24",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i25",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i26",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i27",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i28",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i29",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i30",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i31",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i32",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i33",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i34",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i35",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i36",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i37",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i38",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i39",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i40",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i41",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i42",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i43",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i44",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i45",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i46",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i47",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i48",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i49",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i50",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i51",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i52",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i53",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i54",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i55",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i56",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i57",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i58",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i59",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i60",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i61",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i62",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i63",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i64",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i65",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i66",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i67",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i68",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i69",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i70",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i71",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i72",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i73",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i74",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i75",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i76",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i77",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i78",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ],
+    [
+      [
+        "i79",
+        0,
+        "image"
+      ],
+      [
+        "sheet",
+        0,
+        "images"
+      ]
+    ]
+  ]
+}

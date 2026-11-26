@@ -1,0 +1,78 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "New Conditions · Book flip (Jann's shots + real spreads)"
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [40, -140],
+      "content": "Book flip for the Vol 1 launch (12 Nov 2026). Jann's shot NC_MU88 pushes in, dithers into the rendered book, which opens and riffles through real spreads (cover, endpaper, Human First, The Condition, Leave More Gaps, Resonant Spaces, sound circles, Agency, colour bars, 113 Spring, Cloud Observatory opener), settles, dithers into NC_MU71 and back to the start. 288 frames = 12 s at 24 fps, loops.\n\nPrivate spreads 21, 23, 25 are refused by the spreads node.\n\nPreview: cascade render page-nc-flip.cascade --node film --frames 1-288 --out renders/page-nc-flip/frames --no-video, then cook `video` with enabled on."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "spreads",
+      "module": "project.nc-flip-spreads",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "Load spreads: the curated run, cropped from the Figma export",
+      "props": {}
+    },
+    {
+      "id": "photos",
+      "module": "project.nc-flip-photos",
+      "position": [40, 240],
+      "source": "project",
+      "comment": "Load photos: Jann's shots at 4:5",
+      "props": {}
+    },
+    {
+      "id": "timeline",
+      "module": "project.nc-flip-timeline",
+      "position": [300, 40],
+      "source": "project",
+      "comment": "Sequence: shots, dithers, leaf turns, camera",
+      "props": {
+        "frame": { "value": 1, "expression": "$F" }
+      }
+    },
+    {
+      "id": "book",
+      "module": "project.nc-flip-book",
+      "position": [560, 40],
+      "source": "project",
+      "comment": "Flip render: real spreads on curled, strip-sliced leaves",
+      "props": {}
+    },
+    {
+      "id": "film",
+      "module": "project.nc-flip-dither",
+      "position": [820, 140],
+      "source": "project",
+      "comment": "Dither: photo <-> render, the film frame",
+      "props": {}
+    },
+    {
+      "id": "video",
+      "module": "project.frames-to-video",
+      "position": [1080, 140],
+      "source": "project",
+      "comment": "Encode the preview. Cook alone with enabled on, then off.",
+      "props": {
+        "frames": "renders/page-nc-flip/frames/film.%04d.png",
+        "fps": 24,
+        "out": "renders/page-nc-flip/page-nc-flip-preview.mp4"
+      }
+    }
+  ],
+  "connections": [
+    [["spreads", 0, "spreads"], ["timeline", 0, "spreads"]],
+    [["spreads", 0, "spreads"], ["book", 0, "spreads"]],
+    [["timeline", 0, "state"], ["book", 0, "state"]],
+    [["timeline", 0, "state"], ["film", 0, "state"]],
+    [["photos", 0, "photos"], ["film", 0, "photos"]],
+    [["book", 0, "image"], ["film", 0, "book"]]
+  ]
+}

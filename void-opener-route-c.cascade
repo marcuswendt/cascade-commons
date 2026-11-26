@@ -1,0 +1,894 @@
+{
+ "version": "0.2",
+ "metadata": {
+  "name": "Void opener route C: the crop"
+ },
+ "nodes": [
+  {
+   "id": "ground-black",
+   "module": "cascade.image.Color",
+   "position": [
+    40,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "color": [
+     0.04,
+     0.04,
+     0.04,
+     1
+    ],
+    "resolution": [
+     1080,
+     1350
+    ]
+   }
+  },
+  {
+   "id": "sheet",
+   "module": "cascade.image.Image",
+   "position": [
+    260,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/ps-agency.jpeg"
+   }
+  },
+  {
+   "id": "c1",
+   "module": "cascade.image.Composite",
+   "position": [
+    480,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "strip-xf-0",
+   "module": "cascade.image.Transform",
+   "position": [
+    700,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "translate": [
+     0,
+     0
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "strip-bg-0",
+   "module": "cascade.image.Color",
+   "position": [
+    920,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "color": [
+     0.04,
+     0.04,
+     0.04,
+     1
+    ],
+    "resolution": [
+     192,
+     1310
+    ]
+   }
+  },
+  {
+   "id": "strip-cell-0",
+   "module": "cascade.image.Composite",
+   "position": [
+    1140,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "strip-xf-1",
+   "module": "cascade.image.Transform",
+   "position": [
+    1360,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.7,
+     1.7
+    ],
+    "translate": [
+     -60,
+     -80
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "strip-bg-1",
+   "module": "cascade.image.Color",
+   "position": [
+    1580,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "color": [
+     0.04,
+     0.04,
+     0.04,
+     1
+    ],
+    "resolution": [
+     192,
+     1310
+    ]
+   }
+  },
+  {
+   "id": "strip-cell-1",
+   "module": "cascade.image.Composite",
+   "position": [
+    40,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "strip-xf-2",
+   "module": "cascade.image.Transform",
+   "position": [
+    260,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     2.9,
+     2.9
+    ],
+    "translate": [
+     -120,
+     -150
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "strip-bg-2",
+   "module": "cascade.image.Color",
+   "position": [
+    480,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "color": [
+     0.04,
+     0.04,
+     0.04,
+     1
+    ],
+    "resolution": [
+     192,
+     1310
+    ]
+   }
+  },
+  {
+   "id": "strip-cell-2",
+   "module": "cascade.image.Composite",
+   "position": [
+    700,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "strip-xf-3",
+   "module": "cascade.image.Transform",
+   "position": [
+    920,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     5.0,
+     5.0
+    ],
+    "translate": [
+     -200,
+     -260
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "strip-bg-3",
+   "module": "cascade.image.Color",
+   "position": [
+    1140,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "color": [
+     0.04,
+     0.04,
+     0.04,
+     1
+    ],
+    "resolution": [
+     192,
+     1310
+    ]
+   }
+  },
+  {
+   "id": "strip-cell-3",
+   "module": "cascade.image.Composite",
+   "position": [
+    1360,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "strip-xf-4",
+   "module": "cascade.image.Transform",
+   "position": [
+    1580,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     8.5,
+     8.5
+    ],
+    "translate": [
+     -330,
+     -420
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "strip-bg-4",
+   "module": "cascade.image.Color",
+   "position": [
+    40,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "color": [
+     0.04,
+     0.04,
+     0.04,
+     1
+    ],
+    "resolution": [
+     192,
+     1310
+    ]
+   }
+  },
+  {
+   "id": "strip-cell-4",
+   "module": "cascade.image.Composite",
+   "position": [
+    260,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "c2",
+   "module": "cascade.image.ContactSheet",
+   "position": [
+    40,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "columns": 5,
+    "gap": 20,
+    "cellWidth": 192,
+    "background": [
+     0.04,
+     0.04,
+     0.04,
+     1
+    ]
+   }
+  },
+  {
+   "id": "cover",
+   "module": "cascade.image.Image",
+   "position": [
+    480,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/cover.png"
+   }
+  },
+  {
+   "id": "cover-macro",
+   "module": "cascade.image.Transform",
+   "position": [
+    700,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     4.2,
+     4.2
+    ],
+    "translate": [
+     -230,
+     -1520
+    ],
+    "rotation": 0.0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "c3-pic",
+   "module": "cascade.image.Composite",
+   "position": [
+    920,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "c3-line",
+   "module": "cascade.image.Text",
+   "position": [
+    1140,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "text": "We're not short of images.\nWe're short of seeing.",
+    "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+    "fontSize": 38,
+    "alignH": "right",
+    "alignV": "bottom",
+    "color": [
+     0.05,
+     0.05,
+     0.05,
+     1
+    ],
+    "backgroundColor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "resolution": [
+     1080,
+     1350
+    ],
+    "offset": [
+     -60,
+     -70
+    ],
+    "lineHeight": 1.15,
+    "letterSpacing": -0.5
+   }
+  },
+  {
+   "id": "c3",
+   "module": "cascade.image.Composite",
+   "position": [
+    1360,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "multiply",
+    "opacity": 1.0,
+    "fitMode": "stretch"
+   }
+  },
+  {
+   "id": "c1f",
+   "module": "cascade.image.Composite",
+   "position": [
+    1580,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "c2f",
+   "module": "cascade.image.Composite",
+   "position": [
+    40,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "c3f",
+   "module": "cascade.image.Composite",
+   "position": [
+    260,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  }
+ ],
+ "connections": [
+  [
+   [
+    "ground-black",
+    0,
+    "image"
+   ],
+   [
+    "c1",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "sheet",
+    0,
+    "image"
+   ],
+   [
+    "c1",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "sheet",
+    0,
+    "image"
+   ],
+   [
+    "strip-xf-0",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "strip-bg-0",
+    0,
+    "image"
+   ],
+   [
+    "strip-cell-0",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "strip-xf-0",
+    0,
+    "image"
+   ],
+   [
+    "strip-cell-0",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "sheet",
+    0,
+    "image"
+   ],
+   [
+    "strip-xf-1",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "strip-bg-1",
+    0,
+    "image"
+   ],
+   [
+    "strip-cell-1",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "strip-xf-1",
+    0,
+    "image"
+   ],
+   [
+    "strip-cell-1",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "sheet",
+    0,
+    "image"
+   ],
+   [
+    "strip-xf-2",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "strip-bg-2",
+    0,
+    "image"
+   ],
+   [
+    "strip-cell-2",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "strip-xf-2",
+    0,
+    "image"
+   ],
+   [
+    "strip-cell-2",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "sheet",
+    0,
+    "image"
+   ],
+   [
+    "strip-xf-3",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "strip-bg-3",
+    0,
+    "image"
+   ],
+   [
+    "strip-cell-3",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "strip-xf-3",
+    0,
+    "image"
+   ],
+   [
+    "strip-cell-3",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "sheet",
+    0,
+    "image"
+   ],
+   [
+    "strip-xf-4",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "strip-bg-4",
+    0,
+    "image"
+   ],
+   [
+    "strip-cell-4",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "strip-xf-4",
+    0,
+    "image"
+   ],
+   [
+    "strip-cell-4",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "strip-cell-0",
+    0,
+    "image"
+   ],
+   [
+    "c2",
+    0,
+    "images"
+   ]
+  ],
+  [
+   [
+    "strip-cell-1",
+    0,
+    "image"
+   ],
+   [
+    "c2",
+    0,
+    "images"
+   ]
+  ],
+  [
+   [
+    "strip-cell-2",
+    0,
+    "image"
+   ],
+   [
+    "c2",
+    0,
+    "images"
+   ]
+  ],
+  [
+   [
+    "strip-cell-3",
+    0,
+    "image"
+   ],
+   [
+    "c2",
+    0,
+    "images"
+   ]
+  ],
+  [
+   [
+    "strip-cell-4",
+    0,
+    "image"
+   ],
+   [
+    "c2",
+    0,
+    "images"
+   ]
+  ],
+  [
+   [
+    "cover",
+    0,
+    "image"
+   ],
+   [
+    "cover-macro",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "ground-black",
+    0,
+    "image"
+   ],
+   [
+    "c3-pic",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "cover-macro",
+    0,
+    "image"
+   ],
+   [
+    "c3-pic",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "c3-pic",
+    0,
+    "image"
+   ],
+   [
+    "c3",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "c3-line",
+    0,
+    "image"
+   ],
+   [
+    "c3",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "ground-black",
+    0,
+    "image"
+   ],
+   [
+    "c1f",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "c1",
+    0,
+    "image"
+   ],
+   [
+    "c1f",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "ground-black",
+    0,
+    "image"
+   ],
+   [
+    "c2f",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "c2",
+    0,
+    "image"
+   ],
+   [
+    "c2f",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "ground-black",
+    0,
+    "image"
+   ],
+   [
+    "c3f",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "c3",
+    0,
+    "image"
+   ],
+   [
+    "c3f",
+    0,
+    "image2"
+   ]
+  ]
+ ]
+}

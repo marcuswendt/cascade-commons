@@ -1,0 +1,109 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Human First space brand"
+  },
+  "nodes": [
+    {
+      "id": "cover",
+      "module": "cascade.image.Image",
+      "position": [40, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first-brand/cover-13nov-aw1.png"
+      }
+    },
+    {
+      "id": "icon_scrawl",
+      "module": "cascade.image.Crop",
+      "position": [40, 230],
+      "source": "stdlib",
+      "props": {
+        "rect": [960, 2050, 700, 700]
+      }
+    },
+    {
+      "id": "icon_stone",
+      "module": "cascade.image.Crop",
+      "position": [300, 230],
+      "source": "stdlib",
+      "props": {
+        "rect": [250, 1150, 1700, 1700]
+      }
+    },
+    {
+      "id": "icon_masthead",
+      "module": "cascade.image.Crop",
+      "position": [-220, 230],
+      "source": "stdlib",
+      "props": {
+        "rect": [-366, 0, 2953, 2953]
+      }
+    },
+    {
+      "id": "banner",
+      "module": "cascade.image.Crop",
+      "position": [560, 230],
+      "source": "stdlib",
+      "props": {
+        "rect": [100, 1780, 1900, 640]
+      }
+    },
+    {
+      "id": "logo",
+      "module": "cascade.image.Crop",
+      "position": [-480, 230],
+      "source": "stdlib",
+      "props": {
+        "rect": [200, 30, 1930, 750]
+      }
+    },
+    {
+      "id": "paper",
+      "module": "cascade.image.Color",
+      "position": [820, 40],
+      "source": "stdlib",
+      "props": {
+        "resolution": [2953, 2953]
+      }
+    },
+    {
+      "id": "icon_cover",
+      "module": "cascade.image.Composite",
+      "position": [820, 230],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal",
+        "fitMode": "native"
+      }
+    },
+    {
+      "id": "foil",
+      "module": "cascade.image.Image",
+      "position": [1080, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "assets/human-first-brand/foil-cover-photo.png"
+      }
+    },
+    {
+      "id": "icon_foil",
+      "module": "cascade.image.Crop",
+      "position": [1080, 230],
+      "source": "stdlib",
+      "props": {
+        "rect": [355, 322, 1100, 1100]
+      }
+    }
+  ],
+  "connections": [
+     [["cover", 0, "image"], ["icon_scrawl", 0, "image"]],
+     [["cover", 0, "image"], ["icon_stone", 0, "image"]],
+     [["cover", 0, "image"], ["icon_masthead", 0, "image"]],
+     [["cover", 0, "image"], ["banner", 0, "image"]],
+     [["cover", 0, "image"], ["logo", 0, "image"]],
+     [["paper", 0, "image"], ["icon_cover", 0, "image1"]],
+     [["icon_masthead", 0, "image"], ["icon_cover", 1, "image2"]],
+     [["foil", 0, "image"], ["icon_foil", 0, "image"]]
+  ]
+}

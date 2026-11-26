@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <!-- 24-hour beigel bakery board, genre only. Invented name "GOLDA'S BEIGELS" in red bold Clarendon-style caps (Superclarendon Bold, macOS), "MORNING LANE BAKERY" (real Hackney street) in blue bold italic serif caps (Georgia), "OPEN 24 HOURS 7 DAYS" in red sans caps (Helvetica Neue), small "No. 87" and old-style "Tel. 071-946 0382" (drama-range digits). The white board becomes a thin blue glowing outline. -->
+  <defs>
+    <filter id="glow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="wide"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="near"/>
+      <feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="400" fill="#050505"/>
+  <g filter="url(#glow)">
+    <rect x="30" y="22" width="1140" height="356" fill="none" stroke="#3a64e8" stroke-width="3"/>
+    <text x="600" y="150" text-anchor="middle" font-family="'Superclarendon', 'Clarendon', 'Rockwell', Georgia, serif" font-weight="400" font-size="116" letter-spacing="10" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="#ef2b36">GOLDA'S BEIGELS</text>
+    <text x="600" y="248" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-style="italic" font-size="78" letter-spacing="3" textLength="900" lengthAdjust="spacingAndGlyphs" fill="#4a78ff">MORNING LANE BAKERY</text>
+    <text x="560" y="330" text-anchor="middle" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="500" font-size="50" letter-spacing="2" fill="#ef2b36">OPEN 24 HOURS 7 DAYS</text>
+    <text x="70" y="352" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" fill="#4a78ff">No. 87</text>
+    <text x="1130" y="330" text-anchor="end" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="26" fill="#ef2b36">Tel. 071-946 0382</text>
+  </g>
+</svg>

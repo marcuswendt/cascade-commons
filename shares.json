@@ -1,0 +1,22 @@
+{
+  "format": "cascade.shares",
+  "version": 1,
+  "shares": [
+    {
+      "source": "plotter-social.cascade",
+      "name": "plotter-social",
+      "project": "cascade-plotter-social",
+      "url": "https://cascade-plotter-social.vercel.app",
+      "deployment": "https://cascade-plotter-social-1aredqauf-field-io.vercel.app",
+      "sharedAt": "2026-11-07T05:15:55.917Z"
+    },
+    {
+      "source": "renders/shelf",
+      "name": "commons-shelf",
+      "project": "cascade-commons-shelf",
+      "url": "https://cascade-commons-shelf.vercel.app",
+      "deployment": "https://cascade-commons-shelf-jwtfocj3c-field-io.vercel.app",
+      "sharedAt": "2026-11-07T05:17:52.042Z"
+    }
+  ]
+}

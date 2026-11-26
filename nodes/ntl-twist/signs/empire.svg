@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+  <defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="1000" height="420">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- fictional theatre: MAPLEDENE EMPIRE. Red neon tube caps with bar serifs, set wide like the 1901 frontage.
+         Single-stroke glyphs, 140 units tall, origin top-left of the stem. -->
+    <path id="gE" d="M80 0H0V140H80M0 70H60M80 0v16M80 140v-16M60 58v24M-12 0H0M-12 140H0"/>
+    <path id="gM" d="M0 140V0L60 110L120 0V140M-12 140H14M106 140H132M-12 0H0M120 0H132"/>
+    <path id="gP" d="M0 140V0H48a38 38 0 0 1 0 76H0M-12 140H14M-12 0H0"/>
+    <path id="gI" d="M0 0V140M-16 0H16M-16 140H16"/>
+    <path id="gR" d="M0 0V140M-12 0H48a38 38 0 0 1 0 76H0M40 76L84 140M-12 140H14M72 140H98"/>
+    <path id="gA" d="M0 140L50 0L100 140M22 88H78M-12 140H14M86 140H112"/>
+    <path id="gL" d="M0 0V140H76M-12 0H14M76 140v-16M-12 140H0"/>
+    <path id="gD" d="M0 0V140H40A70 70 0 0 0 40 0ZM-12 0H0M-12 140H0"/>
+    <path id="gN" d="M0 140V0L100 140V0M-12 140H14M-12 0H0M88 0H112"/>
+    <g id="empire">
+      <use href="#gE" x="0"/><use href="#gM" x="124"/><use href="#gP" x="288"/>
+      <use href="#gI" x="418"/><use href="#gR" x="462"/><use href="#gE" x="602"/>
+    </g>
+    <g id="mapledene">
+      <use href="#gM" x="0"/><use href="#gA" x="164"/><use href="#gP" x="308"/>
+      <use href="#gL" x="438"/><use href="#gE" x="558"/><use href="#gD" x="682"/>
+      <use href="#gE" x="836"/><use href="#gN" x="960"/><use href="#gE" x="1104"/>
+    </g>
+  </defs>
+  <g filter="url(#glow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- small place word over the big name -->
+    <g transform="translate(176 60) scale(0.55)">
+      <use href="#mapledene" stroke="#FF1F3D" stroke-width="18"/>
+      <use href="#mapledene" stroke="#FFD0D8" stroke-width="6"/>
+    </g>
+    <g transform="translate(91 196) scale(1.2)">
+      <use href="#empire" stroke="#FF1F3D" stroke-width="12"/>
+      <use href="#empire" stroke="#FFD0D8" stroke-width="4"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="380" viewBox="0 0 540 380">
+  <!-- Sticker slap in the "name label" genre, own design: blue band reading "OI! I'M" in drawn block caps, handwritten "PIBO" (invented) in red marker. Drawn paths, no font. Flat, no glow. -->
+  <g transform="translate(70,60) rotate(4 200 130)">
+    <rect x="0" y="0" width="400" height="260" rx="18" fill="#1f4fb5"/>
+    <rect x="10" y="84" width="380" height="140" fill="#f3f1ea"/>
+    <g transform="translate(46,0)" fill="none" stroke="#ffffff" stroke-width="9" stroke-linejoin="miter">
+      <ellipse cx="80" cy="52" rx="17" ry="22"/>
+      <path d="M116,30 L116,74"/>
+      <path d="M138,30 L138,61"/>
+      <path d="M176,30 L176,74"/>
+      <path d="M192,28 L189,42" stroke-width="7"/>
+      <path d="M204,74 L204,30 L224,58 L244,30 L244,74"/>
+    </g>
+    <rect x="179.5" y="66" width="9" height="8" fill="#ffffff"/>
+    <g transform="translate(92,104) scale(0.95) skewX(-8)" fill="none" stroke="#d6201f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0,100 L0,0 C46,-4 46,54 2,50"/>
+      <path d="M68,10 L66,100"/>
+      <path d="M94,100 L96,0 C132,-2 132,46 98,48 C142,48 142,104 94,100"/>
+      <path d="M194,2 C164,2 162,100 190,100 C220,100 222,2 194,2 C186,2 180,6 178,12"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,780 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Vikos kitchen print 120 x 90 cm (round 2, full frame)"
+  },
+  "nodes": [
+    {
+      "id": "photo",
+      "module": "project.still-load",
+      "position": [
+        40,
+        200
+      ],
+      "source": "project",
+      "props": {
+        "src": "inputs/rgb.png",
+        "base": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print",
+        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache"
+      }
+    },
+    {
+      "id": "amplified",
+      "module": "project.still-load",
+      "position": [
+        40,
+        420
+      ],
+      "source": "project",
+      "props": {
+        "src": "../depth-gradient/round2/sky-144_r2_06_gradient-domain.png",
+        "base": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print",
+        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache"
+      }
+    },
+    {
+      "id": "photo-superres",
+      "module": "project.image-superres",
+      "position": [
+        300,
+        200
+      ],
+      "source": "project",
+      "props": {
+        "engine": "realesrgan",
+        "approve": "",
+        "width": 7087,
+        "height": 5315,
+        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache"
+      }
+    },
+    {
+      "id": "amplified-superres",
+      "module": "project.image-superres",
+      "position": [
+        300,
+        420
+      ],
+      "source": "project",
+      "props": {
+        "engine": "realesrgan",
+        "approve": "",
+        "width": 7087,
+        "height": 5315,
+        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache"
+      }
+    },
+    {
+      "id": "volume",
+      "module": "project.still-volume",
+      "position": [
+        300,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "depth": "inputs/disp.npy",
+        "target": "../../deconstructed-landscapes/film-sim/hellenic-volume/L_volume.png",
+        "base": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print",
+        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache"
+      }
+    },
+    {
+      "id": "volume-superres",
+      "module": "project.image-superres",
+      "position": [
+        560,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "engine": "off",
+        "approve": "",
+        "width": 7087,
+        "height": 5315,
+        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache"
+      }
+    },
+    {
+      "id": "p47-reference",
+      "module": "project.still-load",
+      "position": [
+        820,
+        520
+      ],
+      "source": "project",
+      "props": {
+        "src": "../final-v16/p47_hellenic_bleed_RGB_300ppi.tif",
+        "base": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print",
+        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache"
+      }
+    },
+    {
+      "id": "stages-sheet",
+      "module": "project.still-contact-sheet",
+      "position": [
+        1340,
+        200
+      ],
+      "source": "project",
+      "props": {
+        "labels": "source photo (5712 x 4284)\nphoto, Real-ESRGAN to 7087\namplified layer (gradient domain)\namplified, Real-ESRGAN to 7087\nblock of light, Lv inverted and extended\nvolume resized to 7087\nnear field\nband field\nfinal render, grain on the 7087 grid",
+        "tileWidth": 900,
+        "columns": 5,
+        "out": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/stages.png",
+        "base": ""
+      }
+    },
+    {
+      "id": "match-sheet",
+      "module": "project.still-contact-sheet",
+      "position": [
+        1340,
+        520
+      ],
+      "source": "project",
+      "props": {
+        "labels": "difference heat map | score {../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/match_heat_B.json:score}  structural {../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/match_heat_B.json:structural}  colour {../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/match_heat_B.json:s_reg}  grain {../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/match_heat_B.json:s_grain}  dE {../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/match_heat_B.json:dE}",
+        "items": "p47 final-v16 (reference)|../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/match_heat_B_ref.png\nkitchen crop, same region (Lanczos to 2115 x 3024)|../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/match_heat_B_test.png",
+        "tileWidth": 1000,
+        "columns": 3,
+        "out": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/match.png",
+        "base": ""
+      }
+    },
+    {
+      "id": "loops-sheet",
+      "module": "project.still-contact-sheet",
+      "position": [
+        1340,
+        760
+      ],
+      "source": "project",
+      "props": {
+        "items": "score per loop, gates A, B and C|../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/loops_chart.png",
+        "tileWidth": 1800,
+        "columns": 1,
+        "out": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/loops.png",
+        "base": ""
+      }
+    },
+    {
+      "id": "dissolve-A",
+      "module": "project.still-dissolve",
+      "position": [
+        820,
+        200
+      ],
+      "source": "project",
+      "props": {
+        "depth": "inputs/disp.npy",
+        "sky": "inputs/mask_sky.png",
+        "base": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print",
+        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache"
+      }
+    },
+    {
+      "id": "export-A",
+      "module": "project.still-tiff-export",
+      "position": [
+        1080,
+        200
+      ],
+      "source": "project",
+      "props": {
+        "outDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2",
+        "name": "vikos-kitchen_r2_A",
+        "ppi": 150,
+        "previewPx": 2400,
+        "cropPx": 1600,
+        "base": "",
+        "crops": "ridge,0.78,0.52\nmist,0.45,0.62\nwindow-seam,0.21,0.50\nleft-trees,0.08,0.80\nright-forest,0.88,0.78"
+      }
+    },
+    {
+      "id": "compare-A",
+      "module": "project.image-compare",
+      "position": [
+        1080,
+        600
+      ],
+      "source": "project",
+      "props": {
+        "cropTest": "2279,901,4792,4493",
+        "size": "2115,3024",
+        "blurSigma": 2,
+        "grain": true,
+        "maskDir": "inputs",
+        "maskBox": "1837,726,3862,3621",
+        "out": "round2/_sheets/match_heat_A.png",
+        "base": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print"
+      }
+    },
+    {
+      "id": "dissolve-B",
+      "module": "project.still-dissolve",
+      "position": [
+        820,
+        460
+      ],
+      "source": "project",
+      "props": {
+        "depth": "inputs/disp.npy",
+        "sky": "inputs/mask_sky.png",
+        "base": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print",
+        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache",
+        "fgP": 0.4,
+        "fgDx": 0.008,
+        "fgDy": 0.006,
+        "up": 0,
+        "fgLm": 0.4,
+        "keep": 0.9
+      }
+    },
+    {
+      "id": "export-B",
+      "module": "project.still-tiff-export",
+      "position": [
+        1080,
+        460
+      ],
+      "source": "project",
+      "props": {
+        "outDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2",
+        "name": "vikos-kitchen_r2_B",
+        "ppi": 150,
+        "previewPx": 2400,
+        "cropPx": 1600,
+        "base": "",
+        "crops": "ridge,0.78,0.52\nmist,0.45,0.62\nwindow-seam,0.21,0.50\nleft-trees,0.08,0.80\nright-forest,0.88,0.78"
+      }
+    },
+    {
+      "id": "compare-B",
+      "module": "project.image-compare",
+      "position": [
+        1080,
+        860
+      ],
+      "source": "project",
+      "props": {
+        "cropTest": "2279,901,4792,4493",
+        "size": "2115,3024",
+        "blurSigma": 2,
+        "grain": true,
+        "maskDir": "inputs",
+        "maskBox": "1837,726,3862,3621",
+        "out": "round2/_sheets/match_heat_B.png",
+        "base": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print"
+      }
+    },
+    {
+      "id": "dissolve-C",
+      "module": "project.still-dissolve",
+      "position": [
+        820,
+        720
+      ],
+      "source": "project",
+      "props": {
+        "depth": "inputs/disp.npy",
+        "sky": "inputs/mask_sky.png",
+        "base": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print",
+        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache",
+        "fgP": 0.65,
+        "fgDx": 0.025,
+        "fgDy": 0.05,
+        "up": 1.25,
+        "fgLm": 0.3,
+        "keep": 0.55
+      }
+    },
+    {
+      "id": "export-C",
+      "module": "project.still-tiff-export",
+      "position": [
+        1080,
+        720
+      ],
+      "source": "project",
+      "props": {
+        "outDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2",
+        "name": "vikos-kitchen_r2_C",
+        "ppi": 150,
+        "previewPx": 2400,
+        "cropPx": 1600,
+        "base": "",
+        "crops": "ridge,0.78,0.52\nmist,0.45,0.62\nwindow-seam,0.21,0.50\nleft-trees,0.08,0.80\nright-forest,0.88,0.78"
+      }
+    },
+    {
+      "id": "compare-C",
+      "module": "project.image-compare",
+      "position": [
+        1080,
+        1120
+      ],
+      "source": "project",
+      "props": {
+        "cropTest": "2279,901,4792,4493",
+        "size": "2115,3024",
+        "blurSigma": 2,
+        "grain": true,
+        "maskDir": "inputs",
+        "maskBox": "1837,726,3862,3621",
+        "out": "round2/_sheets/match_heat_C.png",
+        "base": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print"
+      }
+    },
+    {
+      "id": "variants-sheet",
+      "module": "project.still-contact-sheet",
+      "position": [
+        1340,
+        400
+      ],
+      "source": "project",
+      "props": {
+        "labels": "A  p47 melt   p47-region score {../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/match_heat_A.json:score}\nB  forest kept   p47-region score {../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/match_heat_B.json:score}\nC  between   p47-region score {../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/match_heat_C.json:score}",
+        "tileWidth": 1200,
+        "columns": 3,
+        "out": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/round2/_sheets/variants.png",
+        "base": ""
+      }
+    }
+  ],
+  "connections": [
+    [
+      [
+        "photo",
+        0,
+        "image"
+      ],
+      [
+        "photo-superres",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "amplified",
+        0,
+        "image"
+      ],
+      [
+        "amplified-superres",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "photo",
+        0,
+        "image"
+      ],
+      [
+        "volume",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "amplified",
+        0,
+        "image"
+      ],
+      [
+        "volume",
+        1,
+        "amplified"
+      ]
+    ],
+    [
+      [
+        "volume",
+        0,
+        "image"
+      ],
+      [
+        "volume-superres",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "photo",
+        1,
+        "preview"
+      ],
+      [
+        "stages-sheet",
+        0,
+        "a"
+      ]
+    ],
+    [
+      [
+        "photo-superres",
+        1,
+        "preview"
+      ],
+      [
+        "stages-sheet",
+        1,
+        "b"
+      ]
+    ],
+    [
+      [
+        "amplified",
+        1,
+        "preview"
+      ],
+      [
+        "stages-sheet",
+        2,
+        "c"
+      ]
+    ],
+    [
+      [
+        "amplified-superres",
+        1,
+        "preview"
+      ],
+      [
+        "stages-sheet",
+        3,
+        "d"
+      ]
+    ],
+    [
+      [
+        "volume",
+        1,
+        "preview"
+      ],
+      [
+        "stages-sheet",
+        4,
+        "e"
+      ]
+    ],
+    [
+      [
+        "volume-superres",
+        1,
+        "preview"
+      ],
+      [
+        "stages-sheet",
+        5,
+        "f"
+      ]
+    ],
+    [
+      [
+        "photo-superres",
+        0,
+        "image"
+      ],
+      [
+        "dissolve-A",
+        0,
+        "photo"
+      ]
+    ],
+    [
+      [
+        "amplified-superres",
+        0,
+        "image"
+      ],
+      [
+        "dissolve-A",
+        0,
+        "amplified"
+      ]
+    ],
+    [
+      [
+        "volume-superres",
+        0,
+        "image"
+      ],
+      [
+        "dissolve-A",
+        0,
+        "volume"
+      ]
+    ],
+    [
+      [
+        "dissolve-A",
+        0,
+        "image"
+      ],
+      [
+        "export-A",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p47-reference",
+        0,
+        "image"
+      ],
+      [
+        "compare-A",
+        0,
+        "reference"
+      ]
+    ],
+    [
+      [
+        "dissolve-A",
+        0,
+        "image"
+      ],
+      [
+        "compare-A",
+        0,
+        "test"
+      ]
+    ],
+    [
+      [
+        "photo-superres",
+        0,
+        "image"
+      ],
+      [
+        "dissolve-B",
+        0,
+        "photo"
+      ]
+    ],
+    [
+      [
+        "amplified-superres",
+        0,
+        "image"
+      ],
+      [
+        "dissolve-B",
+        0,
+        "amplified"
+      ]
+    ],
+    [
+      [
+        "volume-superres",
+        0,
+        "image"
+      ],
+      [
+        "dissolve-B",
+        0,
+        "volume"
+      ]
+    ],
+    [
+      [
+        "dissolve-B",
+        0,
+        "image"
+      ],
+      [
+        "export-B",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p47-reference",
+        0,
+        "image"
+      ],
+      [
+        "compare-B",
+        0,
+        "reference"
+      ]
+    ],
+    [
+      [
+        "dissolve-B",
+        0,
+        "image"
+      ],
+      [
+        "compare-B",
+        0,
+        "test"
+      ]
+    ],
+    [
+      [
+        "photo-superres",
+        0,
+        "image"
+      ],
+      [
+        "dissolve-C",
+        0,
+        "photo"
+      ]
+    ],
+    [
+      [
+        "amplified-superres",
+        0,
+        "image"
+      ],
+      [
+        "dissolve-C",
+        0,
+        "amplified"
+      ]
+    ],
+    [
+      [
+        "volume-superres",
+        0,
+        "image"
+      ],
+      [
+        "dissolve-C",
+        0,
+        "volume"
+      ]
+    ],
+    [
+      [
+        "dissolve-C",
+        0,
+        "image"
+      ],
+      [
+        "export-C",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "p47-reference",
+        0,
+        "image"
+      ],
+      [
+        "compare-C",
+        0,
+        "reference"
+      ]
+    ],
+    [
+      [
+        "dissolve-C",
+        0,
+        "image"
+      ],
+      [
+        "compare-C",
+        0,
+        "test"
+      ]
+    ],
+    [
+      [
+        "dissolve-B",
+        0,
+        "nearPreview"
+      ],
+      [
+        "stages-sheet",
+        0,
+        "g"
+      ]
+    ],
+    [
+      [
+        "dissolve-B",
+        0,
+        "bandPreview"
+      ],
+      [
+        "stages-sheet",
+        0,
+        "h"
+      ]
+    ],
+    [
+      [
+        "export-B",
+        0,
+        "preview"
+      ],
+      [
+        "stages-sheet",
+        0,
+        "i"
+      ]
+    ],
+    [
+      [
+        "compare-B",
+        0,
+        "heatmap"
+      ],
+      [
+        "match-sheet",
+        0,
+        "a"
+      ]
+    ],
+    [
+      [
+        "export-A",
+        0,
+        "preview"
+      ],
+      [
+        "variants-sheet",
+        0,
+        "a"
+      ]
+    ],
+    [
+      [
+        "export-B",
+        0,
+        "preview"
+      ],
+      [
+        "variants-sheet",
+        0,
+        "b"
+      ]
+    ],
+    [
+      [
+        "export-C",
+        0,
+        "preview"
+      ],
+      [
+        "variants-sheet",
+        0,
+        "c"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="-200 -200 400 400">
+  <defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-200" y="-200" width="400" height="400">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- Maltese cross: four arrowhead arms with the V notch, one continuous outline -->
+    <path id="cross" d="M0 -14L-34 -96L0 -74L34 -96L14 0L96 -34L74 0L96 34L14 0L34 96L0 74L-34 96L0 14L-14 0L-96 34L-74 0L-96 -34L-14 0L0 -14"/>
+    <path id="cross2" d="M0 0L-34 -96L0 -74L34 -96Z M0 0L96 -34L74 0L96 34Z M0 0L34 96L0 74L-34 96Z M0 0L-96 34L-74 0L-96 -34Z"/>
+  </defs>
+  <!-- fragment of the borough arms: the cross alone, red tube with white core, in a hairline wavy ring -->
+  <g filter="url(#glow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#cross2" stroke="#FF2A3A" stroke-width="10"/>
+    <use href="#cross2" stroke="#FFE3E6" stroke-width="3.5"/>
+    <circle r="150" stroke="#2E8BFF" stroke-width="4" stroke-dasharray="18 10"/>
+  </g>
+</svg>

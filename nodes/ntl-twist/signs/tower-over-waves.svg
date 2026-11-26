@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="520" viewBox="-200 -130 400 520">
+  <defs>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="-200" y="-130" width="400" height="520">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <!-- St Augustine's tower as a silhouette line: battlements, arched belfry light, diamond clock, door -->
+    <path id="tower" d="M-50 -20V-60H-30V-46H-10V-60H10V-46H30V-60H50V-20H40V200H-40V-20ZM-40 -20H40M-10 30V2a10 10 0 0 1 20 0V30ZM0 56L14 70L0 84L-14 70ZM-40 110H40M-14 200V152a14 14 0 0 1 28 0V200"/>
+    <path id="wave" d="M-144 0q18 -16 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0"/>
+  </defs>
+  <!-- fragment of the borough arms: the crest tower standing over the blue-and-white wavy border -->
+  <g filter="url(#glow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#tower" stroke="#F4E2B8" stroke-width="9"/>
+    <use href="#tower" stroke="#FFFFFF" stroke-width="3"/>
+    <use href="#wave" y="236" stroke="#2E8BFF" stroke-width="10"/>
+    <use href="#wave" y="262" stroke="#E8F2FF" stroke-width="8"/>
+    <use href="#wave" y="288" stroke="#2E8BFF" stroke-width="10"/>
+  </g>
+</svg>

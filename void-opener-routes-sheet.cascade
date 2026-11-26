@@ -1,0 +1,254 @@
+{
+ "version": "0.2",
+ "metadata": {
+  "name": "Void opener routes contact sheet"
+ },
+ "nodes": [
+  {
+   "id": "f0",
+   "module": "cascade.image.Image",
+   "position": [
+    40,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "renders/void-opener/a/a1f.0001.png"
+   }
+  },
+  {
+   "id": "f1",
+   "module": "cascade.image.Image",
+   "position": [
+    240,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "renders/void-opener/a/a2f.0001.png"
+   }
+  },
+  {
+   "id": "f2",
+   "module": "cascade.image.Image",
+   "position": [
+    440,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "renders/void-opener/a/a3f.0001.png"
+   }
+  },
+  {
+   "id": "f3",
+   "module": "cascade.image.Image",
+   "position": [
+    640,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "renders/void-opener/b/b1f.0001.png"
+   }
+  },
+  {
+   "id": "f4",
+   "module": "cascade.image.Image",
+   "position": [
+    840,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "renders/void-opener/b/b2f.0001.png"
+   }
+  },
+  {
+   "id": "f5",
+   "module": "cascade.image.Image",
+   "position": [
+    1040,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "renders/void-opener/b/b3f.0001.png"
+   }
+  },
+  {
+   "id": "f6",
+   "module": "cascade.image.Image",
+   "position": [
+    1240,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "renders/void-opener/c/c1f.0001.png"
+   }
+  },
+  {
+   "id": "f7",
+   "module": "cascade.image.Image",
+   "position": [
+    1440,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "renders/void-opener/c/c2f.0001.png"
+   }
+  },
+  {
+   "id": "f8",
+   "module": "cascade.image.Image",
+   "position": [
+    1640,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "renders/void-opener/c/c3f.0001.png"
+   }
+  },
+  {
+   "id": "sheet",
+   "module": "cascade.image.ContactSheet",
+   "position": [
+    40,
+    300
+   ],
+   "source": "stdlib",
+   "props": {
+    "columns": 3,
+    "gap": 24,
+    "cellWidth": 540,
+    "background": [
+     0.04,
+     0.04,
+     0.04,
+     1
+    ],
+    "labels": "A1 press sheet calm\nA2 long exposure smear\nA3 stop on the handaxe\nB1 handaxe stipple clean\nB2 overprint mush\nB3 one layer lifts out\nC1 dense press sheet\nC2 tighter crops strip\nC3 macro human first scribble",
+    "labelSize": 22,
+    "labelColor": [
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ ],
+ "connections": [
+  [
+   [
+    "f0",
+    0,
+    "image"
+   ],
+   [
+    "sheet",
+    0,
+    "images"
+   ]
+  ],
+  [
+   [
+    "f1",
+    0,
+    "image"
+   ],
+   [
+    "sheet",
+    0,
+    "images"
+   ]
+  ],
+  [
+   [
+    "f2",
+    0,
+    "image"
+   ],
+   [
+    "sheet",
+    0,
+    "images"
+   ]
+  ],
+  [
+   [
+    "f3",
+    0,
+    "image"
+   ],
+   [
+    "sheet",
+    0,
+    "images"
+   ]
+  ],
+  [
+   [
+    "f4",
+    0,
+    "image"
+   ],
+   [
+    "sheet",
+    0,
+    "images"
+   ]
+  ],
+  [
+   [
+    "f5",
+    0,
+    "image"
+   ],
+   [
+    "sheet",
+    0,
+    "images"
+   ]
+  ],
+  [
+   [
+    "f6",
+    0,
+    "image"
+   ],
+   [
+    "sheet",
+    0,
+    "images"
+   ]
+  ],
+  [
+   [
+    "f7",
+    0,
+    "image"
+   ],
+   [
+    "sheet",
+    0,
+    "images"
+   ]
+  ],
+  [
+   [
+    "f8",
+    0,
+    "image"
+   ],
+   [
+    "sheet",
+    0,
+    "images"
+   ]
+  ]
+ ]
+}

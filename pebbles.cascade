@@ -1,0 +1,41 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Pebbles",
+    "created": "2026-11-01T15:00:00Z"
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [420, 40],
+      "content": "Procedural form first, model second. pebble-form draws a seeded pebble (free, reproducible); nano-banana dresses it with a material, keeping outline and light. Change the seed for a new shape, the prompt for a new stone, and out for a new file (it never overwrites). nano-banana is paid: leave enabled off between runs."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "pebble-form",
+      "module": "project.pebble-form",
+      "position": [80, 80],
+      "source": "project",
+      "props": { "seed": 7, "out": "renders/pebbles/form-7.png" }
+    },
+    {
+      "id": "nano-banana",
+      "module": "project.nano-banana",
+      "position": [80, 240],
+      "source": "project",
+      "cook": true,
+      "props": {
+        "enabled": false,
+        "prompt": "Turn the grey shape in the reference image into a photograph of a single real water-worn river pebble of dark grey basalt with fine pale mineral speckles and a thin white quartz vein. Keep the exact outline, position, size and lighting from top left, and the soft contact shadow. Matte surface, subtle micro texture, studio product photo on warm off-white paper (#F5F1EA). No text, no other objects.",
+        "out": "renders/pebbles/first-pebble-basalt.png",
+        "aspect": "1:1",
+        "by": "MW-CASCADE"
+      }
+    }
+  ],
+  "connections": [
+    [["pebble-form", 0, "image"], ["nano-banana", 0, "reference"]]
+  ]
+}

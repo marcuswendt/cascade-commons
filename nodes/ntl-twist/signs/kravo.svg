@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="720" height="340" viewBox="0 0 720 340">
+  <!-- Wildstyle-ish piece "KRAVO" (invented). Angular drawn letters with three arrows, kept legible. Orange to red fill, black outline, navy 3D block. Flat paint, no glow. -->
+  <defs>
+    <g id="l" fill="none" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="3">
+      <path d="M0,0 L0,100 M64,-11 L4,56 M20,40 L64,100"/>
+      <path transform="translate(92,0)" d="M0,100 L0,0 L40,0 L56,16 L56,36 L40,50 L4,50 M30,50 L68,107"/>
+      <path transform="translate(188,0)" d="M0,100 L30,0 L60,100 M14,64 L48,64"/>
+      <path transform="translate(272,0)" d="M0,0 L30,100 L64,-20"/>
+      <path transform="translate(356,0)" d="M0,20 L20,0 L50,0 L66,20 L66,80 L46,100 L16,100 L0,80 Z"/>
+    </g>
+    <g id="h" stroke-linejoin="round">
+      <polygon points="77.4,-25.9 74.4,-1.6 53.6,-20.4"/>
+      <polygon points="171.1,123.6 171.6,99.2 148.4,114.8"/>
+      <polygon points="341.7,-39.2 349.4,-16 322.6,-24"/>
+    </g>
+    <clipPath id="lower"><polygon points="-60,62 440,46 440,200 -60,200"/></clipPath>
+  </defs>
+  <g transform="translate(79,118) scale(1.45)">
+    <g transform="translate(10,10)">
+      <use xlink:href="#l" stroke="#0b0b0b" stroke-width="34"/><use xlink:href="#h" fill="#0b0b0b" stroke="#0b0b0b" stroke-width="14"/>
+      <use xlink:href="#l" stroke="#1f2f74" stroke-width="22"/><use xlink:href="#h" fill="#1f2f74" stroke="#1f2f74" stroke-width="2"/>
+    </g>
+    <use xlink:href="#l" stroke="#0b0b0b" stroke-width="32"/><use xlink:href="#h" fill="#0b0b0b" stroke="#0b0b0b" stroke-width="12"/>
+    <use xlink:href="#l" stroke="#f47b20" stroke-width="20"/><use xlink:href="#h" fill="#f47b20" stroke="#f47b20" stroke-width="0.5"/>
+    <g clip-path="url(#lower)"><use xlink:href="#l" stroke="#d8321e" stroke-width="20"/><use xlink:href="#h" fill="#d8321e"/></g>
+    <g fill="none" stroke="#ffe9a8" stroke-width="3.5" stroke-linecap="round">
+      <path d="M-4,6 L-4,26"/><path d="M96,6 L96,24"/><path d="M196,26 L202,8"/><path d="M276,8 L282,26"/><path d="M362,22 L374,10"/>
+    </g>
+  </g>
+</svg>

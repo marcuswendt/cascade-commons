@@ -1,0 +1,160 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "NC Vol 1 page: Edge Smear",
+    "created": "2026-11-06T12:00:00Z"
+  },
+  "editor": {
+    "id": "page-nc-smear",
+    "outputs": [
+      {
+        "id": "frame",
+        "node": "smear",
+        "port": "image",
+        "label": "Frame"
+      }
+    ],
+    "parameters": [
+      {
+        "id": "format",
+        "node": "smear",
+        "param": "format",
+        "label": "Format"
+      },
+      {
+        "id": "framesPerSpread",
+        "node": "smear",
+        "param": "framesPerSpread",
+        "label": "Frames per spread"
+      },
+      {
+        "id": "hold",
+        "node": "smear",
+        "param": "hold",
+        "label": "Hold"
+      },
+      {
+        "id": "cut",
+        "node": "smear",
+        "param": "cut",
+        "label": "Scan cut"
+      },
+      {
+        "id": "speed",
+        "node": "smear",
+        "param": "speed",
+        "label": "Smear speed"
+      },
+      {
+        "id": "block",
+        "node": "smear",
+        "param": "block",
+        "label": "Column block"
+      },
+      {
+        "id": "step",
+        "node": "smear",
+        "param": "step",
+        "label": "Pixel step"
+      },
+      {
+        "id": "lag",
+        "node": "smear",
+        "param": "lag",
+        "label": "Block speed spread"
+      },
+      {
+        "id": "tears",
+        "node": "smear",
+        "param": "tears",
+        "label": "Tears"
+      },
+      {
+        "id": "hairlines",
+        "node": "smear",
+        "param": "hairlines",
+        "label": "Pen hairlines"
+      },
+      {
+        "id": "width",
+        "node": "tape",
+        "param": "width",
+        "label": "Width (540 preview, 1080 final)"
+      }
+    ]
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [360, 40],
+      "content": "New Conditions Vol 1, motion direction 2: Edge Smear (brief: Substrate/Work/Projects/New Conditions/briefs/2026-11-06 Motion directions, section 2).\n\ntape (the 8 spreads in silver + black with page-edge bands, 08 at top) -> smear (slit-scan: sheet above the scan line, recorded instants of that one row below it, pixel-stepped by column blocks) -> video.\n\nLoop = 8 x framesPerSpread frames (240 at 30). Render frames 1-240 to renders/nc-smear/<run>, then cook `video` alone with enabled on, and switch it off. Width 540 = 50% preview.\n\nHero (6 Nov update, right column): year (Nov 2025 empty sheet -> 22 fortnightly research boards, each over the earlier ones in silver -> 8 spreads -> cover; writes a schedule json beside the tape) -> yearsmear (same slit-scan, follows the schedule; 300 frames = 10 s at 30) -> yearvideo. Render frames 1-300 of yearsmear to renders/nc-smear/year-916."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "tape",
+      "module": "project.nc-spreads",
+      "position": [40, 40],
+      "source": "project"
+    },
+    {
+      "id": "smear",
+      "module": "project.edge-smear",
+      "position": [40, 220],
+      "source": "project",
+      "props": {
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "video",
+      "module": "project.frames-to-video",
+      "position": [40, 400],
+      "source": "project",
+      "props": {
+        "frames": {
+          "value": "renders/nc-smear/loop-916/smear.%04d.png"
+        },
+        "out": {
+          "value": "renders/nc-smear/nc-smear-916.mp4"
+        }
+      }
+    },
+    {
+      "id": "year",
+      "module": "project.nc-year-tape",
+      "position": [400, 40],
+      "source": "project"
+    },
+    {
+      "id": "yearsmear",
+      "module": "project.edge-smear",
+      "position": [400, 220],
+      "source": "project",
+      "props": {
+        "frame": { "value": 1, "expression": "$F" },
+        "scanAt": { "value": 0.66 },
+        "speed": { "value": 0.0042 },
+        "hairlines": { "value": 0.02 }
+      }
+    },
+    {
+      "id": "yearvideo",
+      "module": "project.frames-to-video",
+      "position": [400, 400],
+      "source": "project",
+      "props": {
+        "frames": { "value": "renders/nc-smear/year-916/yearsmear.%04d.png" },
+        "out": { "value": "renders/nc-smear/nc-smear-year-916.mp4" }
+      }
+    }
+  ],
+  "connections": [
+     [["tape", 0, "image"], ["smear", 0, "tape"]],
+     [["year", 0, "image"], ["yearsmear", 0, "tape"]]
+  ]
+}

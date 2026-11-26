@@ -1,0 +1,56 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL · Typography: Liquid chrome (shared editor)"
+  },
+  "nodes": [
+    {
+      "id": "type",
+      "module": "project.ntl-type-chrome",
+      "position": [40, 40],
+      "source": "project",
+      "props": {
+        "variant": "pink",
+        "font": 1,
+        "text": "never|still.",
+        "frame": { "value": 1, "expression": "$F" }
+      }
+    }
+  ],
+  "editor": {
+    "id": "nike-ntl-type-chrome",
+    "title": "NTL type · Liquid chrome",
+    "groups": ["Words", "Look", "Surface", "Motion", "Export"],
+    "parameters": [
+      { "id": "text", "node": "type", "prop": "text", "label": "Words (a bar | starts a new line)", "group": "Words", "control": "text" },
+      { "id": "font", "node": "type", "prop": "font", "label": "Font", "group": "Words", "control": "select",
+        "options": [{ "value": 0, "label": "Grotesk" }, { "value": 1, "label": "Rounded" }, { "value": 2, "label": "Script" }, { "value": 3, "label": "Didone" }, { "value": 4, "label": "Impact" }] },
+      { "id": "size", "node": "type", "prop": "size", "label": "Scale", "group": "Words", "control": "slider", "min": 0.3, "max": 1.2 },
+      { "id": "leading", "node": "type", "prop": "leading", "label": "Leading", "group": "Words", "control": "slider", "min": 0.6, "max": 1.4 },
+      { "id": "tracking", "node": "type", "prop": "tracking", "label": "Tracking", "group": "Words", "control": "slider", "min": -0.1, "max": 0.2 },
+      { "id": "variant", "node": "type", "prop": "variant", "label": "Colourway", "group": "Look", "control": "select",
+        "options": [{ "value": "pink", "label": "Pink gloss on berry" }, { "value": "black", "label": "Black liquid on concrete" }, { "value": "silver", "label": "Silver chrome on black" }, { "value": "blush", "label": "Pink on blush (control)" }] },
+      { "id": "depth", "node": "type", "prop": "depth", "label": "Puff", "group": "Surface", "control": "slider", "min": 0, "max": 1 },
+      { "id": "gloss", "node": "type", "prop": "gloss", "label": "Gloss", "group": "Surface", "control": "slider", "min": 0, "max": 1 },
+      { "id": "iri", "node": "type", "prop": "iri", "label": "Iridescence", "group": "Surface", "control": "slider", "min": 0, "max": 1 },
+      { "id": "grain", "node": "type", "prop": "grain", "label": "Grain", "group": "Surface", "control": "slider", "min": 0, "max": 1 },
+      { "id": "motion", "node": "type", "prop": "motion", "label": "Motion", "group": "Motion", "control": "select", "options": ["still", "melt", "wave", "sprint"] },
+      { "id": "melt", "node": "type", "prop": "melt", "label": "Melt and ripple", "group": "Motion", "control": "slider", "min": 0, "max": 1 },
+      { "id": "drip", "node": "type", "prop": "drip", "label": "Drip length", "group": "Motion", "control": "slider", "min": 0, "max": 1 },
+      { "id": "period", "node": "type", "prop": "period", "label": "Loop", "group": "Motion", "control": "slider", "min": 1, "max": 12, "unit": "s" },
+      { "id": "seed", "node": "type", "prop": "seed", "label": "Seed", "group": "Motion", "control": "seed" },
+      { "id": "width", "node": "type", "prop": "width", "label": "Width", "group": "Export", "control": "int", "min": 108, "max": 2160, "unit": "px" },
+      { "id": "height", "node": "type", "prop": "height", "label": "Height", "group": "Export", "control": "int", "min": 192, "max": 3840, "unit": "px" }
+    ],
+    "outputs": [
+      { "id": "preview", "node": "type", "port": "image", "format": "png", "view": true, "parameters": ["width", "height"] }
+    ],
+    "presets": [
+      { "id": "pink", "label": "Pink gloss", "values": { "variant": "pink", "font": 1, "text": "never|still." } },
+      { "id": "black", "label": "Black liquid", "values": { "variant": "black", "font": 0, "text": "LONDON|NEVER|STILL" } },
+      { "id": "silver", "label": "Silver script", "values": { "variant": "silver", "font": 2, "size": 0.9, "text": "Still|London" } }
+    ],
+    "peek": ["text", "variant"],
+    "draft": { "width": 216, "height": 384 }
+  }
+}

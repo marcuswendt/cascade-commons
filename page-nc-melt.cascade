@@ -1,0 +1,78 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "NC Vol 1 page: Edge Melt (Edge Smear, Melt variant)",
+    "created": "2026-11-13T12:00:00Z"
+  },
+  "editor": {
+    "id": "page-nc-melt",
+    "outputs": [
+      { "id": "frame", "node": "melt", "port": "image", "label": "Frame" }
+    ],
+    "parameters": [
+      { "id": "format", "node": "melt", "param": "format", "label": "Format" },
+      { "id": "width", "node": "melt", "param": "width", "label": "Width (540 preview, 1080 final)" },
+      { "id": "cell", "node": "melt", "param": "cell", "label": "Glyph pixel" },
+      { "id": "framesPerSpread", "node": "melt", "param": "framesPerSpread", "label": "Frames per spread" },
+      { "id": "speed", "node": "melt", "param": "speed", "label": "Drip speed" },
+      { "id": "gravity", "node": "melt", "param": "gravity", "label": "Drip acceleration" },
+      { "id": "lag", "node": "melt", "param": "lag", "label": "Column speed spread" },
+      { "id": "runners", "node": "melt", "param": "runners", "label": "Runners" },
+      { "id": "pull", "node": "melt", "param": "pull", "label": "Pull" },
+      { "id": "seed", "node": "melt", "param": "seed", "label": "Seed" }
+    ]
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [360, 40],
+      "content": "New Conditions Vol 1, motion direction 2, Melt variant of Edge Smear (brief: Substrate/Work/Projects/New Conditions/briefs/2026-11-06 Motion directions, section 2). Started 13 Nov 2026.\n\nspreads (the real printed spreads from the Figma MW Preview export, one opener per piece in book order loop 08 -> 01: Cloud Observatory 20, Leave More Gaps 06, Being There 26, Material Library 28, Agency 14, Resonant Spaces 08, The Condition 04, Human First 03; spreads 21, 23, 25 are private and refused by the node) -> melt (each spread holds, then its ink melts from its own lower edges, column by column at varying rates, into drips that fall down the frame; the next forms as the melt run backwards) -> video.\n\nLoop = 8 x framesPerSpread frames (288 at 36). Render frames 1-288 to renders/nc-melt/loop-916, then cook `video` alone with enabled on, and switch it off. Width 540 = 50% preview; finals only after Marcus has seen the previews."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "spreads",
+      "module": "project.nc-flip-spreads",
+      "position": [40, 40],
+      "source": "project",
+      "props": {
+        "picks": { "value": "20,6,26,28,14,8,4,3" },
+        "out": { "value": "renders/nc-melt/spreads" }
+      }
+    },
+    {
+      "id": "melt",
+      "module": "project.edge-melt",
+      "position": [40, 220],
+      "source": "project",
+      "props": {
+        "frame": { "value": 1, "expression": "$F" }
+      }
+    },
+    {
+      "id": "melt45",
+      "module": "project.edge-melt",
+      "position": [400, 220],
+      "source": "project",
+      "props": {
+        "frame": { "value": 170, "expression": "$F" },
+        "format": { "value": "4:5" }
+      }
+    },
+    {
+      "id": "video",
+      "module": "project.frames-to-video",
+      "position": [40, 400],
+      "source": "project",
+      "props": {
+        "frames": { "value": "renders/nc-melt/loop-916/melt.%04d.png" },
+        "out": { "value": "renders/nc-melt/nc-melt-916.mp4" }
+      }
+    }
+  ],
+  "connections": [
+    [["spreads", 0, "spreads"], ["melt", 0, "spreads"]],
+    [["spreads", 0, "spreads"], ["melt45", 0, "spreads"]]
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Ripples · Resonant Spaces"
+  },
+  "nodes": [
+    {
+      "id": "drop",
+      "module": "project.ripple-plot",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "A · Drop: pulses from one source, breaking up toward the edge",
+      "props": {
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "interference",
+      "module": "project.ripple-plot",
+      "position": [300, 40],
+      "source": "project",
+      "comment": "B · Interference: two sources, ink where the crests meet",
+      "props": {
+        "concept": "interference",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "boil",
+      "module": "project.ripple-plot",
+      "position": [560, 40],
+      "source": "project",
+      "comment": "C · Boil: near-still rings, re-plotted on a fresh sheet every drawing",
+      "props": {
+        "concept": "boil",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "layers",
+      "module": "project.ripple-plot",
+      "position": [820, 40],
+      "source": "project",
+      "comment": "D · Layers: four ring layers out of phase, ready for the colour pass",
+      "props": {
+        "concept": "layers",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "drop-wide",
+      "module": "project.ripple-plot",
+      "position": [40, 240],
+      "source": "project",
+      "props": {
+        "width": 960,
+        "height": 540,
+        "sources": "0.5,0.5",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "interference-wide",
+      "module": "project.ripple-plot",
+      "position": [300, 240],
+      "source": "project",
+      "props": {
+        "concept": "interference",
+        "width": 960,
+        "height": 540,
+        "sources": "0.3,0.42;0.68,0.6",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "boil-wide",
+      "module": "project.ripple-plot",
+      "position": [560, 240],
+      "source": "project",
+      "props": {
+        "concept": "boil",
+        "width": 960,
+        "height": 540,
+        "sources": "0.5,0.5",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "layers-wide",
+      "module": "project.ripple-plot",
+      "position": [820, 240],
+      "source": "project",
+      "props": {
+        "concept": "layers",
+        "width": 960,
+        "height": 540,
+        "sources": "0.5,0.5",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "drop-invert",
+      "module": "project.ripple-plot",
+      "position": [40, 440],
+      "source": "project",
+      "comment": "A · Drop, grey ink on black like the scan cut-outs",
+      "props": {
+        "invert": true,
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-drop",
+      "module": "project.ripple-plot",
+      "position": [40, 700],
+      "source": "project",
+      "comment": "Final · A Drop 9:16 1080×1920",
+      "props": {
+        "width": 1080,
+        "height": 1920,
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-drop-wide",
+      "module": "project.ripple-plot",
+      "position": [40, 900],
+      "source": "project",
+      "comment": "Final · A Drop 16:9 1920×1080",
+      "props": {
+        "width": 1920,
+        "height": 1080,
+        "sources": "0.5,0.5",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-drop-invert",
+      "module": "project.ripple-plot",
+      "position": [40, 1100],
+      "source": "project",
+      "comment": "Final · A Drop inverted 9:16",
+      "props": {
+        "width": 1080,
+        "height": 1920,
+        "invert": true,
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-interference",
+      "module": "project.ripple-plot",
+      "position": [300, 700],
+      "source": "project",
+      "comment": "Final · B Interference 9:16",
+      "props": {
+        "concept": "interference",
+        "width": 1080,
+        "height": 1920,
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-interference-wide",
+      "module": "project.ripple-plot",
+      "position": [300, 900],
+      "source": "project",
+      "comment": "Final · B Interference 16:9",
+      "props": {
+        "concept": "interference",
+        "width": 1920,
+        "height": 1080,
+        "sources": "0.3,0.42;0.68,0.6",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-layers",
+      "module": "project.ripple-plot",
+      "position": [560, 700],
+      "source": "project",
+      "comment": "Final · D Layers 9:16 composite",
+      "props": {
+        "concept": "layers",
+        "width": 1080,
+        "height": 1920,
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-layers-wide",
+      "module": "project.ripple-plot",
+      "position": [560, 900],
+      "source": "project",
+      "comment": "Final · D Layers 16:9 composite",
+      "props": {
+        "concept": "layers",
+        "width": 1920,
+        "height": 1080,
+        "sources": "0.5,0.5",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-layers-l0",
+      "module": "project.ripple-plot",
+      "position": [820, 700],
+      "source": "project",
+      "comment": "Final · D Layers 9:16, layer 1 alone, transparent",
+      "props": {
+        "concept": "layers",
+        "width": 1080,
+        "height": 1920,
+        "layerOnly": 0,
+        "background": "transparent",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-layers-l1",
+      "module": "project.ripple-plot",
+      "position": [1080, 700],
+      "source": "project",
+      "comment": "Final · D Layers 9:16, layer 2 alone, transparent",
+      "props": {
+        "concept": "layers",
+        "width": 1080,
+        "height": 1920,
+        "layerOnly": 1,
+        "background": "transparent",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-layers-l2",
+      "module": "project.ripple-plot",
+      "position": [1340, 700],
+      "source": "project",
+      "comment": "Final · D Layers 9:16, layer 3 alone, transparent",
+      "props": {
+        "concept": "layers",
+        "width": 1080,
+        "height": 1920,
+        "layerOnly": 2,
+        "background": "transparent",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-layers-l3",
+      "module": "project.ripple-plot",
+      "position": [1600, 700],
+      "source": "project",
+      "comment": "Final · D Layers 9:16, layer 4 alone, transparent",
+      "props": {
+        "concept": "layers",
+        "width": 1080,
+        "height": 1920,
+        "layerOnly": 3,
+        "background": "transparent",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-layers-wide-l0",
+      "module": "project.ripple-plot",
+      "position": [820, 900],
+      "source": "project",
+      "comment": "Final · D Layers 16:9, layer 1 alone, transparent",
+      "props": {
+        "concept": "layers",
+        "width": 1920,
+        "height": 1080,
+        "sources": "0.5,0.5",
+        "layerOnly": 0,
+        "background": "transparent",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-layers-wide-l1",
+      "module": "project.ripple-plot",
+      "position": [1080, 900],
+      "source": "project",
+      "comment": "Final · D Layers 16:9, layer 2 alone, transparent",
+      "props": {
+        "concept": "layers",
+        "width": 1920,
+        "height": 1080,
+        "sources": "0.5,0.5",
+        "layerOnly": 1,
+        "background": "transparent",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-layers-wide-l2",
+      "module": "project.ripple-plot",
+      "position": [1340, 900],
+      "source": "project",
+      "comment": "Final · D Layers 16:9, layer 3 alone, transparent",
+      "props": {
+        "concept": "layers",
+        "width": 1920,
+        "height": 1080,
+        "sources": "0.5,0.5",
+        "layerOnly": 2,
+        "background": "transparent",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "final-layers-wide-l3",
+      "module": "project.ripple-plot",
+      "position": [1600, 900],
+      "source": "project",
+      "comment": "Final · D Layers 16:9, layer 4 alone, transparent",
+      "props": {
+        "concept": "layers",
+        "width": 1920,
+        "height": 1080,
+        "sources": "0.5,0.5",
+        "layerOnly": 3,
+        "background": "transparent",
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    }
+  ],
+  "connections": []
+}

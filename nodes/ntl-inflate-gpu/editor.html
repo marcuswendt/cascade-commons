@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inflatables editor</title>
+<script type="application/json" id="cairn-artifact">{"id":"inflatables-editor","title":"Inflatables editor","alt":"Real-time WebGL editor for the inflatable signs","space":"C-TYPOGRAPHY-INFLATABLES","generated_at":"@GENERATED_AT@","sources":[{"cmd":"ntl-inflate-gpu engine + sign SVGs + Canary Wharf HDRI"}]}</script>
+<script type="application/json" id="cairn-data">{}</script>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--surface); color: var(--ink); font: 13px/1.35 system-ui, -apple-system, "Helvetica Neue", sans-serif; }
+  .app { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: start; }
+  .stage { position: sticky; top: 0; z-index: 1; background: var(--surface); }
+  .stage { position: relative; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 12px; }
+  canvas { display: block; touch-action: none; cursor: grab; border: 1px solid var(--line); }
+  canvas:active { cursor: grabbing; }
+  .msg { position: absolute; left: 16px; bottom: 14px; right: 16px; font-size: 12px; opacity: .7; pointer-events: none; }
+  .panel { border-left: 1px solid var(--line); min-height: 100%; padding: 10px 14px 24px; -webkit-overflow-scrolling: touch; }
+  h2 { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .6; margin: 16px 0 6px; }
+  h2:first-child { margin-top: 4px; }
+  .row { display: grid; grid-template-columns: 78px minmax(0, 1fr) 44px; align-items: center; gap: 8px; min-height: 30px; }
+  .row label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row output { text-align: right; font-variant-numeric: tabular-nums; opacity: .75; font-size: 12px; }
+  input[type=range] { width: 100%; accent-color: var(--ink); margin: 0; }
+  select, input[type=text], textarea { width: 100%; font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 5px 6px; }
+  button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  button:active { opacity: .6; }
+  .btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .check { display: flex; align-items: center; gap: 8px; min-height: 30px; }
+  textarea { font: 11px/1.3 ui-monospace, Menlo, monospace; height: 120px; margin-top: 8px; display: none; }
+  .stat { font-size: 12px; opacity: .7; margin-top: 10px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 760px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+    .stage { padding: 8px; }
+    .panel { border-left: 0; border-top: 1px solid var(--line); }
+    .row { grid-template-columns: 70px minmax(0, 1fr) 40px; min-height: 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage" id="stage"><canvas id="cv"></canvas><div class="msg" id="msg"></div></div>
+  <div class="panel" id="panel">
+    <h2>Sign</h2>
+    <div class="row"><label for="sign">Sign</label><select id="sign"></select><span></span></div>
+    <div class="row"><label for="aspect">Format</label><select id="aspect"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="4:5">4:5</option></select><span></span></div>
+    <div class="check"><input type="checkbox" id="walls"><label for="walls">Walls: the frame edges are solid</label></div>
+    <h2>Time</h2>
+    <div class="row"><label for="time">Frame</label><input type="range" id="time" min="0" max="1" step="0.001"><output id="timeOut"></output></div>
+    <div class="btns"><button id="play">Pause</button><label class="check" style="min-height:0"><input type="checkbox" id="loop" checked>Loop</label></div>
+    <h2>Pressure</h2>
+    <div id="pressureRows"></div>
+    <h2>Material</h2>
+    <div id="materialRows"></div>
+    <div class="row"><label for="palette">Palette</label><select id="palette"></select><span></span></div>
+    <div class="row"><label for="paletteText">Colours</label><input type="text" id="paletteText" spellcheck="false"><span></span></div>
+    <h2>Light and view</h2>
+    <div id="lightRows"></div>
+    <div class="row"><label for="quality">Quality</label><select id="quality"><option value="auto">Auto</option><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1">1x</option><option value="2">Retina</option></select><span></span></div>
+    <div class="row"><label for="res">Field</label><select id="res"><option value="320">320 px</option><option value="480">480 px</option><option value="640">640 px</option><option value="960">960 px</option></select><span></span></div>
+    <div class="btns"><button id="resetView">Reset view</button><button id="copy">Copy props</button></div>
+    <textarea id="props" readonly></textarea>
+    <div class="stat" id="stat"></div>
+  </div>
+</div>
+<script>
+/*@ENGINE@*/
+/*@ASSETS@*/
+
+(function () {
+  // sukhawan-169's settings (nike-ntl-inflatables.cascade) are the starting point
+  var P = Object.assign({}, DEFAULTS, {
+    width: 768, height: 432, margin: 0.5, push: 1, sway: 0, walls: true, pressure: 1.5, fillEnd: 1.04,
+    swell: 0.03, vary: 1, compete: 0.06, jostle: 0.35, seed: 11, res: 480,
+  });
+  var ASPECTS = { '16:9': [768, 432], '9:16': [432, 768], '4:5': [432, 540] };
+  var SLIDERS = {
+    pressureRows: [
+      ['inflate', 'Inflate', -0.05, 1.2, 0.01], ['fill', 'Fill', -0.05, 1, 0.01], ['pressure', 'Pressure', 1, 2.5, 0.01],
+      ['fillEnd', 'Fill ends', 0.5, 1.2, 0.01], ['vary', 'Vary', 0, 1, 0.01], ['compete', 'Compete', 0, 0.2, 0.002],
+      ['jostle', 'Jostle', 0, 1, 0.01], ['swell', 'Swell', 0, 0.2, 0.002], ['margin', 'Margin', 0.05, 1, 0.01], ['push', 'Push', 1, 2.5, 0.01],
+    ],
+    materialRows: [
+      ['puff', 'Puff', 0, 1.2, 0.01], ['bulge', 'Bulge', 0, 3, 0.01], ['gloss', 'Gloss', 0, 1, 0.01], ['crumple', 'Crumple', 0, 1, 0.01],
+      ['pattern', 'Print scale', 0.08, 1.5, 0.01], ['seed', 'Seed', 0, 60, 1],
+    ],
+    lightRows: [
+      ['exposure', 'Exposure', 0.2, 3, 0.01], ['turn', 'HDRI turn', 0, 360, 1], ['sway', 'Sway', 0, 15, 0.1],
+      ['yaw', 'Yaw', -80, 80, 0.5], ['pitch', 'Pitch', -80, 80, 0.5],
+    ],
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var cv = $('cv'), msg = $('msg'), stage = $('stage');
+  var state = { t: 0.472, playing: true, dolly: 1, q: 0.75, auto: true, dirty: true, sign: null };
+  var outs = {};
+
+  var engine = null;
+  try { engine = createInflateEngine(cv); } catch (e) { msg.textContent = 'WebGL error: ' + e.message; }
+  if (!engine) { if (!msg.textContent) msg.textContent = 'This editor needs WebGL2 with float render targets.'; return; }
+  engine.setEnv(decodeHdri(HDRI));
+
+  // sign picker, grouped by folder
+  var groups = {};
+  SIGNS.forEach(function (s, i) { (groups[s.group] = groups[s.group] || []).push([s, i]); });
+  Object.keys(groups).forEach(function (g) {
+    var og = document.createElement('optgroup'); og.label = g;
+    groups[g].forEach(function (p) { var o = document.createElement('option'); o.value = p[1]; o.textContent = p[0].name.replace(/-/g, ' '); og.appendChild(o); });
+    $('sign').appendChild(og);
+  });
+  // London library pieces open with their v8 graph settings (lib-* nodes): one paint colour each, fill held short of the walls
+  var LIB_V8 = { margin: 0.35, pressure: 1.2, fillEnd: 0.7, puff: 0.2, bulge: 1.6, gloss: 0.85, crumple: 0.15, pattern: 0.42 };
+  var LIB_PAINT = { bumi: ['#cdd0d6', 11], kove: ['#f3c41a', 5], pibo: ['#d6201f', 8], 'maltese-cross': ['#ff2a3a', 3], parakeet: ['#5cf26e', 7] };
+  function pickSign(i) {
+    state.sign = SIGNS[i];
+    if (state.sign.group === 'library') {
+      Object.assign(P, LIB_V8);
+      var paint = LIB_PAINT[state.sign.name];
+      if (paint) { P.palette = paint[0]; P.seed = paint[1]; }
+      Object.keys(LIB_V8).concat(['seed']).forEach(function (k) { if (typeof syncSlider === 'function') syncSlider(k); });
+      if ($('paletteText')) { $('paletteText').value = P.palette; $('palette').value = 'custom'; }
+    }
+    engine.setSign(decodeMask(state.sign.mask));
+    state.dirty = true;
+  }
+  var start = Math.max(0, SIGNS.findIndex(function (s) { return s.group === 'library' && s.name === 'kove'; }));
+  $('sign').value = String(start); pickSign(start);
+  $('sign').onchange = function () { msg.textContent = 'Building letter fields...'; var v = +this.value; setTimeout(function () { pickSign(v); msg.textContent = ''; }, 20); };
+
+  // sliders
+  function fmt(k, v) {
+    if ((k === 'inflate' || k === 'fill') && v < 0) return 'loop';
+    if (k === 'seed' || k === 'turn') return String(Math.round(v));
+    return Math.abs(v) >= 10 ? v.toFixed(0) : v.toFixed(2);
+  }
+  Object.keys(SLIDERS).forEach(function (box) {
+    SLIDERS[box].forEach(function (s) {
+      var k = s[0], row = document.createElement('div'); row.className = 'row';
+      row.innerHTML = '<label for="s_' + k + '">' + s[1] + '</label><input type="range" id="s_' + k + '" min="' + s[2] + '" max="' + s[3] + '" step="' + s[4] + '"><output></output>';
+      $(box).appendChild(row);
+      var inp = row.querySelector('input'), out = row.querySelector('output');
+      inp.value = P[k]; out.textContent = fmt(k, P[k]); outs[k] = [inp, out];
+      inp.oninput = function () { var v = +inp.value; if ((k === 'inflate' || k === 'fill') && v < 0) v = -1; P[k] = v; out.textContent = fmt(k, v); state.dirty = true; };
+    });
+  });
+  function syncSlider(k) { if (outs[k]) { outs[k][0].value = P[k]; outs[k][1].textContent = fmt(k, P[k]); } }
+
+  $('walls').checked = P.walls; $('walls').onchange = function () { P.walls = this.checked; state.dirty = true; };
+  $('aspect').onchange = function () { var a = ASPECTS[this.value]; P.width = a[0]; P.height = a[1]; fit(); state.dirty = true; };
+  $('res').value = String(P.res); $('res').onchange = function () { P.res = +this.value; state.dirty = true; };
+  PALETTES.forEach(function (p, i) { var o = document.createElement('option'); o.value = i; o.textContent = p.name; $('palette').appendChild(o); });
+  var custom = document.createElement('option'); custom.value = 'custom'; custom.textContent = 'Custom'; $('palette').appendChild(custom);
+  $('paletteText').value = P.palette;
+  var pi = PALETTES.findIndex(function (p) { return p.value === P.palette; });
+  $('palette').value = pi >= 0 ? String(pi) : 'custom';
+  $('palette').onchange = function () { if (this.value === 'custom') return; P.palette = PALETTES[+this.value].value; $('paletteText').value = P.palette; state.dirty = true; };
+  $('paletteText').oninput = function () { P.palette = this.value; $('palette').value = 'custom'; state.dirty = true; };
+  $('quality').onchange = function () { state.auto = this.value === 'auto'; if (!state.auto) state.q = +this.value; fit(); state.dirty = true; };
+
+  // time
+  function frames() { return Math.max(1, P.frames | 0); }
+  function showTime() { $('time').value = state.t; $('timeOut').textContent = String(Math.floor(state.t * frames()) + 1); }
+  $('time').oninput = function () { state.t = +this.value; state.playing = false; $('play').textContent = 'Play'; showTime(); state.dirty = true; };
+  $('play').onclick = function () { state.playing = !state.playing; if (state.playing && state.t >= 0.999) state.t = 0; this.textContent = state.playing ? 'Pause' : 'Play'; };
+  showTime();
+
+  // orbit: drag turns the sign (yaw, pitch are node props); pinch or wheel moves the camera (view only)
+  var ptrs = {}, pinch0 = 0, dolly0 = 1;
+  cv.addEventListener('pointerdown', function (e) { cv.setPointerCapture(e.pointerId); ptrs[e.pointerId] = [e.clientX, e.clientY]; var k = Object.keys(ptrs); if (k.length === 2) { pinch0 = dist2(); dolly0 = state.dolly; } });
+  cv.addEventListener('pointermove', function (e) {
+    var p = ptrs[e.pointerId]; if (!p) return;
+    var k = Object.keys(ptrs);
+    if (k.length === 1) {
+      P.yaw = clamp(P.yaw + (e.clientX - p[0]) * 0.35, -80, 80); P.pitch = clamp(P.pitch + (e.clientY - p[1]) * 0.35, -80, 80);
+      syncSlider('yaw'); syncSlider('pitch'); state.dirty = true;
+    }
+    ptrs[e.pointerId] = [e.clientX, e.clientY];
+    if (k.length === 2 && pinch0 > 0) { state.dolly = clamp(dolly0 * pinch0 / Math.max(1, dist2()), 0.35, 4); state.dirty = true; }
+  });
+  function up(e) { delete ptrs[e.pointerId]; pinch0 = 0; }
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', function (e) { e.preventDefault(); state.dolly = clamp(state.dolly * Math.exp(e.deltaY * 0.0015), 0.35, 4); state.dirty = true; }, { passive: false });
+  cv.addEventListener('dblclick', resetView);
+  function dist2() { var k = Object.keys(ptrs); if (k.length < 2) return 0; var a = ptrs[k[0]], b = ptrs[k[1]]; return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function resetView() { P.yaw = 0; P.pitch = 0; state.dolly = 1; syncSlider('yaw'); syncSlider('pitch'); state.dirty = true; }
+  $('resetView').onclick = resetView;
+
+  // copy props: JSON for the Cascade node (project.ntl-inflate-gpu, or project.ntl-inflate for headless frames)
+  var KEYS = ['src', 'slug', 'width', 'height', 'frame', 'frames', 'inflate', 'fill', 'margin', 'push', 'swell', 'fillEnd', 'vary', 'compete', 'jostle', 'pressure', 'walls',
+    'bulge', 'puff', 'crumple', 'yaw', 'pitch', 'sway', 'palette', 'pattern', 'seed', 'gloss', 'turn', 'exposure', 'res'];
+  $('copy').onclick = function () {
+    var o = {};
+    var all = Object.assign({}, P, { src: state.sign.path, slug: state.sign.name, frame: Math.floor(state.t * frames()) + 1 });
+    KEYS.forEach(function (k) { var v = all[k]; o[k] = typeof v === 'number' ? Math.round(v * 1000) / 1000 : v; });
+    var text = JSON.stringify(o, null, 2), ta = $('props');
+    ta.style.display = 'block'; ta.value = text;
+    var done = function () { $('copy').textContent = 'Copied'; setTimeout(function () { $('copy').textContent = 'Copy props'; }, 1400); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} });
+    else { ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} }
+  };
+
+  // canvas fit: the frame's aspect inside the stage
+  var css = [0, 0];
+  function fit() {
+    var narrow = window.innerWidth <= 760;
+    var bw = stage.clientWidth - (narrow ? 16 : 24), bh = narrow ? Math.min(window.innerHeight * 0.55, bw * P.height / P.width) : Math.max(240, window.innerHeight - 24);
+    var a = P.width / P.height, w = bw, h = w / a;
+    if (h > bh) { h = bh; w = h * a; }
+    css = [Math.max(32, Math.floor(w)), Math.max(32, Math.floor(h))];
+    cv.style.width = css[0] + 'px'; cv.style.height = css[1] + 'px';
+    state.dirty = true;
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  // loop
+  var last = performance.now(), acc = [], info = null;
+  function frame(now) {
+    var dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (state.playing) {
+      state.t += dt / (frames() / 25);
+      if (state.t >= 1) { if ($('loop').checked) state.t -= 1; else { state.t = 0.9999; state.playing = false; $('play').textContent = 'Play'; } }
+      showTime(); state.dirty = true;
+    }
+    if (state.dirty) {
+      var dpr = Math.min(2, window.devicePixelRatio || 1), q = state.auto ? state.q : (state.q === 2 ? 1 : state.q);
+      var scale = state.q === 2 && !state.auto ? dpr : Math.max(1, dpr * 0.75) * q;
+      var t0 = performance.now();
+      try {
+        info = engine.render(P, state.t, { W: css[0] * scale, H: css[1] * scale, dolly: state.dolly, steps: 200 });
+      } catch (e) { msg.textContent = 'Render error: ' + e.message; state.playing = false; return; }
+      state.dirty = false;
+      acc.push([now, performance.now() - t0]);
+      while (acc.length && now - acc[0][0] > 1000) acc.shift();
+      // auto quality: aim for about 30 fps or better while it plays
+      if (state.auto && acc.length > 8) {
+        var gap = (acc[acc.length - 1][0] - acc[0][0]) / (acc.length - 1);
+        if (gap > 45 && state.q > 0.35) { state.q = Math.max(0.35, state.q * 0.85); acc = []; }
+        else if (gap < 22 && state.q < 1) { state.q = Math.min(1, state.q * 1.08); acc = []; }
+      }
+      var fps = acc.length > 1 ? Math.round((acc.length - 1) * 1000 / Math.max(1, acc[acc.length - 1][0] - acc[0][0])) : 0;
+      $('stat').textContent = (state.playing && fps ? fps + ' fps · ' : '') + info.W + '×' + info.H + ' · ' + info.letters + ' letters · field ' + info.grid[0] + '×' + info.grid[1];
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

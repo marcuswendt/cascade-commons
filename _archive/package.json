@@ -1,0 +1,15 @@
+{
+  "name": "commons",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "validate": "cascade validate index.cascade",
+    "check:graph": "cascade check index.cascade",
+    "run": "cascade run index.cascade"
+  },
+  "devDependencies": {
+    "cascade": "file:../../Dev/cascade",
+    "typescript": "^6.0.0"
+  }
+}

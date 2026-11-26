@@ -1,0 +1,205 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Vikos data-driven motion (Veo 3.1, 60x time-lapse)"
+  },
+  "nodes": [
+    {
+      "id": "data-ia",
+      "module": "project.fal-video",
+      "position": [
+        40,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "negativePrompt": "camera movement, tilt, zoom, pan, new objects, people, birds, text, new hills, flicker, sudden change, clouds moving left to right, fast motion",
+        "resolution": "720p",
+        "params": "{\"generate_audio\": false}",
+        "by": "MW-CLOUD-OBSERVATORY",
+        "imagePath": "assets/vikos-veo/in_photo_16x9_flip.png",
+        "prompt": "Locked-off tripod camera, no camera move, no tilt, no zoom, the ridge line stays fixed in the frame, no new terrain, no people, no birds, keep the composition and colours of the input exactly. Real time-lapse of dawn in a mountain valley, 1 second equals 1 minute. The fog sea in the valley drifts steadily from right to left and slightly toward the camera, its surface visibly flowing, its edges thinning into wisps and tearing off along the ridge flanks. The pink altocumulus bank on the left and the dark clouds at top-right drift steadily from right to left across the sky, the nearer dark clouds moving faster than the distant bank, their thin edges fraying and small gaps opening. The rosy light on the cloud tops gradually warms to peach and then pale gold as the sun climbs. Cloud motion is clearly visible but calm, continuous and realistic. Static camera, painterly, stable.",
+        "out": "renders/vikos-veo-data/f-ia.mp4"
+      }
+    },
+    {
+      "id": "data-ext1",
+      "module": "project.fal-video",
+      "position": [
+        300,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "negativePrompt": "camera movement, tilt, zoom, pan, new objects, people, birds, text, new hills, flicker, sudden change, clouds moving left to right, fast motion",
+        "resolution": "720p",
+        "params": "{\"generate_audio\": false}",
+        "by": "MW-CLOUD-OBSERVATORY",
+        "endpoint": "fal-ai/veo3.1/extend-video",
+        "videoPath": "renders/vikos-veo-data/f-ia.mp4",
+        "prompt": "Locked-off tripod camera, no camera move, no tilt, the ridge line stays fixed, no new terrain, no people, no birds, keep the composition of the input exactly. Continue the same time-lapse at the same pace and in the same direction: the fog surface keeps flowing steadily from right to left and slightly toward the camera, edges thinning; the altocumulus bank and the dark clouds keep drifting from right to left, nearer clouds faster, edges fraying and thinning; the light warms slowly from rose to peach to pale gold. Calm, continuous, stable, clearly visible cloud motion.",
+        "duration": "7s",
+        "out": "renders/vikos-veo-data/f-ext1.mp4"
+      }
+    },
+    {
+      "id": "data-ext2",
+      "module": "project.fal-video",
+      "position": [
+        560,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "negativePrompt": "camera movement, tilt, zoom, pan, new objects, people, birds, text, new hills, flicker, sudden change, clouds moving left to right, fast motion",
+        "resolution": "720p",
+        "params": "{\"generate_audio\": false}",
+        "by": "MW-CLOUD-OBSERVATORY",
+        "endpoint": "fal-ai/veo3.1/extend-video",
+        "videoPath": "renders/vikos-veo-data/f-ext1.mp4",
+        "prompt": "Locked-off tripod camera, no camera move, no tilt, the ridge line stays fixed, no new terrain, no people, no birds, keep the composition of the input exactly. Continue the same time-lapse at the same pace and in the same direction: the fog surface keeps flowing steadily from right to left and slightly toward the camera, edges thinning; the altocumulus bank and the dark clouds keep drifting from right to left, nearer clouds faster, edges fraying and thinning; the light warms slowly from rose to peach to pale gold. Calm, continuous, stable, clearly visible cloud motion.",
+        "duration": "7s",
+        "out": "renders/vikos-veo-data/f-ext2.mp4"
+      }
+    },
+    {
+      "id": "data-ext3",
+      "module": "project.fal-video",
+      "position": [
+        820,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "negativePrompt": "camera movement, tilt, zoom, pan, new objects, people, birds, text, new hills, flicker, sudden change, clouds moving left to right, fast motion",
+        "resolution": "720p",
+        "params": "{\"generate_audio\": false}",
+        "by": "MW-CLOUD-OBSERVATORY",
+        "endpoint": "fal-ai/veo3.1/extend-video",
+        "videoPath": "renders/vikos-veo-data/f-ext2.mp4",
+        "prompt": "Locked-off tripod camera, no camera move, no tilt, the ridge line stays fixed, no new terrain, no people, no birds, keep the composition of the input exactly. Continue the same time-lapse at the same pace and in the same direction: the fog surface keeps flowing steadily from right to left and slightly toward the camera, edges thinning; the altocumulus bank and the dark clouds keep drifting from right to left, nearer clouds faster, edges fraying and thinning; the light warms slowly from rose to peach to pale gold. Calm, continuous, stable, clearly visible cloud motion.",
+        "duration": "7s",
+        "out": "renders/vikos-veo-data/f-ext3.mp4"
+      }
+    },
+    {
+      "id": "flow-gentle",
+      "module": "project.video-flow",
+      "position": [
+        1100,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "clips": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/video-round2/veo-gentle-long.mp4",
+        "outJson": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/motion/flow-gentle.json"
+      }
+    },
+    {
+      "id": "flow-ia",
+      "module": "project.video-flow",
+      "position": [
+        1360,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "clips": "renders/vikos-veo-data/ia-flipback.mp4",
+        "outJson": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/motion/flow-ia-flip.json"
+      }
+    },
+    {
+      "id": "data-kling",
+      "module": "project.fal-video",
+      "position": [
+        1620,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "endpoint": "kling/v4/image-to-video",
+        "imageField": "start_image_url",
+        "imagePath": "assets/vikos-veo/in_photo_16x9.png",
+        "prompt": "Locked-off tripod camera, no camera move, no tilt, no zoom, the ridge line stays fixed in the frame, no new terrain, no people, no birds, keep the composition and colours of the input exactly. Real time-lapse of dawn in a mountain valley, 1 second equals 1 minute. The fog sea in the valley drifts steadily from left to right and slightly toward the camera, its surface visibly flowing, its edges thinning into wisps. The pink altocumulus bank on the right and the dark clouds at top-left drift steadily from left to right, the nearer dark clouds moving faster than the distant bank, thin edges fraying. The rosy light on the cloud tops gradually warms to peach and then pale gold as the sun climbs. Calm, continuous, realistic. Static camera, painterly, stable.",
+        "aspectRatio": "",
+        "duration": "",
+        "resolution": "720p",
+        "params": "{\"duration\": 5}",
+        "out": "renders/vikos-veo-data/kling-data.mp4",
+        "by": "MW-CLOUD-OBSERVATORY"
+      }
+    },
+    {
+      "id": "drift",
+      "module": "project.video-drift-correct",
+      "position": [
+        1900,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/video-round2/veo-gentle-long.mp4",
+        "out": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/motion/data-long.mp4",
+        "report": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/motion/drift-report.json",
+        "maskDump": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/motion/fogmask-v6.png",
+        "skyMargin": 25
+      }
+    },
+    {
+      "id": "grain-data",
+      "module": "project.video-grain",
+      "position": [
+        2160,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/motion/data-long.mp4",
+        "out": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/motion/data-long-grained.mp4",
+        "seed": "vikos"
+      }
+    },
+    {
+      "id": "contact-data",
+      "module": "project.video-drift-correct",
+      "position": [
+        2420,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "contact": "veo-gentle-long (Veo drift)=/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/video-round2/veo-gentle-long.mp4\ndata-long (spec drift v7)=/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/motion/data-long.mp4",
+        "contactOut": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/motion/contact-data.png"
+      }
+    },
+    {
+      "id": "flow-data",
+      "module": "project.video-flow",
+      "position": [
+        2680,
+        40
+      ],
+      "source": "project",
+      "props": {
+        "clips": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/motion/data-long.mp4",
+        "outJson": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/motion/flow-data-long-v6.json"
+      }
+    },
+    {
+      "id": "flow-kling",
+      "module": "project.video-flow",
+      "position": [2940, 40],
+      "source": "project",
+      "props": {
+        "clips": "renders/vikos-veo-data/kling-data.mp4",
+        "outJson": "/Users/marcus/Documents/Substrate/Work/Projects/Observatory/_attachments/capsule/motion/flow-kling.json"
+      }
+    }
+  ],
+  "connections": []
+}

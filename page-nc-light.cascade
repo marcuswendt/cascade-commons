@@ -1,0 +1,123 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "New Conditions page · Raking Light",
+    "created": "2026-11-06T06:30:00Z"
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [40, 520],
+      "content": "Motion direction 5 for the Vol 1 page (brief: New Conditions/briefs/2026-11-06 Motion directions, section 5). The book never moves, only the light: a low lamp behind the book travels across it.\n\nloop: cover -> Agency spread -> fore-edge, 10 s at 24 fps, 4:5. Each shot ends dark and the next dithers in.\ncover / spread / edge: the three preview stills at a fixed light position (edge picks band 3, Resonant Spaces, as the page does on scroll).\n\nPreviews at 50% (540x675). Render loop frames 0-239 into renders/raking-light/anim, then cook `video` alone with enabled on."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "loop",
+      "module": "project.raking-light",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "The loop: cover, spread, edge",
+      "props": {
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "cover",
+      "module": "project.raking-light",
+      "position": [300, 40],
+      "source": "project",
+      "comment": "Still 1: the closed book, beam over the foil wordmark",
+      "props": {
+        "scene": "cover",
+        "time": 0.42
+      }
+    },
+    {
+      "id": "spread",
+      "module": "project.raking-light",
+      "position": [560, 40],
+      "source": "project",
+      "comment": "Still 2: Agency open, beam on the silver fingerprint",
+      "props": {
+        "scene": "spread",
+        "time": 0.6
+      }
+    },
+    {
+      "id": "edge",
+      "module": "project.raking-light",
+      "position": [820, 40],
+      "source": "project",
+      "comment": "Still 3: the fore-edge, band 3 (Resonant Spaces) lit",
+      "props": {
+        "scene": "edge",
+        "band": 3
+      }
+    },
+    {
+      "id": "video",
+      "module": "project.frames-to-video",
+      "position": [40, 280],
+      "source": "project",
+      "props": {
+        "frames": "renders/raking-light/anim/loop.%04d.png",
+        "startNumber": 0,
+        "fps": 24,
+        "crf": 18,
+        "out": "renders/raking-light/page-nc-light-loop.mp4"
+      }
+    },
+    {
+      "id": "year-first",
+      "module": "project.raking-year",
+      "position": [40, 520],
+      "source": "project",
+      "comment": "Hero still 1: the first sheets, Dec 2025",
+      "props": {
+        "scene": "still",
+        "time": 0.07
+      }
+    },
+    {
+      "id": "year-mid",
+      "module": "project.raking-year",
+      "position": [300, 520],
+      "source": "project",
+      "comment": "Hero still 2: mid-year, the pile and its first article bands",
+      "props": {
+        "scene": "still",
+        "time": 0.5
+      }
+    },
+    {
+      "id": "year-top",
+      "module": "project.raking-year",
+      "position": [560, 520],
+      "source": "project",
+      "comment": "Hero still 3: the whole year, the book on top, lamp open",
+      "props": {
+        "scene": "still",
+        "time": 0.86
+      }
+    },
+    {
+      "id": "year-loop",
+      "module": "project.raking-year",
+      "position": [820, 520],
+      "source": "project",
+      "comment": "Hero loop: the slit climbs the year, the lamp opens over the book",
+      "props": {
+        "frame": {
+          "value": 0,
+          "expression": "$F"
+        }
+      }
+    }
+  ],
+  "connections": []
+}

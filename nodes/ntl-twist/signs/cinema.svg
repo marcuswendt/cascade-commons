@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+  <!-- CINEMA, drawn: condensed black block caps, cap height 280, stem 60, chamfered outer corners on C,
+       squared slot counters, slit-like notches in N, M, A, tight spacing. -->
+  <defs>
+    <filter id="glow" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="16" result="wide"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="near"/>
+      <feMerge><feMergeNode in="wide"/><feMergeNode in="near"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="400" fill="#050505"/>
+  <g filter="url(#glow)" fill="#e4e7ea" fill-rule="evenodd">
+    <!-- C -->
+    <path d="M160 60 H273 L285 72 V163 H220 V118 H185 V282 H220 V237 H285 V328 L273 340 H160 L125 305 V95 Z"/>
+    <!-- I -->
+    <path d="M317 60 H377 V340 H317 Z"/>
+    <!-- N -->
+    <path d="M409 60 H549 V340 H409 Z M489 60 L515 60 L506 258 Z M466 340 L492 340 L474 142 Z"/>
+    <!-- E -->
+    <path d="M581 60 H701 V122 H641 V167 H697 V233 H641 V278 H701 V340 H581 Z"/>
+    <!-- M -->
+    <path d="M733 60 H893 V340 H733 Z M772 60 L844 60 L808 170 Z M778 340 L802 340 L793 238 Z M824 340 L848 340 L833 238 Z"/>
+    <!-- A -->
+    <path d="M968 60 H1032 L1075 340 H925 Z M1000 160 L1013 238 H987 Z M982 340 H1018 L1000 280 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,1234 @@
+{
+ "version": "0.2",
+ "metadata": {
+  "name": "Void opener route B: overprint"
+ },
+ "nodes": [
+  {
+   "id": "ground-grey",
+   "module": "cascade.image.Color",
+   "position": [
+    40,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "color": [
+     0.8117647058823529,
+     0.8117647058823529,
+     0.8117647058823529,
+     1
+    ],
+    "resolution": [
+     1080,
+     1350
+    ]
+   }
+  },
+  {
+   "id": "stipple",
+   "module": "cascade.image.Image",
+   "position": [
+    260,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/handaxe-stipple.jpg"
+   }
+  },
+  {
+   "id": "b1",
+   "module": "cascade.image.Composite",
+   "position": [
+    480,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "mush-img-00",
+   "module": "cascade.image.Image",
+   "position": [
+    700,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/pl-sky.png"
+   }
+  },
+  {
+   "id": "mush-xf-00",
+   "module": "cascade.image.Transform",
+   "position": [
+    920,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "translate": [
+     0,
+     0
+    ],
+    "rotation": 0,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "mush-00",
+   "module": "cascade.image.Composite",
+   "position": [
+    1140,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "multiply",
+    "opacity": 0.7,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "mush-img-01",
+   "module": "cascade.image.Image",
+   "position": [
+    1360,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/pl-compass.png"
+   }
+  },
+  {
+   "id": "mush-xf-01",
+   "module": "cascade.image.Transform",
+   "position": [
+    1580,
+    40
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.25,
+     1.25
+    ],
+    "translate": [
+     60,
+     -80
+    ],
+    "rotation": 12,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "mush-01",
+   "module": "cascade.image.Composite",
+   "position": [
+    40,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "multiply",
+    "opacity": 0.7,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "mush-img-02",
+   "module": "cascade.image.Image",
+   "position": [
+    260,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/pl-rock.png"
+   }
+  },
+  {
+   "id": "mush-xf-02",
+   "module": "cascade.image.Transform",
+   "position": [
+    480,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.1,
+     1.1
+    ],
+    "translate": [
+     -120,
+     90
+    ],
+    "rotation": -8,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "mush-02",
+   "module": "cascade.image.Composite",
+   "position": [
+    700,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "multiply",
+    "opacity": 0.7,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "mush-img-03",
+   "module": "cascade.image.Image",
+   "position": [
+    920,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/pl-centre.png"
+   }
+  },
+  {
+   "id": "mush-xf-03",
+   "module": "cascade.image.Transform",
+   "position": [
+    1140,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.6,
+     1.6
+    ],
+    "translate": [
+     100,
+     160
+    ],
+    "rotation": 30,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "mush-03",
+   "module": "cascade.image.Composite",
+   "position": [
+    1360,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "multiply",
+    "opacity": 0.7,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "mush-img-04",
+   "module": "cascade.image.Image",
+   "position": [
+    1580,
+    180
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/pl-handaxe.png"
+   }
+  },
+  {
+   "id": "mush-xf-04",
+   "module": "cascade.image.Transform",
+   "position": [
+    40,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.2,
+     1.2
+    ],
+    "translate": [
+     -60,
+     40
+    ],
+    "rotation": 180,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "mush-04",
+   "module": "cascade.image.Composite",
+   "position": [
+    260,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "multiply",
+    "opacity": 0.7,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "mush-img-05",
+   "module": "cascade.image.Image",
+   "position": [
+    480,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/pl-value.png"
+   }
+  },
+  {
+   "id": "mush-xf-05",
+   "module": "cascade.image.Transform",
+   "position": [
+    700,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.0,
+     1.0
+    ],
+    "translate": [
+     0,
+     0
+    ],
+    "rotation": 90,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "mush-05",
+   "module": "cascade.image.Composite",
+   "position": [
+    920,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "multiply",
+    "opacity": 0.7,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "mush-img-06",
+   "module": "cascade.image.Image",
+   "position": [
+    1140,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/handaxe-stipple.jpg"
+   }
+  },
+  {
+   "id": "mush-xf-06",
+   "module": "cascade.image.Transform",
+   "position": [
+    1360,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.4,
+     1.4
+    ],
+    "translate": [
+     140,
+     -200
+    ],
+    "rotation": 15,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "mush-06",
+   "module": "cascade.image.Composite",
+   "position": [
+    1580,
+    320
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "multiply",
+    "opacity": 0.7,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "mush-img-07",
+   "module": "cascade.image.Image",
+   "position": [
+    40,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/handaxe-wire.jpg"
+   }
+  },
+  {
+   "id": "mush-xf-07",
+   "module": "cascade.image.Transform",
+   "position": [
+    260,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.1,
+     1.1
+    ],
+    "translate": [
+     -100,
+     120
+    ],
+    "rotation": -20,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "mush-07",
+   "module": "cascade.image.Composite",
+   "position": [
+    480,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "multiply",
+    "opacity": 0.7,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "mush-img-08",
+   "module": "cascade.image.Image",
+   "position": [
+    700,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/handaxe-uv.png"
+   }
+  },
+  {
+   "id": "mush-xf-08",
+   "module": "cascade.image.Transform",
+   "position": [
+    920,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.5,
+     1.5
+    ],
+    "translate": [
+     0,
+     0
+    ],
+    "rotation": 90,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "mush-08",
+   "module": "cascade.image.Composite",
+   "position": [
+    1140,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "multiply",
+    "opacity": 0.7,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "mush-img-09",
+   "module": "cascade.image.Image",
+   "position": [
+    1360,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/pl-handaxe.png"
+   }
+  },
+  {
+   "id": "mush-xf-09",
+   "module": "cascade.image.Transform",
+   "position": [
+    1580,
+    460
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     1.9,
+     1.9
+    ],
+    "translate": [
+     120,
+     -140
+    ],
+    "rotation": 40,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "mush-09",
+   "module": "cascade.image.Composite",
+   "position": [
+    40,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "multiply",
+    "opacity": 0.7,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "mush-img-10",
+   "module": "cascade.image.Image",
+   "position": [
+    260,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/pl-compass.png"
+   }
+  },
+  {
+   "id": "mush-xf-10",
+   "module": "cascade.image.Transform",
+   "position": [
+    480,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "scale": [
+     0.8,
+     0.8
+    ],
+    "translate": [
+     -150,
+     -220
+    ],
+    "rotation": -60,
+    "wrap": "mirror"
+   }
+  },
+  {
+   "id": "b2",
+   "module": "cascade.image.Composite",
+   "position": [
+    700,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "multiply",
+    "opacity": 0.7,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "lift",
+   "module": "cascade.image.Image",
+   "position": [
+    920,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "file": "assets/void-opener/pl-rock.png"
+   }
+  },
+  {
+   "id": "b3-pic",
+   "module": "cascade.image.Composite",
+   "position": [
+    1140,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "darken",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "b3-line",
+   "module": "cascade.image.Text",
+   "position": [
+    1360,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "text": "We're not short of images.\nWe're short of seeing.",
+    "font": "assets/void-opener/HelveticaNowDisplayMedium.otf",
+    "fontSize": 34,
+    "alignH": "left",
+    "alignV": "bottom",
+    "color": [
+     0.05,
+     0.05,
+     0.05,
+     1
+    ],
+    "backgroundColor": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "resolution": [
+     1080,
+     1350
+    ],
+    "offset": [
+     60,
+     -70
+    ],
+    "lineHeight": 1.15,
+    "letterSpacing": -0.5
+   }
+  },
+  {
+   "id": "b3",
+   "module": "cascade.image.Composite",
+   "position": [
+    1580,
+    600
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "multiply",
+    "opacity": 1.0,
+    "fitMode": "stretch"
+   }
+  },
+  {
+   "id": "b1f",
+   "module": "cascade.image.Composite",
+   "position": [
+    40,
+    740
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "b2f",
+   "module": "cascade.image.Composite",
+   "position": [
+    260,
+    740
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  },
+  {
+   "id": "b3f",
+   "module": "cascade.image.Composite",
+   "position": [
+    480,
+    740
+   ],
+   "source": "stdlib",
+   "props": {
+    "blendMode": "normal",
+    "opacity": 1.0,
+    "fitMode": "fill"
+   }
+  }
+ ],
+ "connections": [
+  [
+   [
+    "ground-grey",
+    0,
+    "image"
+   ],
+   [
+    "b1",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "stipple",
+    0,
+    "image"
+   ],
+   [
+    "b1",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "mush-img-00",
+    0,
+    "image"
+   ],
+   [
+    "mush-xf-00",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "ground-grey",
+    0,
+    "image"
+   ],
+   [
+    "mush-00",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "mush-xf-00",
+    0,
+    "image"
+   ],
+   [
+    "mush-00",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "mush-img-01",
+    0,
+    "image"
+   ],
+   [
+    "mush-xf-01",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "mush-00",
+    0,
+    "image"
+   ],
+   [
+    "mush-01",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "mush-xf-01",
+    0,
+    "image"
+   ],
+   [
+    "mush-01",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "mush-img-02",
+    0,
+    "image"
+   ],
+   [
+    "mush-xf-02",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "mush-01",
+    0,
+    "image"
+   ],
+   [
+    "mush-02",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "mush-xf-02",
+    0,
+    "image"
+   ],
+   [
+    "mush-02",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "mush-img-03",
+    0,
+    "image"
+   ],
+   [
+    "mush-xf-03",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "mush-02",
+    0,
+    "image"
+   ],
+   [
+    "mush-03",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "mush-xf-03",
+    0,
+    "image"
+   ],
+   [
+    "mush-03",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "mush-img-04",
+    0,
+    "image"
+   ],
+   [
+    "mush-xf-04",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "mush-03",
+    0,
+    "image"
+   ],
+   [
+    "mush-04",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "mush-xf-04",
+    0,
+    "image"
+   ],
+   [
+    "mush-04",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "mush-img-05",
+    0,
+    "image"
+   ],
+   [
+    "mush-xf-05",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "mush-04",
+    0,
+    "image"
+   ],
+   [
+    "mush-05",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "mush-xf-05",
+    0,
+    "image"
+   ],
+   [
+    "mush-05",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "mush-img-06",
+    0,
+    "image"
+   ],
+   [
+    "mush-xf-06",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "mush-05",
+    0,
+    "image"
+   ],
+   [
+    "mush-06",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "mush-xf-06",
+    0,
+    "image"
+   ],
+   [
+    "mush-06",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "mush-img-07",
+    0,
+    "image"
+   ],
+   [
+    "mush-xf-07",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "mush-06",
+    0,
+    "image"
+   ],
+   [
+    "mush-07",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "mush-xf-07",
+    0,
+    "image"
+   ],
+   [
+    "mush-07",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "mush-img-08",
+    0,
+    "image"
+   ],
+   [
+    "mush-xf-08",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "mush-07",
+    0,
+    "image"
+   ],
+   [
+    "mush-08",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "mush-xf-08",
+    0,
+    "image"
+   ],
+   [
+    "mush-08",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "mush-img-09",
+    0,
+    "image"
+   ],
+   [
+    "mush-xf-09",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "mush-08",
+    0,
+    "image"
+   ],
+   [
+    "mush-09",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "mush-xf-09",
+    0,
+    "image"
+   ],
+   [
+    "mush-09",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "mush-img-10",
+    0,
+    "image"
+   ],
+   [
+    "mush-xf-10",
+    0,
+    "image"
+   ]
+  ],
+  [
+   [
+    "mush-09",
+    0,
+    "image"
+   ],
+   [
+    "b2",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "mush-xf-10",
+    0,
+    "image"
+   ],
+   [
+    "b2",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "ground-grey",
+    0,
+    "image"
+   ],
+   [
+    "b3-pic",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "lift",
+    0,
+    "image"
+   ],
+   [
+    "b3-pic",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "b3-pic",
+    0,
+    "image"
+   ],
+   [
+    "b3",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "b3-line",
+    0,
+    "image"
+   ],
+   [
+    "b3",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "ground-grey",
+    0,
+    "image"
+   ],
+   [
+    "b1f",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "b1",
+    0,
+    "image"
+   ],
+   [
+    "b1f",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "ground-grey",
+    0,
+    "image"
+   ],
+   [
+    "b2f",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "b2",
+    0,
+    "image"
+   ],
+   [
+    "b2f",
+    0,
+    "image2"
+   ]
+  ],
+  [
+   [
+    "ground-grey",
+    0,
+    "image"
+   ],
+   [
+    "b3f",
+    0,
+    "image1"
+   ]
+  ],
+  [
+   [
+    "b3",
+    0,
+    "image"
+   ],
+   [
+    "b3f",
+    0,
+    "image2"
+   ]
+  ]
+ ]
+}

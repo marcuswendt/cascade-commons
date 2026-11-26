@@ -1,0 +1,323 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL · Typography: Inflatables (invented Mare Street signs as printed inflatables)"
+  },
+  "nodes": [
+    {
+      "id": "puff-titan",
+      "module": "project.ntl-inflate",
+      "position": { "x": 40, "y": 440 },
+      "comment": "Real type, no sign borders: PUFF in Titan One, plain glossy balloon (Marcus, 16 Nov: short, big, bold + round, really feel like a balloon)",
+      "props": {
+        "text": "PUFF", "font": "titan", "slug": "puff-titan", "seed": 11, "rim": 0,
+        "width": 768, "height": 432, "margin": 0.35, "push": 1, "sway": 0, "walls": true,
+        "pressure": 1.3, "fillEnd": 0.95, "swell": 0.03, "vary": 1, "compete": 0.06, "jostle": 0.35,
+        "puff": 0.2, "bulge": 1.6, "gloss": 0.85, "crumple": 0.15, "palette": "#e8432e", "pattern": 0.42,
+        "res": 1000, "out": "renders/nike-ntl-inflate/type",
+        "ss": 2, "frame": { "value": 1, "expression": "$F" }
+      }
+    },
+    {
+      "id": "pop-chango",
+      "module": "project.ntl-inflate",
+      "position": { "x": 300, "y": 440 },
+      "comment": "Real type: POP in Chango, pink balloon",
+      "props": {
+        "text": "POP", "font": "chango", "slug": "pop-chango", "seed": 5, "rim": 0,
+        "width": 768, "height": 432, "margin": 0.35, "push": 1, "sway": 0, "walls": true,
+        "pressure": 1.3, "fillEnd": 0.95, "swell": 0.03, "vary": 1, "compete": 0.06, "jostle": 0.35,
+        "puff": 0.2, "bulge": 1.6, "gloss": 0.85, "crumple": 0.15, "palette": "#f4b6d2", "pattern": 0.42,
+        "res": 1000, "out": "renders/nike-ntl-inflate/type",
+        "ss": 2, "frame": { "value": 1, "expression": "$F" }
+      }
+    },
+    {
+      "id": "air-modak",
+      "module": "project.ntl-inflate",
+      "position": { "x": 560, "y": 440 },
+      "comment": "Real type: AIR in Modak (already balloon-shaped), yellow",
+      "props": {
+        "text": "AIR", "font": "modak", "slug": "air-modak", "seed": 8, "rim": 0,
+        "width": 768, "height": 432, "margin": 0.35, "push": 1, "sway": 0, "walls": true,
+        "pressure": 1.3, "fillEnd": 0.95, "swell": 0.03, "vary": 1, "compete": 0.06, "jostle": 0.35,
+        "puff": 0.2, "bulge": 1.6, "gloss": 0.85, "crumple": 0.15, "palette": "#ffc93c", "pattern": 0.42,
+        "res": 1000, "out": "renders/nike-ntl-inflate/type",
+        "ss": 2, "frame": { "value": 1, "expression": "$F" }
+      }
+    },
+    {
+      "id": "lib-bumi",
+      "module": "project.ntl-inflate",
+      "position": { "x": 40, "y": 840 },
+      "comment": "From the London graphics library (Marcus, 16 Nov: on black, short words, icons and logos that inflate well): BUMI throw-up skeleton, silver",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Pitches/P371 Nike EMEA NTL Screen Content/research/_attachments/inflatables/library/bumi.svg",
+        "slug": "lib-bumi", "seed": 11, "rim": 0,
+        "width": 768, "height": 432, "margin": 0.35, "push": 1, "sway": 0, "walls": true,
+        "pressure": 1.2, "fillEnd": 0.7, "swell": 0.03, "vary": 1, "compete": 0.06, "jostle": 0.35,
+        "puff": 0.2, "bulge": 1.6, "gloss": 0.85, "crumple": 0.15, "palette": "#cdd0d6", "pattern": 0.42,
+        "res": 1000, "out": "renders/nike-ntl-inflate/library",
+        "ss": 2, "frame": { "value": 1, "expression": "$F" }
+      }
+    },
+    {
+      "id": "lib-kove",
+      "module": "project.ntl-inflate",
+      "position": { "x": 300, "y": 840 },
+      "comment": "London graphics library: KOVE throw-up skeleton, the tag's yellow",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Pitches/P371 Nike EMEA NTL Screen Content/research/_attachments/inflatables/library/kove.svg",
+        "slug": "lib-kove", "seed": 5, "rim": 0,
+        "width": 768, "height": 432, "margin": 0.35, "push": 1, "sway": 0, "walls": true,
+        "pressure": 1.2, "fillEnd": 0.7, "swell": 0.03, "vary": 1, "compete": 0.06, "jostle": 0.35,
+        "puff": 0.2, "bulge": 1.6, "gloss": 0.85, "crumple": 0.15, "palette": "#f3c41a", "pattern": 0.42,
+        "res": 1000, "out": "renders/nike-ntl-inflate/library",
+        "ss": 2, "frame": { "value": 1, "expression": "$F" }
+      }
+    },
+    {
+      "id": "lib-pibo",
+      "module": "project.ntl-inflate",
+      "position": { "x": 560, "y": 840 },
+      "comment": "London graphics library: PIBO, the sticker's handwritten marker, red",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Pitches/P371 Nike EMEA NTL Screen Content/research/_attachments/inflatables/library/pibo.svg",
+        "slug": "lib-pibo", "seed": 8, "rim": 0,
+        "width": 768, "height": 432, "margin": 0.35, "push": 1, "sway": 0, "walls": true,
+        "pressure": 1.2, "fillEnd": 0.7, "swell": 0.03, "vary": 1, "compete": 0.06, "jostle": 0.35,
+        "puff": 0.2, "bulge": 1.6, "gloss": 0.85, "crumple": 0.15, "palette": "#d6201f", "pattern": 0.42,
+        "res": 1000, "out": "renders/nike-ntl-inflate/library",
+        "ss": 2, "frame": { "value": 1, "expression": "$F" }
+      }
+    },
+    {
+      "id": "lib-maltese-cross",
+      "module": "project.ntl-inflate",
+      "position": { "x": 820, "y": 840 },
+      "comment": "London graphics library: Hackney heraldry Maltese cross, four arms as four balloons, red",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Pitches/P371 Nike EMEA NTL Screen Content/research/_attachments/inflatables/library/maltese-cross.svg",
+        "slug": "lib-maltese-cross", "seed": 3, "rim": 0,
+        "width": 768, "height": 432, "margin": 0.35, "push": 1, "sway": 0, "walls": true,
+        "pressure": 1.2, "fillEnd": 0.7, "swell": 0.03, "vary": 1, "compete": 0.06, "jostle": 0.35,
+        "puff": 0.2, "bulge": 1.6, "gloss": 0.85, "crumple": 0.15, "palette": "#ff2a3a", "pattern": 0.42,
+        "res": 1000, "out": "renders/nike-ntl-inflate/library",
+        "ss": 2, "frame": { "value": 1, "expression": "$F" }
+      }
+    },
+    {
+      "id": "lib-parakeet",
+      "module": "project.ntl-inflate",
+      "position": { "x": 1080, "y": 840 },
+      "comment": "London graphics library: Mare Street ring-necked parakeet, one silhouette, green",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Pitches/P371 Nike EMEA NTL Screen Content/research/_attachments/inflatables/library/parakeet.svg",
+        "slug": "lib-parakeet", "seed": 7, "rim": 0,
+        "width": 768, "height": 432, "margin": 0.35, "push": 1, "sway": 0, "walls": true,
+        "pressure": 1.2, "fillEnd": 0.7, "swell": 0.03, "vary": 1, "compete": 0.06, "jostle": 0.35,
+        "puff": 0.2, "bulge": 1.6, "gloss": 0.85, "crumple": 0.15, "palette": "#5cf26e", "pattern": 0.42,
+        "res": 1000, "out": "renders/nike-ntl-inflate/library",
+        "ss": 2, "frame": { "value": 1, "expression": "$F" }
+      }
+    },
+    {
+      "id": "sukhawan-169",
+      "module": "project.ntl-inflate",
+      "position": {
+        "x": 40,
+        "y": 240
+      },
+      "comment": "SUKHAWAN alone, 16:9, starts small, the frame edges are solid walls: it swells and presses flat against them; camera still (Marcus, 16 Nov)",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Pitches/P371 Nike EMEA NTL Screen Content/research/_attachments/inflatables/signs/sukhawan.svg",
+        "slug": "sukhawan-169",
+        "seed": 11,
+        "width": 768,
+        "height": 432,
+        "margin": 0.5,
+        "push": 1,
+        "sway": 0,
+        "walls": true,
+        "pressure": 1.5,
+        "fillEnd": 1.04,
+        "swell": 0.03,
+        "vary": 1,
+        "compete": 0.06,
+        "jostle": 0.35,
+        "res": 1400,
+        "out": "renders/nike-ntl-inflate/169",
+        "ss": 2,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "cinema",
+      "module": "project.ntl-inflate",
+      "position": {
+        "x": 40,
+        "y": 40
+      },
+      "comment": "CINEMA: flat, pops, holds, stretches and swells until the letters fill the frame (after Marcus's fillframe clip, 16 Nov)",
+      "props": {
+        "ss": 2,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "sukhawan",
+      "module": "project.ntl-inflate",
+      "position": {
+        "x": 300,
+        "y": 40
+      },
+      "comment": "SUKHAWAN (the gold Thai restaurant fascia, invented name)",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Pitches/P371 Nike EMEA NTL Screen Content/research/_attachments/inflatables/signs/sukhawan.svg",
+        "slug": "sukhawan",
+        "seed": 11,
+        "ss": 2,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "peony-club",
+      "module": "project.ntl-inflate",
+      "position": {
+        "x": 560,
+        "y": 40
+      },
+      "comment": "Peony Club (script, invented name)",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Pitches/P371 Nike EMEA NTL Screen Content/research/_attachments/inflatables/signs/peony-club.svg",
+        "slug": "peony-club",
+        "seed": 5,
+        "ss": 2,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "aza-supermarket",
+      "module": "project.ntl-inflate",
+      "position": {
+        "x": 820,
+        "y": 40
+      },
+      "comment": "AZA Supermarket (invented name)",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Pitches/P371 Nike EMEA NTL Screen Content/research/_attachments/inflatables/signs/aza-supermarket.svg",
+        "slug": "aza-supermarket",
+        "seed": 8,
+        "ss": 2,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "gpu-pack",
+      "module": "project.ntl-inflate-gpu-pack",
+      "position": [300, 440],
+      "source": "project",
+      "comment": "Builds nodes/ntl-inflate-gpu/assets.js (sign masks + HDRI) and the inflatables-editor artifact; cook after editing engine.js or editor.html"
+    },
+    {
+      "id": "sukhawan-169-gpu",
+      "module": "project.ntl-inflate-gpu",
+      "position": [40, 440],
+      "source": "project",
+      "comment": "Real-time GPU port of sukhawan-169 (WebGL2: renders in Studio and the inflatables-editor artifact, not headless)",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Pitches/P371 Nike EMEA NTL Screen Content/research/_attachments/inflatables/signs/sukhawan.svg",
+        "slug": "sukhawan-169-gpu",
+        "seed": 11,
+        "width": 768,
+        "height": 432,
+        "margin": 0.5,
+        "push": 1,
+        "sway": 0,
+        "walls": true,
+        "pressure": 1.5,
+        "fillEnd": 1.04,
+        "swell": 0.03,
+        "vary": 1,
+        "compete": 0.06,
+        "jostle": 0.35,
+        "ss": 2,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "sukhawan-169-pt",
+      "module": "project.ntl-inflate-pt",
+      "position": [40, 640],
+      "source": "project",
+      "comment": "sukhawan-169 path traced (WebGPU, headless): open box on a studio sweep, softboxes, clear-coat vinyl, depth of field",
+      "props": {
+        "src": "/Users/marcus/Documents/Substrate/Work/Pitches/P371 Nike EMEA NTL Screen Content/research/_attachments/inflatables/signs/sukhawan.svg",
+        "slug": "sukhawan-169-pt", "seed": 11, "width": 768, "height": 432, "margin": 0.5, "push": 1, "walls": true,
+        "pressure": 1.5, "fillEnd": 1.04, "swell": 0.03, "vary": 1, "compete": 0.06, "jostle": 0.35, "res": 1400,
+        "look": "sweep", "spp": 256, "out": "renders/nike-ntl-inflate/pt",
+        "frame": { "value": 1, "expression": "$F" }
+      }
+    },
+    {
+      "id": "puff-titan-pt",
+      "module": "project.ntl-inflate-pt",
+      "position": [300, 640],
+      "source": "project",
+      "comment": "PUFF in Titan One path traced: glossy balloon in an open box on a studio sweep (real type, after Marcus 16 Nov)",
+      "props": {
+        "text": "PUFF", "font": "titan", "slug": "puff-titan-pt", "seed": 11, "width": 768, "height": 432,
+        "margin": 0.35, "push": 1, "walls": true, "pressure": 1.3, "fillEnd": 0.95, "swell": 0.03, "vary": 1,
+        "compete": 0.06, "jostle": 0.35, "puff": 0.2, "bulge": 1.6, "crumple": 0.15, "palette": "#e8432e",
+        "gloss": 0.85, "res": 1000, "rim": 0, "look": "sweep", "spp": 4096, "out": "renders/nike-ntl-inflate/pt",
+        "frame": { "value": 1, "expression": "$F" }
+      }
+    },
+    {
+      "id": "puff-titan-pt-dark",
+      "module": "project.ntl-inflate-pt",
+      "position": [560, 640],
+      "source": "project",
+      "comment": "PUFF path traced, dark studio: black set, two rim strip softboxes, a weak top key",
+      "props": {
+        "text": "PUFF", "font": "titan", "slug": "puff-titan-pt-dark", "seed": 11, "width": 768, "height": 432,
+        "margin": 0.35, "push": 1, "walls": true, "pressure": 1.3, "fillEnd": 0.95, "swell": 0.03, "vary": 1,
+        "compete": 0.06, "jostle": 0.35, "puff": 0.2, "bulge": 1.6, "crumple": 0.15, "palette": "#e8432e",
+        "gloss": 0.85, "res": 1000, "rim": 0, "look": "dark", "spp": 4096, "out": "renders/nike-ntl-inflate/pt",
+        "frame": { "value": 1, "expression": "$F" }
+      }
+    },
+    {
+      "id": "puff-titan-pt-colour",
+      "module": "project.ntl-inflate-pt",
+      "position": [820, 640],
+      "source": "project",
+      "comment": "PUFF path traced, coloured set: a pink set from the palette, yellow balloon letters",
+      "props": {
+        "text": "PUFF", "font": "titan", "slug": "puff-titan-pt-colour", "seed": 11, "width": 768, "height": 432,
+        "margin": 0.35, "push": 1, "walls": true, "pressure": 1.3, "fillEnd": 0.95, "swell": 0.03, "vary": 1,
+        "compete": 0.06, "jostle": 0.35, "puff": 0.2, "bulge": 1.6, "crumple": 0.15, "palette": "#ffc93c",
+        "gloss": 0.85, "res": 1000, "rim": 0, "look": "colour", "spp": 4096, "out": "renders/nike-ntl-inflate/pt",
+        "frame": { "value": 1, "expression": "$F" }
+      }
+    }
+  ]
+}

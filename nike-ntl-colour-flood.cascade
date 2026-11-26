@@ -1,0 +1,36 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL · colour flooding (GPU shader sketches)"
+  },
+  "nodes": [
+    {
+      "id": "contour",
+      "module": "project.ntl-colour-flood",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "Look A, after marioecg: tiled superellipse contour with a prism-split rim. 720x720 final; 360 = 50% preview",
+      "props": {
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    },
+    {
+      "id": "capsule",
+      "module": "project.ntl-colour-flood",
+      "position": [340, 40],
+      "source": "project",
+      "comment": "Look B, after teknosis: nested stadia, gradient-mapped, eight palettes per loop. 720x1280 final; 360x640 = 50% preview",
+      "props": {
+        "look": "capsule",
+        "height": 640,
+        "frame": {
+          "value": 1,
+          "expression": "$F"
+        }
+      }
+    }
+  ]
+}

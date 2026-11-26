@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="740" height="400" viewBox="0 0 740 400">
+  <!-- Chrome throw-up "BUMI" (invented). Drawn skeleton letters, no font. Silver two-tone fill, black outline, teal outer outline with drips. Flat paint, no glow. -->
+  <defs>
+    <g id="w" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path transform="rotate(-4 30 50)" d="M0,0 L0,100 M0,0 L35,0 C62,0 62,48 35,48 L0,48 M35,48 C68,48 68,100 35,100 L0,100"/>
+      <path transform="translate(98,6)" d="M0,0 L0,64 C0,108 64,108 64,64 L64,0"/>
+      <path transform="translate(198,-4)" d="M0,100 L0,0 L40,62 L80,0 L80,100"/>
+      <path transform="translate(336,2) rotate(6 0 50)" d="M0,0 L0,100"/>
+    </g>
+    <clipPath id="lower"><path d="M-80,60 C20,52 100,70 180,58 C250,48 300,64 420,56 L420,220 L-80,220 Z"/></clipPath>
+  </defs>
+  <g transform="translate(96,93) scale(1.7)">
+    <g stroke="#0fa39a" stroke-width="7" stroke-linecap="round" fill="#0fa39a">
+      <path d="M14,128 L14,150"/><circle cx="14" cy="152" r="4.6"/>
+      <path d="M134,130 L134,166"/><circle cx="134" cy="168" r="4.6"/>
+      <path d="M150,128 L150,140"/><circle cx="150" cy="142" r="4"/>
+      <path d="M282,124 L282,146"/><circle cx="282" cy="148" r="4.6"/>
+      <path d="M338,130 L338,156"/><circle cx="338" cy="158" r="4.2"/>
+    </g>
+    <use xlink:href="#w" stroke="#0fa39a" stroke-width="70"/>
+    <use xlink:href="#w" stroke="#0b0b0b" stroke-width="52"/>
+    <use xlink:href="#w" stroke="#cdd0d6" stroke-width="36"/>
+    <g clip-path="url(#lower)"><use xlink:href="#w" stroke="#8f949c" stroke-width="36"/></g>
+    <g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+      <path transform="rotate(-4 30 50)" d="M-4,8 L-4,32"/>
+      <path transform="translate(98,6)" d="M-4,6 L-4,26"/>
+      <path transform="translate(198,-4)" d="M-4,8 L-4,30"/>
+      <path transform="translate(336,2) rotate(6 0 50)" d="M-4,6 L-4,24"/>
+    </g>
+    <path d="M258,-34 l3,10 l10,3 l-10,3 l-3,10 l-3,-10 l-10,-3 l10,-3 Z" fill="#ffffff"/>
+  </g>
+</svg>

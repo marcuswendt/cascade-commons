@@ -1,0 +1,60 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Nike NTL · Typography: Stretch the city (GPU)"
+  },
+  "nodes": [
+    {
+      "id": "library_own",
+      "module": "project.ntl-type-stretch",
+      "position": [40, 40],
+      "source": "project",
+      "comment": "Key look (v3): the whole Mare Street graphics library in its own colours, sliced and stretched slice by slice (rolling shutter) on sprint bursts; each slice swaps to new content at its stretch peak, four contents per row per 16 s loop",
+      "props": { "mode": "library", "library": "/Users/marcus/.field-io/cairn/agents/C-TYPOGRAPHY-STRETCH-THE-CITY/work/p371/graphics", "rhythm": "sprint", "palette": 2, "variety": 4, "frame": { "value": 1, "expression": "$F" } }
+    },
+    {
+      "id": "library_mono",
+      "module": "project.ntl-type-stretch",
+      "position": [300, 40],
+      "source": "project",
+      "comment": "The library in white on black, tone kept from each graphic, after DIA's Statement House",
+      "props": { "mode": "library", "library": "/Users/marcus/.field-io/cairn/agents/C-TYPOGRAPHY-STRETCH-THE-CITY/work/p371/graphics", "rhythm": "sprint", "palette": 0, "variety": 4, "frame": { "value": 1, "expression": "$F" } }
+    },
+    {
+      "id": "mix_tube",
+      "module": "project.ntl-type-stretch",
+      "position": [560, 40],
+      "source": "project",
+      "comment": "Library rows and placeholder words alternating, Tube colours: each stretched slice blends in OKLab to the next row's colour, hard edges between rows",
+      "props": { "mode": "mix", "library": "/Users/marcus/.field-io/cairn/agents/C-TYPOGRAPHY-STRETCH-THE-CITY/work/p371/graphics", "rhythm": "sprint", "palette": 3, "seed": 22, "frame": { "value": 1, "expression": "$F" } }
+    },
+    {
+      "id": "signs_only",
+      "module": "project.ntl-type-stretch",
+      "position": [820, 40],
+      "source": "project",
+      "comment": "Sign lettering only (lines cut from each sign), own colours, intervals",
+      "props": { "mode": "signs", "library": "/Users/marcus/.field-io/cairn/agents/C-TYPOGRAPHY-STRETCH-THE-CITY/work/p371/graphics", "rhythm": "intervals", "palette": 2, "seed": 15, "frame": { "value": 1, "expression": "$F" } }
+    },
+    {
+      "id": "sheet",
+      "module": "cascade.image.ContactSheet",
+      "position": [40, 230],
+      "source": "stdlib",
+      "props": {
+        "columns": 2,
+        "gap": 8,
+        "background": [0.08, 0.08, 0.09, 1],
+        "labels": "Library own colours sprint\nLibrary mono sprint\nMix Tube sprint\nSigns only intervals",
+        "labelColor": [0.9, 0.9, 0.9, 1],
+        "filename": "ntl-type-stretch-sheet.png"
+      }
+    }
+  ],
+  "connections": [
+    [["library_own", 0, "image"], ["sheet", 0, "images"]],
+    [["library_mono", 0, "image"], ["sheet", 0, "images"]],
+    [["mix_tube", 0, "image"], ["sheet", 0, "images"]],
+    [["signs_only", 0, "image"], ["sheet", 0, "images"]]
+  ]
+}
