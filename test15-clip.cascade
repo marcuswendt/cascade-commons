@@ -13,7 +13,7 @@
       ],
       "source": "project",
       "props": {
-        "enabled": true,
+        "enabled": false,
         "endpoint": "fal-ai/veo3.1/image-to-video",
         "imagePath": "assets/test15/p47.png",
         "prompt": "Locked-off camera, no camera move, no zoom, keep the composition and the orange and blue colours of the input exactly. Time-lapse of the dawn sky: the clouds drift slowly and visibly across the sky and over the ridges, forming and dissolving, the glow behind them shifts gently. Fixed tripod shot, painterly, calm, no new objects, no people, no birds, no text.",
@@ -23,6 +23,28 @@
         "aspectRatio": "9:16",
         "duration": "8s",
         "resolution": "720p",
+        "params": "{\"generate_audio\": false}"
+      }
+    },
+    {
+      "id": "veo-r2",
+      "module": "project.fal-video",
+      "position": [
+        40,
+        260
+      ],
+      "source": "project",
+      "props": {
+        "enabled": true,
+        "endpoint": "fal-ai/veo3.1/image-to-video",
+        "imagePath": "assets/test15/p47-panel-916.png",
+        "prompt": "Completely locked-off static camera, no camera move, no zoom, no pan, no parallax. The image is a soft painterly dawn sky panel in orange, yellow, pink and blue with a low misty horizon. Keep it exactly this picture, same composition, same horizon position, same colours, same soft painterly look, from the first frame to the last. The only motion: the soft cloud and mist bands in the sky drift very slowly sideways, a pure slow cloud drift, gently forming and dissolving. Nothing else changes. No new objects, no landscape change, no people, no birds, no text, no cuts, no morphing.",
+        "negativePrompt": "camera movement, zoom, pan, tilt, parallax, new objects, mountains, trees, buildings, people, birds, text, cuts, morphing, scene change, brightness change",
+        "out": "renders/test15/veo-p47-panel-r2.mp4",
+        "by": "test15-lane-A-r2",
+        "aspectRatio": "9:16",
+        "duration": "8s",
+        "resolution": "1080p",
         "params": "{\"generate_audio\": false}"
       }
     }
