@@ -15,8 +15,6 @@ export const ALLOW_GOLDEN: string[] = [
   'image-compare',
   'image-export-tiff',
   'image-film-grain',
-  'image-superres',
-  'image-upscale-topaz',
   'nano-banana',
   'nc-block',
   'nc-block-hero',
