@@ -1,0 +1,420 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "p47 refine B"
+  },
+  "nodes": [
+    {
+      "id": "plate",
+      "module": "cascade.image.Image",
+      "position": [
+        40,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "inputs/p47/plate.png"
+      }
+    },
+    {
+      "id": "original",
+      "module": "cascade.image.Image",
+      "position": [
+        300,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "file": "inputs/p47/original.png"
+      }
+    },
+    {
+      "id": "forest-crop",
+      "module": "cascade.image.Crop",
+      "position": [
+        300,
+        230
+      ],
+      "source": "stdlib",
+      "props": {
+        "rect": [
+          150,
+          780,
+          1100,
+          414
+        ],
+        "mode": "cover",
+        "size": [
+          2115,
+          3024
+        ],
+        "focus": [
+          0.4,
+          1
+        ]
+      }
+    },
+    {
+      "id": "forest-fit",
+      "module": "cascade.image.Resize",
+      "position": [
+        300,
+        420
+      ],
+      "source": "stdlib",
+      "props": {
+        "mode": "fixed",
+        "width": 1119,
+        "height": 420
+      }
+    },
+    {
+      "id": "forest-mask",
+      "module": "cascade.image.Ramp",
+      "position": [
+        -220,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "type": "vertical",
+        "resolution": [
+          1119,
+          420
+        ],
+        "points": [
+          {
+            "position": 0,
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "interpolation": "smooth"
+          },
+          {
+            "position": 0.55,
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "interpolation": "smooth"
+          },
+          {
+            "position": 1,
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "interpolation": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "plate-forest",
+      "module": "cascade.image.Composite",
+      "position": [
+        40,
+        230
+      ],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal"
+      }
+    },
+    {
+      "id": "canvas",
+      "module": "cascade.image.Color",
+      "position": [
+        560,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "color": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "resolution": [
+          1119,
+          1600
+        ]
+      }
+    },
+    {
+      "id": "forest-layer",
+      "module": "cascade.image.Composite",
+      "position": [
+        560,
+        230
+      ],
+      "source": "stdlib",
+      "props": {
+        "blendMode": "normal"
+      }
+    },
+    {
+      "id": "mask-full",
+      "module": "cascade.image.Ramp",
+      "position": [
+        -480,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "type": "vertical",
+        "resolution": [
+          2115,
+          3024
+        ],
+        "points": [
+          {
+            "position": 0,
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "interpolation": "linear"
+          },
+          {
+            "position": 0.72,
+            "color": {
+              "r": 0,
+              "g": 0,
+              "b": 0
+            },
+            "interpolation": "smooth"
+          },
+          {
+            "position": 0.86,
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "interpolation": "smooth"
+          },
+          {
+            "position": 1,
+            "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+            },
+            "interpolation": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "upres",
+      "module": "project.upres-topaz",
+      "position": [
+        40,
+        420
+      ],
+      "source": "project",
+      "comment": "A0 at 300 ppi, 4.7x. Topaz is off until approved. masterWidth is A0 at 300 dpi: the one paid master; export-a0.dpi only picks the tier (72, 150, 300) and costs no new call.",
+      "props": {
+        "masterWidth": 9933,
+        "height": {
+          "value": 3024,
+          "expression": "round(1189 / 25.4 * ch(\"export-a0/dpi\"))"
+        },
+        "width": {
+          "value": 2115,
+          "expression": "round(841 / 25.4 * ch(\"export-a0/dpi\"))"
+        }
+      }
+    },
+    {
+      "id": "grain",
+      "module": "project.image-film-grain",
+      "position": [
+        40,
+        610
+      ],
+      "source": "project",
+      "props": {
+        "amount": 0.02,
+        "size": {
+          "value": 1.6,
+          "expression": "1.6 * (841 / 25.4 * ch(\"export-a0/dpi\")) / 2115"
+        },
+        "chroma": 0.15,
+        "seed": 47
+      }
+    },
+    {
+      "id": "export-a0",
+      "module": "project.image-export-tiff",
+      "position": [
+        40,
+        800
+      ],
+      "source": "project",
+      "props": {
+        "out": "renders/lib-one-image/p47-preview72.tif",
+        "background": "000000",
+        "dpi": 72
+      }
+    }
+  ],
+  "connections": [
+    [
+      [
+        "original",
+        0,
+        "image"
+      ],
+      [
+        "forest-crop",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "forest-crop",
+        0,
+        "image"
+      ],
+      [
+        "forest-fit",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "plate",
+        0,
+        "image"
+      ],
+      [
+        "plate-forest",
+        0,
+        "image1"
+      ]
+    ],
+    [
+      [
+        "forest-crop",
+        0,
+        "image"
+      ],
+      [
+        "plate-forest",
+        1,
+        "image2"
+      ]
+    ],
+    [
+      [
+        "mask-full",
+        0,
+        "image"
+      ],
+      [
+        "plate-forest",
+        2,
+        "mask"
+      ]
+    ],
+    [
+      [
+        "plate",
+        0,
+        "image"
+      ],
+      [
+        "forest-layer",
+        0,
+        "image1"
+      ]
+    ],
+    [
+      [
+        "forest-crop",
+        0,
+        "image"
+      ],
+      [
+        "forest-layer",
+        1,
+        "image2"
+      ]
+    ],
+    [
+      [
+        "plate-forest",
+        0,
+        "image"
+      ],
+      [
+        "upres",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "upres",
+        0,
+        "image"
+      ],
+      [
+        "grain",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "grain",
+        0,
+        "image"
+      ],
+      [
+        "export-a0",
+        0,
+        "image"
+      ]
+    ]
+  ],
+  "editor": {
+    "id": "p47-proof-preview",
+    "parameters": [
+      {
+        "id": "dpi",
+        "node": "export-a0",
+        "prop": "dpi",
+        "label": "Print tier (dpi)"
+      },
+      {
+        "id": "amount",
+        "node": "grain",
+        "prop": "amount",
+        "label": "Grain strength"
+      },
+      {
+        "id": "chroma",
+        "node": "grain",
+        "prop": "chroma",
+        "label": "Grain colour share"
+      },
+      {
+        "id": "seed",
+        "node": "grain",
+        "prop": "seed",
+        "label": "Grain seed"
+      }
+    ]
+  }
+}
