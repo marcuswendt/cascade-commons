@@ -1,0 +1,18 @@
+{
+  "version": "0.2",
+  "nodes": [
+    {
+      "id": "frames",
+      "module": "cascade.video.Frames",
+      "props": { "file": "../../commons/renders/vikos-veo/veo31-gentle.mp4", "count": 6 }
+    },
+    {
+      "id": "sheet",
+      "module": "cascade.image.ContactSheet",
+      "props": { "columns": 3, "cellWidth": 480, "gap": 12, "labelSize": 18, "filename": "frames-sheet.png" }
+    }
+  ],
+  "connections": [
+    [["frames", 0, "list"], ["sheet", 0, "list"]]
+  ]
+}

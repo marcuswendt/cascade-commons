@@ -1,0 +1,7 @@
+{
+  "name": "frames-proof",
+  "libraries": ["video"],
+  "commands": { "ffmpeg": "ffmpeg", "ffprobe": "ffprobe" },
+  "reads": ["../../commons/renders/vikos-veo"],
+  "writes": ["out"]
+}
