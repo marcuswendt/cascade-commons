@@ -7,7 +7,10 @@
     {
       "id": "src",
       "module": "cascade.image.Image",
-      "position": [40, 40],
+      "position": [
+        40,
+        40
+      ],
       "source": "stdlib",
       "props": {
         "file": "renders/nike-ntl-facade/stone.png"
@@ -16,13 +19,19 @@
     {
       "id": "grain",
       "module": "project.image-film-grain",
-      "position": [40, 230],
+      "position": [
+        40,
+        230
+      ],
       "source": "project"
     },
     {
       "id": "tiff",
       "module": "project.image-export-tiff",
-      "position": [40, 420],
+      "position": [
+        40,
+        420
+      ],
       "source": "project",
       "props": {
         "out": "renders/print-finish-test/test16.tif",
@@ -32,17 +41,31 @@
     {
       "id": "alpha-src",
       "module": "cascade.image.Color",
-      "position": [300, 40],
+      "position": [
+        300,
+        40
+      ],
       "source": "stdlib",
       "props": {
-        "color": [1, 0, 0, 0.5],
-        "resolution": [64, 64]
+        "color": [
+          1,
+          0,
+          0,
+          0.5
+        ],
+        "resolution": [
+          64,
+          64
+        ]
       }
     },
     {
       "id": "tiff8",
       "module": "project.image-export-tiff",
-      "position": [300, 230],
+      "position": [
+        300,
+        230
+      ],
       "source": "project",
       "props": {
         "out": "renders/print-finish-test/test8-alpha.tif"
@@ -50,18 +73,66 @@
     },
     {
       "id": "topaz",
-      "module": "project.image-upscale-topaz",
-      "position": [-220, 230],
+      "module": "project.upres",
+      "position": [
+        -220,
+        230
+      ],
       "source": "project",
       "props": {
-        "width": 4096
+        "width": 4096,
+        "engine": "topaz"
       }
     }
   ],
   "connections": [
-     [["src", 0, "image"], ["grain", 0, "image"]],
-     [["grain", 0, "image"], ["tiff", 0, "image"]],
-     [["alpha-src", 0, "image"], ["tiff8", 0, "image"]],
-     [["src", 0, "image"], ["topaz", 0, "image"]]
+    [
+      [
+        "src",
+        0,
+        "image"
+      ],
+      [
+        "grain",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "grain",
+        0,
+        "image"
+      ],
+      [
+        "tiff",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "alpha-src",
+        0,
+        "image"
+      ],
+      [
+        "tiff8",
+        0,
+        "image"
+      ]
+    ],
+    [
+      [
+        "src",
+        0,
+        "image"
+      ],
+      [
+        "topaz",
+        0,
+        "image"
+      ]
+    ]
   ]
 }

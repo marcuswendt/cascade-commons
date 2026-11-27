@@ -34,7 +34,7 @@
     },
     {
       "id": "photo-superres",
-      "module": "project.image-superres",
+      "module": "project.upres",
       "position": [
         300,
         200
@@ -45,12 +45,13 @@
         "approve": "",
         "width": 7087,
         "height": 5315,
-        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache"
+        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache",
+        "enabled": true
       }
     },
     {
       "id": "amplified-superres",
-      "module": "project.image-superres",
+      "module": "project.upres",
       "position": [
         300,
         420
@@ -61,7 +62,8 @@
         "approve": "",
         "width": 7087,
         "height": 5315,
-        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache"
+        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache",
+        "enabled": true
       }
     },
     {
@@ -81,7 +83,7 @@
     },
     {
       "id": "volume-superres",
-      "module": "project.image-superres",
+      "module": "project.upres",
       "position": [
         560,
         40
@@ -92,7 +94,8 @@
         "approve": "",
         "width": 7087,
         "height": 5315,
-        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache"
+        "cacheDir": "../../Substrate/Work/Projects/Observatory/_attachments/human-first-print/kitchen-print/cache",
+        "enabled": true
       }
     },
     {

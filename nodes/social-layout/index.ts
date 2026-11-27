@@ -50,6 +50,7 @@ export const definition = {
     credit: { type: 'string', default: 'New Conditions · Volume 01 · by FIELD.IO', label: 'Small credit', description: 'Small credit line; empty for none.' },
     masthead: { type: 'string', control: 'select', options: ['wordmark', 'none'], default: 'wordmark', label: 'Masthead', description: 'wordmark draws the New Conditions wordmark from the Wordmark file; none leaves it out.' },
     headlineSize: { type: 'float', default: 0, label: 'Headline size (px; 0 = layout default)', description: 'Headline font size in pixels; 0 uses the layout default.' },
+    headlineStroke: { type: 'float', default: 0, label: 'Headline stroke (px added to the stems; centre layout)', description: 'Extra stroke weight in pixels drawn round the headline glyphs in the same ink, so the stems grow by this many pixels; 0 = the font\'s own Medium. Centre layout only.' },
     treatment: { type: 'string', control: 'select', options: ['solid', 'scanline'], default: 'solid', label: 'Headline treatment', description: 'solid ink, or scanline (the site\'s horizontal line mask through the headline).' },
     scanline: { type: 'float', default: 5, label: 'Scanline period (px)', description: 'Scanline repeat in pixels when the treatment is scanline.' },
     creditFace: { type: 'string', control: 'select', options: ['hand', 'plain'], default: 'plain', label: 'Credit face', description: 'hand sets the credit in the hand font (Reenie Beanie); plain in the display face.' },
@@ -147,6 +148,11 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
       try { hg.letterSpacing = `${(-0.025 * size).toFixed(2)}px`; } catch { /* */ }
       const y0 = (H - ((hl.length - 1) * lh + capH)) / 2 + capH;
       hl.forEach((t, i) => hg.fillText(t, W / 2, y0 + i * lh));
+      if (P.headlineStroke > 0) {
+        // v32 (Marcus, 26 Nov: bolder, close to the masthead): the same ink stroked round the glyphs
+        hg.strokeStyle = ink; hg.lineWidth = P.headlineStroke; hg.lineJoin = 'round'; hg.miterLimit = 2;
+        hl.forEach((t, i) => hg.strokeText(t, W / 2, y0 + i * lh));
+      }
     } else if (P.masthead === 'wordmark' && wordmark) {
       const wm = wordmark as { width: number; height: number };
       const w = W - 2 * m, h = (w * wm.height) / wm.width;
