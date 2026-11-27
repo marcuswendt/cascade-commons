@@ -1,0 +1,27 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Still sheet on core ContactSheet"
+  },
+  "nodes": [
+    {
+      "id": "sheet",
+      "module": "cascade.image.ContactSheet",
+      "position": [40, 40],
+      "source": "stdlib",
+      "props": {
+        "columns": 3,
+        "cellWidth": 420,
+        "aspect": 0.8,
+        "fit": "cover",
+        "gap": 8,
+        "margin": 8,
+        "base": "renders/library-d/in",
+        "filename": "d2-sheet.png",
+        "quality": 80,
+        "items": "p00 f1|p00.0001.png\np00 f6|p00.0006.png\np06 f1|p06.0001.png\np06 f6|p06.0006.png\np12 f1|p12.0001.png\np12 f6|p12.0006.png\np18 f1|p18.0001.png\np18 f6|p18.0006.png\np20 f1|p20.0001.png\np99 missing|p99.0001.png"
+      }
+    }
+  ],
+  "connections": []
+}
