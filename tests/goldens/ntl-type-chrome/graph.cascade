@@ -1,0 +1,8 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden ntl-type-chrome" },
+  "nodes": [
+    { "id": "node", "module": "project.ntl-type-chrome", "position": [300, 40], "source": "project", "props": { "width": 144, "height": 256 } }
+  ],
+  "connections": []
+}
