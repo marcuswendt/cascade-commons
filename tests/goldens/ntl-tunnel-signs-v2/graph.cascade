@@ -1,0 +1,19 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden ntl-tunnel-signs-v2" },
+  "nodes": [
+    { "id": "route", "module": "project.ntl-sign-route", "position": [40, 40], "source": "project", "props": { "lanes": "fixtures/lanes", "order": "a", "signs": "fixtures/signs", "exclude": "" } },
+    { "id": "grade", "module": "project.ntl-sign-grade", "position": [300, 40], "source": "project", "props": { "width": 160 } },
+    { "id": "looks", "module": "project.ntl-sign-looks", "position": [560, 40], "source": "project", "props": { "width": 160 } },
+    { "id": "layout", "module": "project.ntl-tunnel-layout-v2", "position": [820, 40], "source": "project", "props": {} },
+    { "id": "ride", "module": "project.ntl-ride-score", "position": [40, 240], "source": "project", "props": { "width": 320, "height": 180, "frame": 100 } },
+    { "id": "node", "module": "project.ntl-tunnel-signs-v2", "position": [1080, 40], "source": "project", "props": {} }
+  ],
+  "connections": [
+    [["route", 0, "route"], ["grade", 0, "route"]],
+    [["grade", 0, "route"], ["looks", 0, "route"]],
+    [["looks", 0, "route"], ["layout", 0, "route"]],
+    [["layout", 0, "signs"], ["node", 0, "signs"]],
+    [["ride", 0, "ride"], ["node", 0, "ride"]]
+  ]
+}

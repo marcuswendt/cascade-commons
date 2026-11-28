@@ -1,0 +1,13 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden image-compare" },
+  "nodes": [
+    { "id": "ref", "module": "project.still-load", "position": [40, 40], "source": "project", "props": { "src": "fixtures/photo.png" } },
+    { "id": "test", "module": "project.still-load", "position": [40, 200], "source": "project", "props": { "src": "fixtures/depth.png" } },
+    { "id": "node", "module": "project.image-compare", "position": [300, 100], "source": "project", "props": { "grain": false, "out": "renders/compare/heat.png" } }
+  ],
+  "connections": [
+    [["ref", 0, "image"], ["node", 0, "reference"]],
+    [["test", 0, "image"], ["node", 0, "test"]]
+  ]
+}

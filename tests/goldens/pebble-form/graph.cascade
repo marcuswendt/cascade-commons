@@ -1,0 +1,8 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden pebble-form" },
+  "nodes": [
+    { "id": "node", "module": "project.pebble-form", "position": [300, 100], "source": "project", "props": { "seed": 1, "size": 256 } }
+  ],
+  "connections": []
+}

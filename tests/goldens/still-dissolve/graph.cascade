@@ -1,0 +1,15 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden still-dissolve" },
+  "nodes": [
+    { "id": "photo", "module": "project.still-load", "position": [40, 40], "source": "project", "props": { "src": "fixtures/photo.png" } },
+    { "id": "amp", "module": "project.still-load", "position": [40, 200], "source": "project", "props": { "src": "fixtures/depth.png" } },
+    { "id": "vol", "module": "project.still-load", "position": [40, 360], "source": "project", "props": { "src": "fixtures/photo.png" } },
+    { "id": "node", "module": "project.still-dissolve", "position": [300, 100], "source": "project", "props": { "depth": "fixtures/depth.npy", "sky": "fixtures/depth.png","box": "0,0,160,120", "seed": 5 } }
+  ],
+  "connections": [
+    [["photo", 0, "image"], ["node", 0, "photo"]],
+    [["amp", 0, "image"], ["node", 0, "amplified"]],
+    [["vol", 0, "image"], ["node", 0, "volume"]]
+  ]
+}

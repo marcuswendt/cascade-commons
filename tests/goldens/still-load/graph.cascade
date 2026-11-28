@@ -1,0 +1,8 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden still-load" },
+  "nodes": [
+    { "id": "node", "module": "project.still-load", "position": [300, 40], "source": "project", "props": { "src": "fixtures/photo.png" } }
+  ],
+  "connections": []
+}

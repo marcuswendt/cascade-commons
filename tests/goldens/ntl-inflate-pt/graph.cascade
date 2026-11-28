@@ -1,0 +1,8 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden ntl-inflate-pt" },
+  "nodes": [
+    { "id": "node", "module": "project.ntl-inflate-pt", "position": [300, 40], "source": "project", "props": { "text": "HI", "width": 96, "height": 54, "res": 128, "spp": 4, "out": "renders/pt" } }
+  ],
+  "connections": []
+}

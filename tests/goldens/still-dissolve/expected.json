@@ -1,0 +1,10 @@
+{
+  "images": {
+    "photo.png": "b2daf42994966f7b7601fe66cfa28ebb539283bc3c9e91427f5299b9c8ba1f40",
+    "amp.png": "7e24267200ca7d0afedc822ea8fa2315d4fc4d97085ad37d68a7e259e0a5de04",
+    "vol.png": "b2daf42994966f7b7601fe66cfa28ebb539283bc3c9e91427f5299b9c8ba1f40",
+    "node.preview.png": "14b6361ae5a13a569f19431f1f07c9c701d79171b3de2fe6ca8eacba5a787d4f",
+    "node.bandPreview.png": "3a26ddd44cc679a900dee8599d0a89b1ac3b53d0d5129921027e9c477c0538c1",
+    "node.nearPreview.png": "1f72fd024297ab0707c0ba6137f8f1741e2591756e6810a94b48c1a8329437cb"
+  }
+}

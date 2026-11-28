@@ -1,0 +1,11 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden image-film-grain" },
+  "nodes": [
+    { "id": "src", "module": "cascade.image.Checkers", "position": [40, 40], "source": "stdlib", "props": { "resolution": [256, 320], "size": 32 } },
+    { "id": "node", "module": "project.image-film-grain", "position": [300, 40], "source": "project", "props": { "amount": 0.05, "seed": 1 } }
+  ],
+  "connections": [
+    [["src", 0, "image"], ["node", 0, "image"]]
+  ]
+}

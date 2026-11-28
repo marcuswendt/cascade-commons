@@ -1,0 +1,13 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden ntl-details-layer" },
+  "nodes": [
+    { "id": "details", "module": "project.ntl-details", "position": [40, 40], "source": "project", "props": { "folder": "fixtures/details", "out": "renders/details" } },
+    { "id": "ride", "module": "project.ntl-ride-score", "position": [40, 240], "source": "project", "props": { "width": 320, "height": 180, "frame": 100 } },
+    { "id": "node", "module": "project.ntl-details-layer", "position": [300, 40], "source": "project", "props": {} }
+  ],
+  "connections": [
+    [["details", 0, "details"], ["node", 0, "details"]],
+    [["ride", 0, "ride"], ["node", 0, "ride"]]
+  ]
+}

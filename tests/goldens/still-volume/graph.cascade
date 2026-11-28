@@ -1,0 +1,13 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden still-volume" },
+  "nodes": [
+    { "id": "photo", "module": "project.still-load", "position": [40, 40], "source": "project", "props": { "src": "fixtures/photo.png" } },
+    { "id": "amp", "module": "project.still-load", "position": [40, 200], "source": "project", "props": { "src": "fixtures/depth.png" } },
+    { "id": "node", "module": "project.still-volume", "position": [300, 100], "source": "project", "props": { "depth": "fixtures/depth.npy", "target": "fixtures/photo.png", "box": "0,0,160,120", "width": 160, "height": 120, "smearX": 20, "smearY": 4, "soft": 8, "nearBlur": 4 } }
+  ],
+  "connections": [
+    [["photo", 0, "image"], ["node", 0, "image"]],
+    [["amp", 0, "image"], ["node", 0, "amplified"]]
+  ]
+}

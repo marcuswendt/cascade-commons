@@ -1,0 +1,11 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden still-crop" },
+  "nodes": [
+    { "id": "src", "module": "project.still-load", "position": [40, 40], "source": "project", "props": { "src": "fixtures/photo.png" } },
+    { "id": "node", "module": "project.still-crop", "position": [300, 40], "source": "project", "props": { "x0": 0.1, "y0": 0.1, "x1": 0.6, "y1": 0.7 } }
+  ],
+  "connections": [
+    [["src", 0, "image"], ["node", 0, "image"]]
+  ]
+}
