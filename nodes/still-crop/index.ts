@@ -5,7 +5,7 @@ import { runStage } from 'cascade/stage';
 export const definition = {
   apiVersion: 1,
   label: 'Still Crop and Level',
-  description: 'Crops a still by fractions of the frame and straightens it by a few degrees. For native images prefer the core Crop node; this one works on still-pipeline handles.',
+  description: 'Crops a still by fractions of the frame and straightens it by a few degrees. For native images prefer the core Crop node; this one works on still-pipeline handles. Kept because still handles are float and are not native images, so cascade.image.Crop (units, rotate) cannot take them.',
   category: 'adjust',
   tags: ['crop', 'straighten', 'level', 'rotate', 'trim'],
   icon: 'Image',

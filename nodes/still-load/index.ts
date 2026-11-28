@@ -5,7 +5,7 @@ import { runStage } from 'cascade/stage';
 export const definition = {
   apiVersion: 1,
   label: 'Still Load (JPEG, PNG, TIFF, HEIC)',
-  description: 'Loads one JPEG, PNG, TIFF or HEIC photo into the float still pipeline with its orientation applied once. HEIC needs pillow-heif or macOS sips.',
+  description: 'Loads one JPEG, PNG, TIFF or HEIC photo into the float still pipeline with its orientation applied once. HEIC needs pillow-heif or macOS sips. Kept because the core cascade.image.Image node rejects .tif and .heic; use Image for PNG and JPEG.',
   category: 'load',
   tags: ['photo', 'heic', 'jpeg', 'tiff', 'orientation', 'exif', 'still pipeline', 'float'],
   icon: 'Image',
