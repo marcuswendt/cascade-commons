@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "@field/cascade-kit": "file:../../Dev/cascade/packages/kit",
-    "cascade": "npm:@field/cascade@0.22.0",
+    "cascade": "npm:@field/cascade@0.23.0",
     "typescript": "^6.0.0"
   }
 }
