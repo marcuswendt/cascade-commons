@@ -1,21 +1,25 @@
 // ntl-type — GPU kinetic type for the NTL pitch, Typography direction (Jack, 14 Nov 2026).
 // The engine (engine.js) is WebGL2 and shared word for word with the live sketch pad artifact
 // ntl-type-engine.html: a look found there is pasted back here as props and renders the same.
-// Runs where a GPU canvas exists (Studio, the exported editor). Headless `cascade run` has no WebGL2
-// yet; the node then fails with a clear message rather than drawing something different on the CPU.
+// The words are laid out on a CPU canvas (layout, engine.js); the distance field and the shading render on
+// WebGPU through engine-gpu.js (WGSL), so the node cooks headless in `cascade run` (Dawn) as well as in Studio.
 import type { NodeDefinition, NodeExecutionContext } from 'cascade/contracts';
-import { surface, writeImage } from 'cascade/image';
-// @ts-ignore plain JS engine shared with the artifact
-import { createTypeEngine } from './engine.js';
+import { renderTarget, writeTexture } from 'cascade/gpu';
+import { canvas } from '../../lib/plotter-kit';
+// @ts-ignore plain JS engines
+import { layout, DEFAULTS } from './engine.js';
+// @ts-ignore plain JS engine
+import { createTypeGpuEngine } from './engine-gpu.js';
 
 export const definition = {
   apiVersion: 1,
   label: 'NTL Type (GPU)',
-  description: 'Renders one frame of animated kinetic type in one of five looks (inflated, extruded, energy, handmade, material). Needs WebGL2 (Studio or the exported editor), so it fails in headless runs; free.',
+  description: 'Renders one frame of animated kinetic type in one of five looks (inflated, extruded, energy, handmade, material). Needs a WebGPU device (runs headless too); free.',
   category: 'project',
   tags: ['ntl', 'typography', 'kinetic'],
   icon: 'Type',
   runsOn: 'portable',
+  capabilities: ['gpu', 'assets'],
   inputs: {},
   outputs: { image: { kind: 'data', type: 'image', description: 'The rendered frame as a PNG.' } },
   props: {
@@ -53,12 +57,20 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
   const P = context.props;
   const W = Math.max(16, P.width), H = Math.max(16, P.height);
   // the GPU canvas comes from the host surface; a host without WebGL2 returns null from the engine
-  const gpu = surface(W, H).canvas;
-  const engine = createTypeEngine(gpu, { makeCanvas: (w: number, h: number) => surface(w, h).canvas });
-  if (!engine) throw new Error('ntl-type renders on the GPU (WebGL2): open it in Studio or the exported editor; headless cascade run has no WebGL2 yet');
   const text = String(P.text).split('|').join('\n');
-  engine.render({ ...P, text, W, H }, (P.frame - 1) / Math.max(1, P.fps));
-  const out = surface(W, H);
-  out.context.drawImage(gpu, 0, 0);
-  context.outputs.image.set(await writeImage(context, out.canvas, `${context.nodeId}.png`));
+  const t = (P.frame - 1) / Math.max(1, P.fps);
+  // the words are laid out on the CPU first, then the GPU does the distance field and the shading
+  const { cv, g } = canvas(W, H);
+  const params = { ...P, text, W, H };
+  const lay = layout(g, { ...DEFAULTS, ...params }, W, H, t);
+  const mask = new Uint8Array(g.getImageData(0, 0, W, H).data.buffer.slice(0));
+  const gpu = context.capabilities.gpu;
+  const engine = await gpu.cache(
+    'ntl-type/engine',
+    () => createTypeGpuEngine(gpu.device),
+    (pending: Promise<{ destroy(): void }>) => { pending.then((e) => e.destroy(), () => {}); },
+  );
+  const target = renderTarget(context, W, H);
+  engine.render(params, t, target, mask, lay);
+  context.outputs.image.set(await writeTexture(context, target));
 }

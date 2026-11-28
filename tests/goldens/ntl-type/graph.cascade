@@ -1,0 +1,12 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden ntl-type" },
+  "nodes": [
+    { "id": "inflated", "module": "project.ntl-type", "position": [40, 40], "source": "project", "props": { "mode": "inflated", "motion": "still", "text": "NTL|GPU", "width": 160, "height": 240, "frame": 12 } },
+    { "id": "extruded", "module": "project.ntl-type", "position": [300, 40], "source": "project", "props": { "mode": "extruded", "motion": "still", "text": "NTL|GPU", "width": 160, "height": 240, "frame": 12 } },
+    { "id": "energy", "module": "project.ntl-type", "position": [560, 40], "source": "project", "props": { "mode": "energy", "motion": "still", "text": "NTL|GPU", "width": 160, "height": 240, "frame": 12 } },
+    { "id": "handmade", "module": "project.ntl-type", "position": [820, 40], "source": "project", "props": { "mode": "handmade", "surface": "tiles", "motion": "still", "text": "NTL|GPU", "width": 160, "height": 240, "frame": 12 } },
+    { "id": "material", "module": "project.ntl-type", "position": [1080, 40], "source": "project", "props": { "mode": "material", "material": "chocolate", "motion": "still", "text": "NTL|GPU", "width": 160, "height": 240, "frame": 12 } }
+  ],
+  "connections": []
+}
