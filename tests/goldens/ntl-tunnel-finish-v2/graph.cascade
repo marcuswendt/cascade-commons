@@ -1,0 +1,13 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden ntl-tunnel-finish-v2" },
+  "nodes": [
+    { "id": "ride", "module": "project.ntl-ride-score", "position": [40, 40], "source": "project", "props": { "width": 320, "height": 180, "frame": 100 } },
+    { "id": "signs", "module": "project.pen-strokes", "position": [40, 200], "source": "project", "props": { "width": 320, "height": 180, "seed": 3, "kind": "rays", "ink": "#ffd9a0" } },
+    { "id": "node", "module": "project.ntl-tunnel-finish-v2", "position": [300, 40], "source": "project", "props": {} }
+  ],
+  "connections": [
+    [["ride", 0, "ride"], ["node", 0, "ride"]],
+    [["signs", 0, "image"], ["node", 0, "signs"]]
+  ]
+}
