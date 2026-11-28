@@ -6,7 +6,7 @@ import { runStage } from 'cascade/stage';
 export const definition = {
   apiVersion: 1,
   label: 'Video Contact Sheet',
-  description: 'Writes one PNG with a labelled row per clip, each showing evenly spaced frames, to compare clips side by side. Needs ffmpeg and ffprobe.',
+  description: 'Writes one PNG with a labelled row per clip, each showing evenly spaced frames, to compare clips side by side. Needs ffmpeg and ffprobe. Kept for the one-call multi-clip comparison; for a single clip wire cascade.video.Frames into cascade.image.ContactSheet.',
   category: 'layout',
   tags: ['contact sheet', 'clips', 'frames', 'thumbnails', 'compare', 'overview'],
   icon: 'Grid',

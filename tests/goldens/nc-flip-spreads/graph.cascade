@@ -1,0 +1,44 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "golden nc-flip-spreads"
+  },
+  "nodes": [
+    {
+      "id": "node",
+      "module": "project.nc-flip-spreads",
+      "position": [
+        40,
+        80
+      ],
+      "source": "project",
+      "props": {}
+    },
+    {
+      "id": "melt",
+      "module": "project.edge-melt",
+      "position": [
+        300,
+        80
+      ],
+      "source": "project",
+      "props": {
+        "width": 135
+      }
+    }
+  ],
+  "connections": [
+    [
+      [
+        "node",
+        0,
+        "spreads"
+      ],
+      [
+        "melt",
+        0,
+        "spreads"
+      ]
+    ]
+  ]
+}

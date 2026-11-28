@@ -1,0 +1,141 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "golden nc-flip-timeline"
+  },
+  "nodes": [
+    {
+      "id": "spreads",
+      "module": "project.nc-flip-spreads",
+      "position": [
+        40,
+        80
+      ],
+      "source": "project",
+      "props": {}
+    },
+    {
+      "id": "photos",
+      "module": "project.nc-flip-photos",
+      "position": [
+        300,
+        80
+      ],
+      "source": "project",
+      "props": {}
+    },
+    {
+      "id": "node",
+      "module": "project.nc-flip-timeline",
+      "position": [
+        560,
+        80
+      ],
+      "source": "project",
+      "props": {
+        "frame": 20
+      }
+    },
+    {
+      "id": "book",
+      "module": "project.nc-flip-book",
+      "position": [
+        820,
+        80
+      ],
+      "source": "project",
+      "props": {
+        "width": 135,
+        "height": 168,
+        "ss": 1
+      }
+    },
+    {
+      "id": "film",
+      "module": "project.nc-flip-dither",
+      "position": [
+        1080,
+        80
+      ],
+      "source": "project",
+      "props": {
+        "width": 135,
+        "height": 168
+      }
+    }
+  ],
+  "connections": [
+    [
+      [
+        "spreads",
+        0,
+        "spreads"
+      ],
+      [
+        "node",
+        0,
+        "spreads"
+      ]
+    ],
+    [
+      [
+        "spreads",
+        0,
+        "spreads"
+      ],
+      [
+        "book",
+        0,
+        "spreads"
+      ]
+    ],
+    [
+      [
+        "node",
+        0,
+        "state"
+      ],
+      [
+        "book",
+        0,
+        "state"
+      ]
+    ],
+    [
+      [
+        "node",
+        0,
+        "state"
+      ],
+      [
+        "film",
+        0,
+        "state"
+      ]
+    ],
+    [
+      [
+        "photos",
+        0,
+        "photos"
+      ],
+      [
+        "film",
+        0,
+        "photos"
+      ]
+    ],
+    [
+      [
+        "book",
+        0,
+        "image"
+      ],
+      [
+        "film",
+        0,
+        "book"
+      ]
+    ]
+  ]
+}

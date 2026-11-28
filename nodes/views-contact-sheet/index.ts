@@ -6,7 +6,7 @@ import { runStage } from 'cascade/stage';
 export const definition = {
   apiVersion: 1,
   label: 'Views Contact Sheet',
-  description: 'Writes one PNG with a row per camera view: guide, painted still, the video at 0, 4 and 8 s, and the gradient-domain frame, to review views side by side. Needs OpenCV.',
+  description: 'Writes one PNG with a row per camera view: guide, painted still, the video at 0, 4 and 8 s, and the gradient-domain frame, to review views side by side. Needs OpenCV. Kept because the Vikos views row (guide, still, video frames, gradient-domain frame) has no core equivalent; the video frames part is cascade.video.Frames feeding cascade.image.ContactSheet.',
   category: 'layout',
   tags: ['contact sheet', 'views', 'review', 'compare', 'thumbnails', 'overview', 'vikos'],
   icon: 'Grid',

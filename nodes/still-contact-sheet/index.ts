@@ -7,7 +7,7 @@ const SLOTS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'] as co
 export const definition = {
   apiVersion: 1,
   label: 'Still Contact Sheet',
-  description: 'Lays images out as a contact sheet with a label under each tile and writes it as a JPEG or PNG. Tiles come from up to twelve connected images and from a list of file paths.',
+  description: 'Lays images out as a contact sheet with a label under each tile and writes it as a JPEG or PNG. Tiles come from up to twelve connected images and from a list of file paths. Kept because it writes straight to `out` and uses report labels, which portable cascade.image.ContactSheet cannot; for a plain sheet use ContactSheet.',
   category: 'layout',
   tags: ['contact sheet', 'grid', 'proof', 'labels', 'thumbnails', 'review'],
   icon: 'Grid',

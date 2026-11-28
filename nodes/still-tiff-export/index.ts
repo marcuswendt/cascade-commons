@@ -5,7 +5,7 @@ import { runStage } from 'cascade/stage';
 export const definition = {
   apiVersion: 1,
   label: 'Still Export (TIFF, preview, detail crops)',
-  description: 'Exports a still as an 8-bit sRGB TIFF plus a preview JPEG and 100% detail crops at chosen points. For a plain print TIFF use Image Export (TIFF).',
+  description: 'Exports a still as an 8-bit sRGB TIFF plus a preview JPEG and 100% detail crops at chosen points. For a plain print TIFF use Image Export (TIFF). Kept for the still pipeline: it takes still handles and writes the preview and detail crops that cascade.image.ExportBatch and Image Export (TIFF) do not.',
   category: 'export',
   tags: ['tiff', 'preview', 'detail crops', 'proof', 'print', 'dpi'],
   icon: 'Download',

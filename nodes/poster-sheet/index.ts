@@ -7,7 +7,7 @@ import { runStage } from 'cascade/stage';
 export const definition = {
   apiVersion: 1,
   label: 'Poster Sheet',
-  description: 'Packs one cover-cropped poster frame per clip or still into a gapless grid and writes it as one JPEG or PNG. Video frames need ffmpeg and ffprobe.',
+  description: 'Packs one cover-cropped poster frame per clip or still into a gapless grid and writes it as one JPEG or PNG. Video frames need ffmpeg and ffprobe. Kept for mixed clip and still posters in one node; cascade.video.Frames feeding cascade.image.ContactSheet (cover-crop to an aspect, gap 0) covers the same sheet.',
   category: 'layout',
   tags: ['contact sheet', 'grid', 'posters', 'thumbnails', 'overview'],
   icon: 'Grid',

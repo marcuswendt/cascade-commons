@@ -1,0 +1,19 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "golden raking-year"
+  },
+  "nodes": [
+    {
+      "id": "node",
+      "module": "project.raking-year",
+      "position": [
+        300,
+        100
+      ],
+      "source": "project",
+      "props": {}
+    }
+  ],
+  "connections": []
+}
