@@ -1,0 +1,19 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "golden nc-makeready-year"
+  },
+  "nodes": [
+    {
+      "id": "node",
+      "module": "project.nc-makeready-year",
+      "position": [
+        300,
+        100
+      ],
+      "source": "project",
+      "props": {}
+    }
+  ],
+  "connections": []
+}

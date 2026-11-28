@@ -1,0 +1,19 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "golden nc-block-hero"
+  },
+  "nodes": [
+    {
+      "id": "node",
+      "module": "project.nc-block-hero",
+      "position": [
+        300,
+        100
+      ],
+      "source": "project",
+      "props": { "still": true, "at": 0.6, "width": 270, "height": 338, "ss": 1 }
+    }
+  ],
+  "connections": []
+}

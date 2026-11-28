@@ -1,0 +1,19 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "golden nc-year-tape"
+  },
+  "nodes": [
+    {
+      "id": "node",
+      "module": "project.nc-year-tape",
+      "position": [
+        300,
+        100
+      ],
+      "source": "project",
+      "props": {}
+    }
+  ],
+  "connections": []
+}

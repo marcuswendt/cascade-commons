@@ -1,0 +1,47 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "golden ntl-ride"
+  },
+  "nodes": [
+    {
+      "id": "node",
+      "module": "project.ntl-ride",
+      "position": [
+        40,
+        80
+      ],
+      "source": "project",
+      "props": {
+        "frame": 100
+      }
+    },
+    {
+      "id": "gate",
+      "module": "project.ntl-bridge-gate",
+      "position": [
+        300,
+        80
+      ],
+      "source": "project",
+      "props": {
+        "width": 320,
+        "height": 180
+      }
+    }
+  ],
+  "connections": [
+    [
+      [
+        "node",
+        0,
+        "ride"
+      ],
+      [
+        "gate",
+        0,
+        "ride"
+      ]
+    ]
+  ]
+}

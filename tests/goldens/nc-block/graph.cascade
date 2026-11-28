@@ -1,0 +1,19 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "golden nc-block"
+  },
+  "nodes": [
+    {
+      "id": "node",
+      "module": "project.nc-block",
+      "position": [
+        300,
+        100
+      ],
+      "source": "project",
+      "props": {}
+    }
+  ],
+  "connections": []
+}

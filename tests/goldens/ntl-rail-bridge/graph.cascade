@@ -1,0 +1,46 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "golden ntl-rail-bridge"
+  },
+  "nodes": [
+    {
+      "id": "score",
+      "module": "project.ntl-ride-score",
+      "position": [
+        40,
+        80
+      ],
+      "source": "project",
+      "props": {
+        "width": 320,
+        "height": 180,
+        "frame": 100
+      }
+    },
+    {
+      "id": "node",
+      "module": "project.ntl-rail-bridge",
+      "position": [
+        300,
+        80
+      ],
+      "source": "project",
+      "props": {}
+    }
+  ],
+  "connections": [
+    [
+      [
+        "score",
+        0,
+        "ride"
+      ],
+      [
+        "node",
+        0,
+        "ride"
+      ]
+    ]
+  ]
+}

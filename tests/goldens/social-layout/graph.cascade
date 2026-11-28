@@ -1,0 +1,76 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "golden social-layout"
+  },
+  "nodes": [
+    {
+      "id": "feed0",
+      "module": "cascade.image.Ramp",
+      "position": [
+        40,
+        40
+      ],
+      "source": "stdlib",
+      "props": {
+        "type": "horizontal",
+        "resolution": [
+          128,
+          96
+        ]
+      }
+    },
+    {
+      "id": "feed1",
+      "module": "cascade.image.Checkers",
+      "position": [
+        40,
+        200
+      ],
+      "source": "stdlib",
+      "props": {
+        "resolution": [
+          128,
+          96
+        ],
+        "size": 16
+      }
+    },
+    {
+      "id": "node",
+      "module": "project.social-layout",
+      "position": [
+        300,
+        100
+      ],
+      "source": "project",
+      "props": {}
+    }
+  ],
+  "connections": [
+    [
+      [
+        "feed0",
+        0,
+        "image"
+      ],
+      [
+        "node",
+        0,
+        "marks"
+      ]
+    ],
+    [
+      [
+        "feed1",
+        0,
+        "image"
+      ],
+      [
+        "node",
+        0,
+        "source"
+      ]
+    ]
+  ]
+}
