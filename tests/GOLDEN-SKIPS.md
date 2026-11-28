@@ -18,7 +18,6 @@ Goldens live in `tests/goldens/<node>/`. These nodes are listed in `ALLOW_GOLDEN
 
 ## Node bugs blocking cook (architecture lint)
 
-- `ntl-type-stretch`: module-level values at line 19.
 - `cloud-volume-gpu`: uses `document` at line 152.
 
 ## Missing gitignored asset

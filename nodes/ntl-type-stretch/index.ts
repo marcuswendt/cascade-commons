@@ -16,8 +16,6 @@ import { C, abs } from '../../lib/plotter-kit';
 // @ts-ignore plain JS engine shared with the artifact
 import { createStretchEngine, stripGround, HOLD } from './engine.js';
 
-const FALLBACK = ['cinema', 'empire', 'goldas', 'kembles', 'kove', 'kravo'];
-
 export const definition = {
   apiVersion: 1,
   label: 'NTL Type Stretch (GPU)',
@@ -104,7 +102,7 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
   if (P.library && existsSync(join(P.library, 'manifest.json'))) srcs = await loadLibrary(P.library);
   else {
     srcs = [];
-    for (const s of FALLBACK) {
+    for (const s of ['cinema', 'empire', 'goldas', 'kembles', 'kove', 'kravo']) {
       const svg = readFileSync(abs(`nodes/ntl-twist/signs/${s}.svg`), 'utf8');
       srcs.push({ name: s, type: s === 'kove' || s === 'kravo' ? 'tag' : 'sign', file: s, img: await C.loadImage(Buffer.from(stripGround(svg))), onBlack: false });
     }

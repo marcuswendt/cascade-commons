@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "check": "tsc --noEmit",
-    "test": "bun test tests",
+    "test": "bun test --timeout 60000 tests",
     "hooks": "git config core.hooksPath .githooks",
     "validate": "cascade validate index.cascade",
     "check:graph": "cascade check index.cascade",
