@@ -1,0 +1,12 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden ntl-twist" },
+  "nodes": [
+    { "id": "chrome", "module": "project.ntl-twist", "position": [40, 40], "source": "project", "props": { "sign": "cinema", "material": "chrome", "motion": "snap", "width": 192, "height": 108, "frame": 20 } },
+    { "id": "glass", "module": "project.ntl-twist", "position": [300, 40], "source": "project", "props": { "sign": "kove", "material": "glass", "motion": "sine", "width": 192, "height": 108, "frame": 30 } },
+    { "id": "jelly", "module": "project.ntl-twist", "position": [560, 40], "source": "project", "props": { "sign": "empire", "material": "jelly", "motion": "wave", "slices": 6, "palette": 2, "width": 192, "height": 108, "frame": 40 } },
+    { "id": "foil", "module": "project.ntl-twist", "position": [820, 40], "source": "project", "props": { "sign": "zolt", "material": "foil", "motion": "wring", "bg": "studio", "width": 192, "height": 108, "frame": 50 } },
+    { "id": "flock", "module": "project.ntl-twist", "position": [1080, 40], "source": "project", "props": { "sign": "mesk", "material": "flock", "motion": "ripple", "portrait": true, "samples": 2, "width": 108, "height": 192, "frame": 60 } }
+  ],
+  "connections": []
+}

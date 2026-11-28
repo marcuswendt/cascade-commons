@@ -21,7 +21,6 @@ export const ALLOW_GOLDEN: string[] = [
   'ntl-sign-route',
   'ntl-tunnel-layout',
   'ntl-tunnel-layout-v2',
-  'ntl-twist',
   'ntl-type-stretch',
   'ntl-type-voice',
   'poster-sheet',
