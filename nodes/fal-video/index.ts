@@ -14,6 +14,7 @@ export const definition = {
   tags: ['fal', 'veo', 'kling', 'luma', 'image-to-video', 'ai', 'paid'],
   icon: 'Film',
   runsOn: 'server',
+  ioBound: true,
   inputs: {
     image: { kind: 'data', type: 'image', description: 'Start image for the clip; overrides imagePath.' },
   },

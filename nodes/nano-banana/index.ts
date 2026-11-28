@@ -16,6 +16,7 @@ export const definition = {
   tags: ['gemini', 'google', 'ai', 'text-to-image', 'edit', 'paid'],
   icon: 'Sparkles',
   runsOn: 'server',
+  ioBound: true,
   inputs: {
     reference: { kind: 'data', type: 'image', description: 'Optional reference image, sent in front of the references prop.' },
   },

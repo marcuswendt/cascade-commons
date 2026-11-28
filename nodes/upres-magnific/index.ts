@@ -10,6 +10,7 @@ export const definition = {
   tags: ['upscale', 'magnific', 'paid', 'superres', 'enlarge', 'creative upscale'],
   icon: 'Maximize2',
   runsOn: 'server',
+  ioBound: true,
   inputs: {
     image: { kind: 'data', type: 'any', description: 'Image to enlarge: a still-pipeline image handle or a native image reference.' },
   },
