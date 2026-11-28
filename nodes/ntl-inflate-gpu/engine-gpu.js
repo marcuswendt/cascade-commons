@@ -50,7 +50,7 @@ const VS = /* wgsl */ `
 
 // power diagram: each texel belongs to argmin(dist_k - g_k); the seam is kept between cells
 const CELLS = /* wgsl */ `
-struct Uni { c: vec2f, half: vec2f, s: f32, n: i32, p0: f32, p1: f32, g: array<vec4f, 8> };
+struct Uni { c: vec2f, hf: vec2f, s: f32, n: i32, p0: f32, p1: f32, g: array<vec4f, 8> };
 @group(0) @binding(0) var<uniform> U: Uni;
 @group(0) @binding(1) var uL: texture_2d_array<f32>;
 @fragment fn fs(@builtin(position) fc: vec4f) -> @location(0) vec4f {
@@ -61,7 +61,7 @@ struct Uni { c: vec2f, half: vec2f, s: f32, n: i32, p0: f32, p1: f32, g: array<v
     let v = textureLoad(uL, p, k, 0).r - U.g[k / 4][k % 4];
     if (v < v1) { v2 = v1; v1 = v; l1 = k; } else if (v < v2) { v2 = v; }
   }
-  let q = abs(fc.xy - U.c) - U.half; let bsd = (max(q.x, q.y) + 1.) * U.s;
+  let q = abs(fc.xy - U.c) - U.hf; let bsd = (max(q.x, q.y) + 1.) * U.s;
   let sd = max(max(v1, .5 * (v1 - v2) + U.s), bsd);
   return vec4f(sd, sqrt(max(0., -sd)), f32(l1), 1.);
 }`;
