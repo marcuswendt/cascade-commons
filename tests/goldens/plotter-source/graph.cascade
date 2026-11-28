@@ -1,0 +1,8 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden plotter-source" },
+  "nodes": [
+    { "id": "node", "module": "project.plotter-source", "position": [300, 100], "source": "project", "props": { "procedural": "rock", "seed": 3, "size": 256 } }
+  ],
+  "connections": []
+}
