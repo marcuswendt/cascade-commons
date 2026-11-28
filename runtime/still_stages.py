@@ -410,13 +410,19 @@ def still_contact_sheet(args):
     pth = lambda p: p[5:] if p.startswith('@cwd:') else _abs(p, args.get('base'))   # connected images arrive as cwd-relative refs
     items = [(lab(l), pth(p)) for l, p in args['items'] if os.path.exists(pth(p))]
     tw = args['tile_w']
-    tiles = []
-    for l, p in items:
+    def tile(p):
         im = Image.open(p)
         if im.format == 'JPEG':   # draft decode: the JPEG decoder scales by 1/2, 1/4 or 1/8 while the tile stays covered (no-op for other formats)
             im.draft('RGB', (tw, max(1, round(im.height * tw / im.width))))
         im = im.convert('RGB')
-        tiles.append((l, im.resize((tw, round(im.height * tw / im.width)), Image.LANCZOS)))
+        return im.resize((tw, round(im.height * tw / im.width)), Image.LANCZOS)
+    # decode and resize release the GIL, so the tiles load on a thread pool; map keeps the order
+    if len(items) > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=min(len(items), os.cpu_count() or 4, 8)) as ex:
+            tiles = list(zip([l for l, _ in items], ex.map(tile, [p for _, p in items])))
+    else:
+        tiles = [(l, tile(p)) for l, p in items]
     if not tiles:
         return {'sheet': None}
     cols = min(args['columns'], len(tiles))

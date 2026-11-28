@@ -476,36 +476,56 @@ function inkShader(g: Ctx, W: number, H: number, P: Props, colourOn: boolean) {
   const a = (x: number, y: number) => { x = x < 0 ? 0 : x > W - 1 ? W - 1 : x; y = y < 0 ? 0 : y > H - 1 ? H - 1 : y; return A[y * W + x]; };
   const bil = (x: number, y: number) => {
     const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0;
+    if (x0 >= 0 && y0 >= 0 && x0 < W - 1 && y0 < H - 1) { // all four taps inside the canvas: no clamping needed
+      const j = y0 * W + x0;
+      return (A[j] * (1 - fx) + A[j + 1] * fx) * (1 - fy) + (A[j + W] * (1 - fx) + A[j + W + 1] * fx) * fy;
+    }
     return (a(x0, y0) * (1 - fx) + a(x0 + 1, y0) * fx) * (1 - fy) + (a(x0, y0 + 1) * (1 - fx) + a(x0 + 1, y0 + 1) * fx) * fy;
   };
   const ink = hex(P.ink);
+  const NEIGHBOURS = [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2], [2, 2], [-2, -2], [3, 0], [-3, 0], [0, 3], [0, -3]];
+  const bleedOn = P.bleed > 0.001;
   const r = 1 + P.bleed * 2.5;
+  // A pixel with no ink within reach has no bleed, no edge and so no coverage: it is skipped below
+  // exactly as the loop would skip it. `reach` covers the widest bleed tap (ceil(r) + 1) and the edge taps (1).
+  const reach = bleedOn ? Math.ceil(r) + 1 : 1;
+  const W1 = W + 1;
+  const sat = new Int32Array(W1 * (H + 1));
+  for (let y = 0; y < H; y++) {
+    let run = 0;
+    for (let x = 0; x < W; x++) { if (A[y * W + x] > 0) run++; sat[(y + 1) * W1 + x + 1] = sat[y * W1 + x + 1] + run; }
+  }
   const out = g.createImageData(W, H);
   const o = out.data as Uint8ClampedArray;
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const i = y * W + x;
-    let m = A[i];
-    if (P.bleed > 0.001) {
-      let acc = m;
-      acc = Math.max(acc, bil(x + r, y) * 0.85, bil(x - r, y) * 0.85, bil(x, y + r) * 0.82, bil(x, y - r) * 0.82, bil(x + r, y + r) * 0.72, bil(x - r, y - r) * 0.72);
-      m = Math.max(m, acc);
+  for (let y = 0; y < H; y++) {
+    const ya = y - reach < 0 ? 0 : y - reach, yb = y + reach + 1 > H ? H : y + reach + 1;
+    for (let x = 0; x < W; x++) {
+      const xa = x - reach < 0 ? 0 : x - reach, xb = x + reach + 1 > W ? W : x + reach + 1;
+      if (sat[yb * W1 + xb] - sat[ya * W1 + xb] - sat[yb * W1 + xa] + sat[ya * W1 + xa] === 0) continue;
+      const i = y * W + x;
+      let m = A[i];
+      if (bleedOn) {
+        let acc = m;
+        acc = Math.max(acc, bil(x + r, y) * 0.85, bil(x - r, y) * 0.85, bil(x, y + r) * 0.82, bil(x, y - r) * 0.82, bil(x + r, y + r) * 0.72, bil(x - r, y - r) * 0.72);
+        m = Math.max(m, acc);
+      }
+      const edge = Math.min(1, (Math.abs(a(x + 1, y) - a(x - 1, y)) + Math.abs(a(x, y + 1) - a(x, y - 1))) * 0.9);
+      if (m <= 0 && edge <= 0) continue;
+      const gx = x + 0.5, gy = y + 0.5;
+      const ts = smoothstep(0.25, 0.85, vn(gx * 0.6, gy * 0.6));
+      const tooth = 1 - P.tooth * ts;
+      const coverage = clamp01(m * tooth + edge * 0.35);
+      if (coverage <= 0) continue;
+      const inkN = fbm(gx * 0.09 + 19, gy * 0.09 + 19);
+      const k = i * 4;
+      let sr = ink[0], sg = ink[1], sb = ink[2];
+      if (colourOn && A[i] > 0) { sr = d[k] / 255; sg = d[k + 1] / 255; sb = d[k + 2] / 255; }
+      else if (colourOn) { // bleed halo: borrow the nearest stroke colour
+        for (const [ox, oy] of NEIGHBOURS) { const xx = x + ox, yy = y + oy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const kk = (yy * W + xx) * 4; if (d[kk + 3] > 0) { sr = d[kk] / 255; sg = d[kk + 1] / 255; sb = d[kk + 2] / 255; break; } }
+      }
+      const n = (inkN - 0.5) * 0.06 - edge * 0.22;
+      o[k] = clamp01(sr + n) * 255; o[k + 1] = clamp01(sg + n) * 255; o[k + 2] = clamp01(sb + n) * 255; o[k + 3] = coverage * 255;
     }
-    const edge = Math.min(1, (Math.abs(a(x + 1, y) - a(x - 1, y)) + Math.abs(a(x, y + 1) - a(x, y - 1))) * 0.9);
-    if (m <= 0 && edge <= 0) continue;
-    const gx = x + 0.5, gy = y + 0.5;
-    const tooth = 1 - P.tooth * smoothstep(0.25, 0.85, vn(gx * 0.6, gy * 0.6));
-    const coverage = clamp01(m * tooth + edge * 0.35);
-    if (coverage <= 0) continue;
-    const inkN = fbm(gx * 0.09 + 19, gy * 0.09 + 19);
-    const k = i * 4;
-    let sr = ink[0], sg = ink[1], sb = ink[2];
-    if (colourOn && A[i] > 0) { sr = d[k] / 255; sg = d[k + 1] / 255; sb = d[k + 2] / 255; }
-    else if (colourOn) { // bleed halo: borrow the nearest stroke colour
-      const nb = [[1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2], [2, 2], [-2, -2], [3, 0], [-3, 0], [0, 3], [0, -3]];
-      for (const [ox, oy] of nb) { const xx = x + ox, yy = y + oy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const kk = (yy * W + xx) * 4; if (d[kk + 3] > 0) { sr = d[kk] / 255; sg = d[kk + 1] / 255; sb = d[kk + 2] / 255; break; } }
-    }
-    const n = (inkN - 0.5) * 0.06 - edge * 0.22;
-    o[k] = clamp01(sr + n) * 255; o[k + 1] = clamp01(sg + n) * 255; o[k + 2] = clamp01(sb + n) * 255; o[k + 3] = coverage * 255;
   }
   g.putImageData(out, 0, 0);
 }
