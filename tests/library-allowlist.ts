@@ -15,7 +15,6 @@ export const ALLOW_GOLDEN: string[] = [
   'ntl-details',
   'ntl-grime-dress',
   'ntl-inflate',
-  'ntl-inflate-gpu',
   'ntl-inflate-gpu-pack',
   'ntl-sign-grade',
   'ntl-sign-looks',
