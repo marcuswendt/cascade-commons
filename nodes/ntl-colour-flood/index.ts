@@ -2,21 +2,25 @@
 // (14 Nov 2026, references from marioecg and teknosis added 16 Nov). The engine (engine.js) is WebGL2 and
 // shared word for word with the live sketch pad artifact ntl-colour-flooding.html: a look found there is
 // pasted back here as props and renders the same.
-// Runs where a GPU canvas exists (Studio, the exported editor). Headless `cascade run` has no WebGL2 yet;
-// the node then fails with a clear message rather than drawing something different on the CPU.
+// Renders on WebGPU through engine-gpu.js (WGSL), so it cooks headless in `cascade run` (Dawn) as well as in
+// Studio. engine.js, the WebGL2 original, stays for the live sketch artifact and holds the palettes, states
+// and defaults.
 import type { NodeDefinition, NodeExecutionContext } from 'cascade/contracts';
-import { surface, writeImage } from 'cascade/image';
-// @ts-ignore plain JS engine shared with the artifact
-import { createColourFloodEngine, STATES } from './engine.js';
+import { renderTarget, writeTexture } from 'cascade/gpu';
+// @ts-ignore plain JS engines
+import { STATES } from './engine.js';
+// @ts-ignore plain JS engine
+import { createColourFloodGpuEngine } from './engine-gpu.js';
 
 export const definition = {
   apiVersion: 1,
   label: 'NTL Colour Flood (GPU)',
-  description: 'Renders one frame of an animated colour-flooding field, as glowing morphing contours or drifting capsule gradients. Needs WebGL2 (Studio or the exported editor), so it fails in headless runs; free.',
+  description: 'Renders one frame of an animated colour-flooding field, as glowing morphing contours or drifting capsule gradients. Needs a WebGPU device (runs headless too); free.',
   category: 'project',
   tags: ['ntl', 'colour', 'gradient', 'flood'],
   icon: 'Palette',
   runsOn: 'portable',
+  capabilities: ['gpu', 'assets'],
   inputs: {},
   outputs: { image: { kind: 'data', type: 'image', description: 'The rendered frame as a PNG.' } },
   props: {
@@ -42,12 +46,14 @@ export const definition = {
 export async function execute(context: NodeExecutionContext<typeof definition>) {
   const P = context.props;
   const W = Math.max(16, P.width), H = Math.max(16, P.height);
-  const gpu = surface(W, H).canvas;
-  const engine = createColourFloodEngine(gpu);
-  if (!engine) throw new Error('ntl-colour-flood renders on the GPU (WebGL2): open it in Studio or the exported editor; headless cascade run has no WebGL2 yet');
+  const gpu = context.capabilities.gpu;
+  const engine = await gpu.cache(
+    'ntl-colour-flood/engine',
+    () => createColourFloodGpuEngine(gpu.device),
+    (pending: Promise<{ destroy(): void }>) => { pending.then((e) => e.destroy(), () => {}); },
+  );
   const state = P.state !== 'custom' ? (STATES as Record<string, object>)[P.state] : {};
-  engine.render({ ...P, ...state, W, H }, (P.frame - 1) / Math.max(1, P.fps));
-  const out = surface(W, H);
-  out.context.drawImage(gpu, 0, 0);
-  context.outputs.image.set(await writeImage(context, out.canvas, `${context.nodeId}.png`));
+  const target = renderTarget(context, W, H);
+  engine.render({ ...P, ...state, W, H }, (P.frame - 1) / Math.max(1, P.fps), target);
+  context.outputs.image.set(await writeTexture(context, target));
 }

@@ -1,0 +1,10 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden ntl-inflate-gpu" },
+  "nodes": [
+    { "id": "node", "module": "project.ntl-inflate-gpu", "position": [40, 40], "source": "project", "props": { "src": "cinema.svg", "slug": "cinema", "width": 192, "height": 240, "res": 256, "ss": 1, "frame": 30 } },
+    { "id": "ss2", "module": "project.ntl-inflate-gpu", "position": [300, 40], "source": "project", "props": { "src": "cinema.svg", "slug": "cinema", "width": 96, "height": 120, "res": 256, "ss": 2, "frame": 30 } },
+    { "id": "full", "module": "project.ntl-inflate-gpu", "position": [560, 40], "source": "project", "props": { "src": "cinema.svg", "slug": "cinema", "width": 192, "height": 240, "res": 256, "ss": 1, "frame": 100 } }
+  ],
+  "connections": []
+}

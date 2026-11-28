@@ -14,7 +14,7 @@ Goldens live in `tests/goldens/<node>/`. These nodes are listed in `ALLOW_GOLDEN
 
 ## WebGL2 unavailable headless
 
-- `ntl-colour-flood`, `ntl-type`, `ntl-twist`, `ntl-inflate-gpu`, `ntl-type-stretch`.
+- `ntl-type-stretch` (WebGL2 only, not ported to WebGPU). `ntl-type`, `ntl-twist`, `ntl-inflate-gpu` and `ntl-colour-flood` now render on WebGPU through Dawn and have goldens.
 
 ## Node bugs blocking cook (architecture lint)
 
@@ -43,5 +43,5 @@ Not covered:
 ## Counts
 
 - Library nodes: 87.
-- With a golden: 49.
-- Without: 38 (6 network, 3 paid, 5 WebGL2, 1 lint bug, 3 missing asset, 1 unstable, 6 covered by chain goldens, 13 uncovered).
+- With a golden: 53.
+- Without: 34 (6 network, 3 paid, 1 WebGL2, 1 lint bug, 3 missing asset, 1 unstable, 6 covered by chain goldens, 13 uncovered).

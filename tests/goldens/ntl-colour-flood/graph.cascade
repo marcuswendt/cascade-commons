@@ -1,0 +1,9 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden ntl-colour-flood" },
+  "nodes": [
+    { "id": "node", "module": "project.ntl-colour-flood", "position": [300, 40], "source": "project", "props": { "width": 144, "height": 144, "frame": 12 } },
+    { "id": "capsule", "module": "project.ntl-colour-flood", "position": [600, 40], "source": "project", "props": { "look": "capsule", "width": 144, "height": 256, "frame": 12 } }
+  ],
+  "connections": []
+}
