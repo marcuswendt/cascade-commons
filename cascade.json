@@ -1,6 +1,6 @@
 {
   "name": "commons",
-  "exec": { "stages": { "entrypoint": "runtime/node_cli.py", "python": "python3" } },
+  "exec": { "stages": { "entrypoint": "runtime/node_cli.py", "worker": "runtime/worker.py", "python": "python3" } },
   "python": { "requirements": ["numpy", "Pillow>=10", "scipy", "opencv-python-headless"] },
   "aliases": {
     "project.image-superres": { "module": "project.upres", "set": { "enabled": true } },
