@@ -412,7 +412,10 @@ def still_contact_sheet(args):
     tw = args['tile_w']
     tiles = []
     for l, p in items:
-        im = Image.open(p).convert('RGB')
+        im = Image.open(p)
+        if im.format == 'JPEG':   # draft decode: the JPEG decoder scales by 1/2, 1/4 or 1/8 while the tile stays covered (no-op for other formats)
+            im.draft('RGB', (tw, max(1, round(im.height * tw / im.width))))
+        im = im.convert('RGB')
         tiles.append((l, im.resize((tw, round(im.height * tw / im.width)), Image.LANCZOS)))
     if not tiles:
         return {'sheet': None}
