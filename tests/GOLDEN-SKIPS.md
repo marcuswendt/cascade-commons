@@ -14,7 +14,7 @@ Goldens live in `tests/goldens/<node>/`. These nodes are listed in `ALLOW_GOLDEN
 
 ## WebGL2 unavailable headless
 
-- `ntl-colour-flood`, `ntl-type`, `ntl-twist`, `ntl-inflate-gpu`, `ntl-type-stretch`.
+- `ntl-type`, `ntl-twist`, `ntl-inflate-gpu`, `ntl-type-stretch`.
 
 ## Node bugs blocking cook (architecture lint)
 

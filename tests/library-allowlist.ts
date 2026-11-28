@@ -12,7 +12,6 @@ export const ALLOW_GOLDEN: string[] = [
   'gradient-domain',
   'nano-banana',
   'nc-header',
-  'ntl-colour-flood',
   'ntl-details',
   'ntl-grime-dress',
   'ntl-inflate',
