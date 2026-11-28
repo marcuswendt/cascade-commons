@@ -3,23 +3,26 @@
 // liquid chrome, jelly, holographic foil, flock). After Marcus's reference (a sliced logo twisting in a
 // violet-cyan liquid glass). The engine (engine.js) is WebGL2 and shared word for word with the live
 // sketch pad artifact ntl-twist.html: a look found there is pasted back here as props and renders the same.
-// The sign's mask and distance field are built on the CPU (works anywhere); the raymarch needs a GPU
-// canvas (Studio, the exported editor). Headless `cascade run` has no WebGL2 yet and fails with a clear message.
+// The sign's mask and distance field are built on the CPU (buildField, engine.js); the raymarch renders on WebGPU
+// through engine-gpu.js (WGSL), so the node cooks headless in `cascade run` (Dawn) as well as in Studio.
 import type { NodeDefinition, NodeExecutionContext } from 'cascade/contracts';
-import { surface, writeImage } from 'cascade/image';
+import { renderTarget, writeTexture } from 'cascade/gpu';
 import { readFileSync } from 'node:fs';
 import { C, abs, canvas } from '../../lib/plotter-kit';
-// @ts-ignore plain JS engine shared with the artifact
-import { buildField, createTwistEngine } from './engine.js';
+// @ts-ignore plain JS engines
+import { buildField } from './engine.js';
+// @ts-ignore plain JS engine
+import { createTwistGpuEngine } from './engine-gpu.js';
 
 export const definition = {
   apiVersion: 1,
   label: 'NTL Twist (GPU)',
-  description: 'Renders one frame of a sign made solid and cut into bands that twist one after another, in a glass, chrome, jelly, foil or flock surface. Needs WebGL2 (Studio or the exported editor), so it fails in headless runs; free.',
+  description: 'Renders one frame of a sign made solid and cut into bands that twist one after another, in a glass, chrome, jelly, foil or flock surface. Needs a WebGPU device (runs headless too); free.',
   category: 'project',
   tags: ['ntl', 'twist', 'sign', '3d'],
   icon: 'Box',
   runsOn: 'portable',
+  capabilities: ['gpu', 'assets'],
   inputs: {},
   outputs: { image: { kind: 'data', type: 'image', description: 'The rendered frame as a PNG.' } },
   props: {
@@ -58,15 +61,18 @@ export const definition = {
 export async function execute(context: NodeExecutionContext<typeof definition>) {
   const P = context.props;
   const W = Math.max(16, P.width), H = Math.max(16, P.height);
-  const gpu = surface(W, H).canvas;
-  const engine = createTwistEngine(gpu);
-  if (!engine) throw new Error('ntl-twist renders on the GPU (WebGL2): open it in Studio or the exported editor; headless cascade run has no WebGL2 yet');
-  // the neon glow would fatten the mask: strip it, keep the drawn ink
-  const svg = readFileSync(abs(`nodes/ntl-twist/signs/${P.sign}.svg`), 'utf8').replace(/ filter="url\(#glow\)"/g, '');
+  // the sign's field first: the CPU work finishes before the GPU device is touched
+  const svg = readFileSync(abs(`nodes/ntl-twist/signs/${P.sign}.svg`), 'utf8').replace(/ filter="url\(#glow\)"/g, '');   // the neon glow would fatten the mask: strip it, keep the drawn ink
   const img = await C.loadImage(Buffer.from(svg));
-  engine.setField(buildField(img, (w: number, h: number) => canvas(w, h).cv, { threshold: P.threshold }));
-  engine.render({ ...P, W, H }, (P.frame - 1) / Math.max(1, P.fps));
-  const out = surface(W, H);
-  out.context.drawImage(gpu, 0, 0);
-  context.outputs.image.set(await writeImage(context, out.canvas, `${context.nodeId}.png`));
+  const field = buildField(img, (w: number, h: number) => canvas(w, h).cv, { threshold: P.threshold });
+  const gpu = context.capabilities.gpu;
+  const engine = await gpu.cache(
+    'ntl-twist/engine',
+    () => createTwistGpuEngine(gpu.device),
+    (pending: Promise<{ destroy(): void }>) => { pending.then((e) => e.destroy(), () => {}); },
+  );
+  engine.setField(field);
+  const target = renderTarget(context, W, H);
+  engine.render({ ...P, W, H }, (P.frame - 1) / Math.max(1, P.fps), target);
+  context.outputs.image.set(await writeTexture(context, target));
 }
