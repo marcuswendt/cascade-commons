@@ -16,6 +16,7 @@ import json
 import math
 import os
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
@@ -300,16 +301,25 @@ def views_contact_sheet(args):
     d = ImageDraw.Draw(sheet)
     for c, hd in enumerate(heads):
         d.text((lab + c * (tw + 4) + 4, 4), hd, fill=(230, 230, 230))
+    # Every cell is an independent read (a still or one video seek); cv2 lets go of the GIL while it decodes,
+    # so they run on a small thread pool. Results keep their order, so the sheet is the same as before.
+    def cell_jobs(row):
+        jobs = []
+        for key in ("guide", "painted"):
+            p = row.get(key)
+            jobs.append((lambda p=p: cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB)) if p and os.path.exists(p) else None)
+        for t in (0, 4, 7.9):
+            jobs.append((lambda t=t: _frame(row["video"], t)) if row.get("video") and os.path.exists(row["video"]) else None)
+        jobs.append((lambda: _frame(row["gd"], 4)) if row.get("gd") and os.path.exists(row["gd"]) else None)
+        return jobs
+
+    with ThreadPoolExecutor(max_workers=max(2, min(6, (os.cpu_count() or 4) // 2))) as pool:
+        futures = [[pool.submit(j) if j else None for j in cell_jobs(row)] for row in rows]
+        loaded = [[f.result() if f else None for f in fs] for fs in futures]
     for r, row in enumerate(rows):
         y = 20 + r * (th + 4)
         d.text((6, y + 6), row["label"], fill=(230, 230, 230))
-        cells = []
-        for key in ("guide", "painted"):
-            p = row.get(key)
-            cells.append(cv2.cvtColor(cv2.imread(p), cv2.COLOR_BGR2RGB) if p and os.path.exists(p) else None)
-        for t in (0, 4, 7.9):
-            cells.append(_frame(row["video"], t) if row.get("video") and os.path.exists(row["video"]) else None)
-        cells.append(_frame(row["gd"], 4) if row.get("gd") and os.path.exists(row["gd"]) else None)
+        cells = loaded[r]
         for c, im in enumerate(cells):
             if im is not None:
                 sheet.paste(Image.fromarray(cv2.resize(im, (tw, th), interpolation=cv2.INTER_AREA)), (lab + c * (tw + 4), y))
