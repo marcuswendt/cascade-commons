@@ -22,6 +22,7 @@ import os
 import shutil
 import subprocess
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 from cascade_keys import require_key
 
@@ -176,6 +177,11 @@ def video_grain(args):
     return {"video": out, "generated": True, "frames": len(names)}
 
 
+def _workers():
+    """Threads for independent ffmpeg/ffprobe calls: a few, not a stampede on a busy machine."""
+    return max(2, min(6, (os.cpu_count() or 4) // 2))
+
+
 def video_contact_sheet(args):
     """clips: [{label, path}], one row each, `frames` evenly spaced stills per row."""
     from PIL import Image, ImageDraw, ImageFont
@@ -185,17 +191,25 @@ def video_contact_sheet(args):
     tmp = os.path.join("renders", "_sheet_tmp")
     shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(tmp)
+    # The ffprobe and ffmpeg calls are independent processes: run them on a small thread pool (the order
+    # of the results, and so every pixel of the sheet, is the same as running them one after another).
+    def duration(c):
+        return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", c["path"]],
+                                    capture_output=True, text=True, check=True).stdout.strip())
+
+    def still(job):
+        ci, k, dur = job
+        t = dur * (k + 0.5) / n if n > 1 else dur / 2
+        f = os.path.join(tmp, f"{ci}_{k}.png")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", clips[ci]["path"], "-frames:v", "1", f], check=True)
+        im = Image.open(f).convert("RGB")
+        return im.resize((tw, round(im.height * tw / im.width)))
+
+    with ThreadPoolExecutor(max_workers=_workers()) as pool:
+        durs = list(pool.map(duration, clips))
+        stills = list(pool.map(still, [(ci, k, durs[ci]) for ci in range(len(clips)) for k in range(n)]))
     for ci, c in enumerate(clips):
-        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", c["path"]],
-                                   capture_output=True, text=True, check=True).stdout.strip())
-        ims = []
-        for k in range(n):
-            t = dur * (k + 0.5) / n if n > 1 else dur / 2
-            f = os.path.join(tmp, f"{ci}_{k}.png")
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.3f}", "-i", c["path"], "-frames:v", "1", f], check=True)
-            im = Image.open(f).convert("RGB")
-            ims.append(im.resize((tw, round(im.height * tw / im.width))))
-        rows.append((c["label"], ims))
+        rows.append((c["label"], stills[ci * n:(ci + 1) * n]))
     th = max(im.height for _, ims in rows for im in ims)
     lab_w, gap = 230, 6
     W = lab_w + n * (tw + gap)
