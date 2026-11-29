@@ -65,7 +65,7 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
   const lay = layout(g, { ...DEFAULTS, ...params }, W, H, t);
   const mask = new Uint8Array(g.getImageData(0, 0, W, H).data.buffer.slice(0));
   const gpu = context.capabilities.gpu;
-  const engine = await gpu.cache(
+  const engine = await gpu.cache<Promise<{ render(params: object, t: number, target: unknown, mask: Uint8Array, lay: unknown): void; destroy(): void }>>(
     'ntl-type/engine',
     () => createTypeGpuEngine(gpu.device),
     (pending: Promise<{ destroy(): void }>) => { pending.then((e) => e.destroy(), () => {}); },

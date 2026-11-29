@@ -47,7 +47,8 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
   if (missing.length > 0) {
     if (!P.go) {
       context.outputs.info.set({ ...plan, state: 'waiting', note: `${missing.length} Street View Static requests to make (about $${plan.approx_usd.toFixed(2)}); set go to fetch` });
-      context.outputs.manifest.set(null);
+      // null means "waiting for go" (see the output description); object outputs have no nullable type yet
+      context.outputs.manifest.set(null as unknown as Record<string, unknown>);
       context.outputs.frames.set([]);
       return;
     }

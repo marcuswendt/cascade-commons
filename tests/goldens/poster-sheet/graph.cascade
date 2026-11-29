@@ -1,0 +1,8 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden poster-sheet" },
+  "nodes": [
+    { "id": "node", "module": "project.poster-sheet", "position": [300, 40], "source": "project", "props": { "items": "one=fixtures/photo.png\ntwo=fixtures/depth.png\nthree=fixtures/photo.png", "columns": 2, "thumbWidth": 64, "aspect": 0.8, "out": "renders/posters.png" } }
+  ],
+  "connections": []
+}

@@ -37,10 +37,12 @@ Covered by chain goldens (`ntl-tunnel-signs`, `ntl-tunnel-signs-v2`, `ntl-detail
 
 Not covered:
 
-- `cloud-view-source`, `poster-sheet`, `frames-to-video`, `gradient-domain`, `video-contact-sheet`, `video-drift-correct`, `video-flow`, `video-grain`, `video-scale`, `views-contact-sheet`, `vikos-bake`, `vikos-view-guide`, `vikos-views-spec`.
+- `cloud-view-source`, `frames-to-video`, `gradient-domain`, `video-contact-sheet`, `video-drift-correct`, `video-flow`, `video-grain`, `video-scale`, `views-contact-sheet`, `vikos-bake`, `vikos-views-spec`.
+
+A node that only writes files can still have a golden: list the files in `tests/goldens/<node>/files.json` and the harness hashes them (`poster-sheet` and `vikos-view-guide` do this). `vikos-view-guide` reads `tests/fixtures/vikos/views.json`, written by a one-node `project.vikos-views-spec` graph; its height and albedo plates are the `depth.png` and `photo.png` fixtures.
 
 ## Counts
 
 - Library nodes: 87.
-- With a golden: 53.
-- Without: 34 (6 network, 3 paid, 1 WebGL2, 1 lint bug, 3 missing asset, 1 unstable, 6 covered by chain goldens, 13 uncovered).
+- With a golden: 55.
+- Without: 32 (6 network, 3 paid, 1 WebGL2, 1 lint bug, 3 missing asset, 1 unstable, 6 covered by chain goldens, 11 uncovered).

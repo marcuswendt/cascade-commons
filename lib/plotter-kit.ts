@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 // The host-free half (noise, colour, easing, refPath, Ctx) lives in ./plotter-pure so portable nodes
 // can use it without pulling in node:fs or @napi-rs/canvas; re-exported here unchanged.
 export * from './plotter-pure';
+import type { Ctx } from './plotter-pure';
 export { inkShade } from '@field/cascade-kit/pen';
 export { paperSheet } from '@field/cascade-kit/paper';
 
