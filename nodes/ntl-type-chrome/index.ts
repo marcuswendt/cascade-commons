@@ -49,7 +49,7 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
   const W = Math.max(16, P.width), H = Math.max(16, P.height);
   const gpu = context.capabilities.gpu;
   // one engine per node: its pipelines, and its textures sized to the last frame
-  const engine = await gpu.cache(
+  const engine = await gpu.cache<Promise<{ render(params: object, t: number, target: unknown): void; destroy(): void }>>(
     'ntl-type-chrome/engine',
     () => createChromeGpuEngine(gpu.device, { makeCanvas: (w: number, h: number) => surface(w, h).canvas }),
     (pending: Promise<{ destroy(): void }>) => { pending.then((e) => e.destroy(), () => {}); },

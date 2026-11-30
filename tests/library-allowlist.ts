@@ -23,7 +23,6 @@ export const ALLOW_GOLDEN: string[] = [
   'ntl-tunnel-layout-v2',
   'ntl-type-stretch',
   'ntl-type-voice',
-  'poster-sheet',
   'raking-light',
   'still-tiff-export',
   'streetview-fetch',
@@ -37,6 +36,5 @@ export const ALLOW_GOLDEN: string[] = [
   'video-scale',
   'views-contact-sheet',
   'vikos-bake',
-  'vikos-view-guide',
   'vikos-views-spec',
 ];

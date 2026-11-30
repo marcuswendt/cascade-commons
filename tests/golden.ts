@@ -2,7 +2,11 @@
 //
 //   tests/goldens/<node>/graph.cascade   a tiny graph: the node under test has the id "node"; feed it with
 //                                         core generators (Color, Ramp, Checkers, Noise), never files or APIs
-//   tests/goldens/<node>/expected.json   { images: { "<file>": "<sha256 of the PNG bytes>" } }
+//   tests/goldens/<node>/expected.json   { images: { "<file>": "<sha256 of the PNG bytes>" }, files?: { ... } }
+//   tests/goldens/<node>/files.json      optional: ["renders/sheet.png", ...] project-relative files the node
+//                                         writes itself (stage nodes with only an info output); each is hashed
+//                                         into expected.files, so a node with no image output can have a golden
+//                                         (such a graph cooks without --out, so its image outputs are not saved)
 //
 // Core has no `cascade/testing` export yet, so this drives the cascade CLI (`cascade run --json`) in a
 // throwaway project folder that symlinks this repo's nodes/ and lib/ (no Python environment needed, so
@@ -22,7 +26,7 @@ import { basename, join } from 'node:path';
 export const ROOT = join(import.meta.dir, '..');
 export const GOLDENS = join(import.meta.dir, 'goldens');
 
-export type Expected = { images: Record<string, string> };
+export type Expected = { images: Record<string, string>; files?: Record<string, string> };
 
 const sha = (buf: Buffer) => createHash('sha256').update(buf).digest('hex');
 
@@ -54,7 +58,10 @@ export function cookGolden(node: string): Expected {
     cpSync(join(GOLDENS, node, 'graph.cascade'), join(dir, 'graph.cascade'));
     const out = join(dir, 'out');
     const cli = setting('CASCADE_CLI', '.cascade-cli');
-    const args = ['run', join(dir, 'graph.cascade'), '--json', '--out', out, '--seed', '1'];
+    // a files.json golden hashes what the node writes; `run --out` refuses a graph with no image port, so it is left off
+    const list = join(GOLDENS, node, 'files.json');
+    const hasList = existsSync(list);
+    const args = ['run', join(dir, 'graph.cascade'), '--json', ...(hasList ? [] : ['--out', out]), '--seed', '1'];
     const r = cli ? spawnSync('node', [cli, ...args], { encoding: 'utf8', cwd: dir }) : spawnSync('cascade', args, { encoding: 'utf8', cwd: dir });
     const env = JSON.parse(r.stdout || '{}');
     if (!env.ok) throw new Error(`${node}: cook failed: ${env.error?.message ?? r.stderr}`);
@@ -69,7 +76,19 @@ export function cookGolden(node: string): Expected {
         cpSync(abs, join(look, node, basename(abs)));
       }
     }
-    return { images };
+    if (!hasList) return { images };
+    const files: Record<string, string> = {};
+    for (const p of JSON.parse(readFileSync(list, 'utf8')) as string[]) {
+      const abs = join(dir, p);
+      if (!existsSync(abs)) throw new Error(`${node}: cook did not write ${p}`);
+      files[p] = sha(readFileSync(abs));
+      const look = setting('GOLDEN_OUT', '.golden-out');
+      if (look) {
+        mkdirSync(join(look, node), { recursive: true });
+        cpSync(abs, join(look, node, basename(abs)));
+      }
+    }
+    return { images, files };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

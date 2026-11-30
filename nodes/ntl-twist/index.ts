@@ -66,7 +66,7 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
   const img = await C.loadImage(Buffer.from(svg));
   const field = buildField(img, (w: number, h: number) => canvas(w, h).cv, { threshold: P.threshold });
   const gpu = context.capabilities.gpu;
-  const engine = await gpu.cache(
+  const engine = await gpu.cache<Promise<{ setField(field: unknown): void; render(params: object, t: number, target: unknown): void; destroy(): void }>>(
     'ntl-twist/engine',
     () => createTwistGpuEngine(gpu.device),
     (pending: Promise<{ destroy(): void }>) => { pending.then((e) => e.destroy(), () => {}); },

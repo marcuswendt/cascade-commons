@@ -47,7 +47,7 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
   const P = context.props;
   const W = Math.max(16, P.width), H = Math.max(16, P.height);
   const gpu = context.capabilities.gpu;
-  const engine = await gpu.cache(
+  const engine = await gpu.cache<Promise<{ render(params: object, t: number, target: unknown): void; destroy(): void }>>(
     'ntl-colour-flood/engine',
     () => createColourFloodGpuEngine(gpu.device),
     (pending: Promise<{ destroy(): void }>) => { pending.then((e) => e.destroy(), () => {}); },

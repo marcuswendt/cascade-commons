@@ -54,6 +54,7 @@ type Props = NodeExecutionContext<typeof definition>['props'];
 export async function execute(context: NodeExecutionContext<typeof definition>) {
   const P = context.props;
   const I = context.inputs;
+  if (!I.base) throw new Error('foil: connect a base image');
   const base = await readImage(context, I.base);
   const W = base.width, H = base.height;
   const read = async (r: unknown) => {

@@ -1,0 +1,8 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden vikos-view-guide" },
+  "nodes": [
+    { "id": "node", "module": "project.vikos-view-guide", "position": [300, 40], "source": "project", "props": { "views": "fixtures/vikos/views.json", "view": "top-down", "height": "fixtures/depth.png", "albedo": "fixtures/photo.png", "out": "renders/guide.png", "maskOut": "renders/guide-mask.png" } }
+  ],
+  "connections": []
+}

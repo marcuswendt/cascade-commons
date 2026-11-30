@@ -32,7 +32,7 @@ export const definition = {
 export async function execute(context: NodeExecutionContext<typeof definition>) {
   const P = context.props;
   const I = context.inputs;
-  if (!refPath(I.signs)) throw new Error('ntl-tunnel-finish: wire the sign layer into signs');
+  if (!I.signs || !refPath(I.signs)) throw new Error('ntl-tunnel-finish: wire the sign layer into signs');
   const signs = await readImage(context, I.signs);
   const W = signs.width, H = signs.height;
   // light: signs + gate, additive

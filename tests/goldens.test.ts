@@ -21,7 +21,8 @@ describe.skipIf(!hasCli)('golden nodes', () => {
     test(node, () => {
       const { actual, expected } = goldenNode(node);
       expect(expected, `${node}: no expected.json, run UPDATE_GOLDENS=1`).not.toBeNull();
-      expect(Object.keys(actual.images).length, `${node}: cook wrote no image`).toBeGreaterThan(0);
+      const written = Object.keys(actual.images).length + Object.keys(actual.files ?? {}).length;
+      expect(written, `${node}: cook wrote no image or listed file`).toBeGreaterThan(0);
       expect(actual).toEqual(expected!);
     });
   }
