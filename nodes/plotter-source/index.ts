@@ -85,16 +85,24 @@ function rock(seed: number, size: number) {
   const height = (x: number, y: number) => fbm(x * 3.1 + sx, y * 3.1 - sx, 5) + 0.35 * ridge(x * 7 + sx, y * 7);
   const ridge = (x: number, y: number) => 1 - Math.abs(vn(x, y) * 2 - 1);
   const L = [-0.55, -0.62, 0.56];
+  // the wobble's per-harmonic constants depend only on the seed: computed once, not per pixel
+  const c1: number[] = [], c2: number[] = [];
+  for (let f = 2; f < 7; f++) { c1[f] = (hash1(sx + f * 3.7) - 0.5) * (0.22 / f); c2[f] = hash1(sx + f) * 6.28; }
+  // |wobble| cannot exceed each harmonic's amplitude plus half the fbm term (fbm is in 0..1)
+  let bound = 0.5 * 0.12 + 1e-9;
+  for (let f = 2; f < 7; f++) bound += Math.abs(c1[f]);
   for (let j = 0; j < H; j++) {
     for (let i = 0; i < W; i++) {
       const u = (i - W / 2) / W, v = (j - H * 0.5) / W;
       const xr = u * cr + v * sr, yr = -u * sr + v * cr;
+      const k = (j * W + i) * 4;
+      // clearly outside the stone whatever the wobble: white, no noise needed
+      if (Math.sqrt((xr / rx) ** 2 + (yr / ry) ** 2) - bound >= 1) { d[k] = d[k + 1] = d[k + 2] = 255; d[k + 3] = 255; continue; }
       const ang = Math.atan2(yr, xr);
       let wob = 0;
-      for (let f = 2; f < 7; f++) wob += (hash1(sx + f * 3.7) - 0.5) * (0.22 / f) * Math.cos(f * ang + hash1(sx + f) * 6.28);
+      for (let f = 2; f < 7; f++) wob += c1[f] * Math.cos(f * ang + c2[f]);
       wob += (fbm(Math.cos(ang) * 2 + sx, Math.sin(ang) * 2, 4) - 0.5) * 0.12;
       const r = Math.sqrt((xr / rx) ** 2 + (yr / ry) ** 2) - wob;
-      const k = (j * W + i) * 4;
       if (r >= 1) { d[k] = d[k + 1] = d[k + 2] = 255; d[k + 3] = 255; continue; }
       const e = 0.004;
       const h0 = height(u, v), hx = height(u + e, v), hy = height(u, v + e);
