@@ -91,6 +91,7 @@ type Prim = { pts: number[]; closed: boolean; fill: boolean; w: number; color: s
 
 export async function execute(context: NodeExecutionContext<typeof definition>) {
   const P = context.props;
+  if (!context.inputs.image) throw new Error('plotter: connect an input image');
   const src = await readImage(context, context.inputs.image);
   const aspect = src.width / src.height;
   const baseW = aspect >= 1 ? 1000 : Math.round(1000 * aspect);
