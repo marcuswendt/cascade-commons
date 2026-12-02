@@ -3,7 +3,7 @@
 // (the HTML plotter tool's own demo: a lit ball with a contact shadow).
 import type { NodeDefinition, NodeExecutionContext } from 'cascade/contracts';
 import { mkdirSync } from 'node:fs';
-import { videoFrame } from '@field/cascade-kit/video';
+import { videoFrame } from 'cascade/kit/video';
 import { C, WORK, abs, canvas, exists, fbm, hash1, savePng, vn } from '../../lib/plotter-kit';
 
 export const definition = {

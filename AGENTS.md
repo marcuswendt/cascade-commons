@@ -13,11 +13,11 @@ The shared Cascade project every Cairn agent can reach (mounted at Home, 2026-11
 
 Every local Cascade project uses the keys in `commons/.env` (gitignored; today `GOOGLE_API_KEY`, `FAL_KEY`). A key name resolves as: **process env → `<project>/.env` (an override, only if the project sets one) → `commons/.env`**. A project never needs its own `.env` unless it wants a different key. Add a new shared key to `commons/.env` by name; never paste a value into chat or a graph, never print one.
 
-- TypeScript nodes and libs: `resolveKey` / `requireKey` from `@field/cascade-kit/keys` (`lib/streetview-google.ts` `mapsKey` is the model).
+- TypeScript nodes and libs: `resolveKey` / `requireKey` from `cascade/kit/keys` (`lib/streetview-google.ts` `mapsKey` is the model).
 - Python stages: `from cascade_keys import resolve_key, require_key` (`runtime/cascade_keys.py`, a copy of the kit's `python/cascade_keys.py`; recopy when the kit's changes). `stages.py` `_google_key` uses it.
 - `cascade doctor <project>` lists each key name and where it resolves from (environment, project .env, shared store), never a value.
 - **Colour:** OK family. OKLCH for intended blends, hard edges where colours must stay distinct.
-- **Shared helpers come from `@field/cascade-kit`** (OKLCH, seeded random, noise, paper, pen plots, frames to MP4, Cairn/Observatory loaders, disk cache): import it, don't copy it. `lib/plotter-kit.ts` re-exports the parts these nodes use. Read `~/Documents/Dev/cascade/doc/KIT.md`.
+- **Shared helpers come from `cascade/kit/<module>` (shipped inside @field/cascade)** (OKLCH, seeded random, noise, paper, pen plots, frames to MP4, Cairn/Observatory loaders, disk cache): import it, don't copy it. `lib/plotter-kit.ts` re-exports the parts these nodes use. Read `~/Documents/Dev/cascade/doc/KIT.md`.
 - **Python stages have numpy and Pillow.** `cascade.json` `"python"` declares them and stages run in `.cascade-cache/python/venv` (6 Nov 2026). Need another package: add it to `requirements`, then `cascade doctor --fix`. Never `pip install` into the system Python.
 - **Private material stays out.** Every space can read this folder. Nothing confidential (strategy, finance, family) goes in a commons graph or prompt; that work lives in its own project under `~/Documents/Cascade/<name>/`, which only the Cascade space reaches.
 - **Preview before finals.** Any animation or video pass is rendered at 33% or 50% scale and shown to Marcus first; full-resolution finals only after he has seen it (Marcus, 5 Nov 2026).

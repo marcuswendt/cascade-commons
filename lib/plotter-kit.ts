@@ -12,8 +12,8 @@ import { fileURLToPath } from 'node:url';
 // can use it without pulling in node:fs or @napi-rs/canvas; re-exported here unchanged.
 export * from './plotter-pure';
 import type { Ctx } from './plotter-pure';
-export { inkShade } from '@field/cascade-kit/pen';
-export { paperSheet } from '@field/cascade-kit/paper';
+export { inkShade } from 'cascade/kit/pen';
+export { paperSheet } from 'cascade/kit/paper';
 
 // Nodes are bundled into <project>/.cascade-cache/nodes/<id>.mjs; the project root sits above that.
 const here = fileURLToPath(import.meta.url);

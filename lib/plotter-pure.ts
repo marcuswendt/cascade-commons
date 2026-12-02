@@ -2,8 +2,8 @@
 // @napi-rs/canvas, so the portable plotter-social nodes (plotter, social-layout, foil) can import it
 // and still run in an exported browser editor. plotter-kit re-exports all of it for the server nodes.
 // Drawing, files and fonts come from `cascade/image` (6 Nov 2026).
-import { hexToSrgb, oklchToSrgb, srgbToOklab } from '@field/cascade-kit/colour';
-import { fbm2, hash1, hash2, smoothstep, valueNoise1, valueNoise2 } from '@field/cascade-kit/noise';
+import { hexToSrgb, oklchToSrgb, srgbToOklab } from 'cascade/kit/colour';
+import { fbm2, hash1, hash2, smoothstep, valueNoise1, valueNoise2 } from 'cascade/kit/noise';
 
 export { hash1, hash2, smoothstep, srgbToOklab };
 

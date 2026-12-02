@@ -12,9 +12,8 @@
     "shelf": "node scripts/shelf.mjs"
   },
   "devDependencies": {
-    "@field/cascade-kit": "file:../../Dev/cascade/packages/kit",
     "@types/node": "^26.6.11",
-    "cascade": "npm:@field/cascade@0.23.1",
+    "cascade": "npm:@field/cascade@0.24.0",
     "typescript": "^6.0.0"
   }
 }

@@ -3,7 +3,7 @@
 // (a, b, c), so pen colours overlap like passes on a plotter. Works with the plotter node's marks
 // (Jack Grafton's plotter tool) and with pen-strokes.
 import type { NodeDefinition, NodeExecutionContext } from 'cascade/contracts';
-import { paperSheet } from '@field/cascade-kit/paper';
+import { paperSheet } from 'cascade/kit/paper';
 import { readImage, surface, writeImage } from 'cascade/image';
 import { refPath, type Ctx } from '../../lib/plotter-pure';
 

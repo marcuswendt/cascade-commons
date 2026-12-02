@@ -9,7 +9,7 @@
 // exported browser editor. A missing file falls back to the system face, as offline did before; it is
 // no longer fetched from the network (the server version is in _archive/2026-11-06-server-nodes).
 import type { NodeDefinition, NodeExecutionContext } from 'cascade/contracts';
-import { paperPixels } from '@field/cascade-kit/paper';
+import { paperPixels } from 'cascade/kit/paper';
 import { decodeImage, readBytes, readImage, registerFont, surface, writeImage } from 'cascade/image';
 import { clamp01, ease, refPath, type Ctx } from '../../lib/plotter-pure';
 

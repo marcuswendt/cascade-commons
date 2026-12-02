@@ -1,0 +1,93 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Cascade post: site and deck images"
+  },
+  "nodes": [
+    {
+      "id": "field-orb",
+      "module": "cascade.image.Image",
+      "position": [40, 40],
+      "source": "stdlib",
+      "comment": "The FIELD orb: one eccentric radial gradient, rebuilt from the .ai (field-logo project)",
+      "props": {
+        "file": "assets/cascade-post/field-orb.png",
+        "resolutionMode": "max",
+        "maxResolution": [2000, 2000]
+      }
+    },
+    {
+      "id": "cloud-volume",
+      "module": "cascade.image.Image",
+      "position": [300, 40],
+      "source": "stdlib",
+      "comment": "Cloud volumes: Lake Aoos, 06:12, as a volumetric colour painting",
+      "props": {
+        "file": "assets/cascade-post/cloud-volume.png",
+        "resolutionMode": "max",
+        "maxResolution": [2000, 2000]
+      }
+    },
+    {
+      "id": "cloud-plots",
+      "module": "cascade.image.Image",
+      "position": [-220, 40],
+      "source": "stdlib",
+      "comment": "Cloud plots: eight spreads, one graph",
+      "props": {
+        "file": "assets/cascade-post/cloud-plots-sheet.jpg",
+        "resolutionMode": "max",
+        "maxResolution": [2000, 2000]
+      }
+    },
+    {
+      "id": "cloud-plot-dots",
+      "module": "cascade.image.Image",
+      "position": [560, 40],
+      "source": "stdlib",
+      "comment": "One cloud plot, the dots before paper",
+      "props": {
+        "file": "assets/cascade-post/cloud-plot-dots.png",
+        "resolutionMode": "max",
+        "maxResolution": [2000, 2000]
+      }
+    },
+    {
+      "id": "winter-skies",
+      "module": "cascade.image.ContactSheet",
+      "position": [-480, 40],
+      "source": "stdlib",
+      "comment": "Winter Skies: four London and coast skies side by side",
+      "props": {
+        "items": "|assets/cascade-post/ws-orkney.png\n|assets/cascade-post/ws-hampstead.png\n|assets/cascade-post/ws-embankment.png\n|assets/cascade-post/ws-norfolk.png",
+        "columns": 4,
+        "gap": 0,
+        "margin": 0,
+        "cellWidth": 500,
+        "fit": "cover",
+        "aspect": 0.75,
+        "background": [0, 0, 0, 1],
+        "filename": "winter-skies.png"
+      }
+    },
+    {
+      "id": "export-2x",
+      "module": "cascade.image.ExportBatch",
+      "position": [40, 230],
+      "source": "stdlib",
+      "props": {
+        "folder": "renders/cascade-post",
+        "pattern": "post-{n}@2x",
+        "format": "webp",
+        "quality": 86
+      }
+    }
+  ],
+  "connections": [
+     [["field-orb", 0, "image"], ["export-2x", 0, "images"]],
+     [["cloud-volume", 0, "image"], ["export-2x", 0, "images"]],
+     [["cloud-plots", 0, "image"], ["export-2x", 0, "images"]],
+     [["cloud-plot-dots", 0, "image"], ["export-2x", 0, "images"]],
+     [["winter-skies", 0, "image"], ["export-2x", 0, "images"]]
+  ]
+}

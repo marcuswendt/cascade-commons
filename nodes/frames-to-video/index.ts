@@ -3,7 +3,7 @@
 // with `enabled` on, then switch it back off. The encode is @field/cascade-kit/video's framesToMp4
 // (the same ffmpeg arguments this node used; the old copy is in _archive/nodes/frames-to-video).
 import type { NodeDefinition, NodeExecutionContext } from 'cascade/contracts';
-import { framesToMp4 } from '@field/cascade-kit/video';
+import { framesToMp4 } from 'cascade/kit/video';
 import { ROOT } from '../../lib/plotter-kit';
 
 export const definition = {

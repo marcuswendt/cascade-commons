@@ -2,8 +2,8 @@
 // Single-stroke type reads the Hershey-style Helvetica font data from Daan Rongen's Portrait Plotter
 // (field/419-New-Conditions-Portrait-Plotter, helvetica.json: `[path, half advance]` per glyph from "!").
 // The scanline / outline / quadtree marks themselves are Jack Grafton's plotter tool (see nodes/plotter).
-import { Rng } from '@field/cascade-kit/random';
-import { valueNoise1 } from '@field/cascade-kit/noise';
+import { Rng } from 'cascade/kit/random';
+import { valueNoise1 } from 'cascade/kit/noise';
 
 export type Pt = [number, number];
 export type Stroke = { pts: Pt[]; dot?: boolean };

@@ -11,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resolveKey } from '@field/cascade-kit/keys';
+import { resolveKey } from 'cascade/kit/keys';
 import { decodePolyline, imageKey, joinPaths, type LatLng } from './streetview-geo';
 
 // Nodes are bundled into <project>/.cascade-cache/nodes/<id>.mjs; the project root sits above that.
