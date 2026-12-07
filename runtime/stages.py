@@ -282,3 +282,7 @@ STAGES.update(_STILL_STAGES)
 from print_stages import STAGES as _PRINT_STAGES  # noqa: E402  image_export_tiff, image_upscale_topaz, image_film_grain (26 Nov 2026)
 
 STAGES.update(_PRINT_STAGES)
+
+from year_stream_stages import STAGES as _YEAR_STAGES  # noqa: E402  obs_year_colours … margin_label (launch film scene 2, 7 Dec 2026)
+
+STAGES.update(_YEAR_STAGES)
