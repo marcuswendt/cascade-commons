@@ -146,7 +146,7 @@ def year_colour_grade(args):
     gain, cfloor, cmax = float(args.get("gain", 2.0)), float(args.get("chromaFloor", 0.03)), float(args.get("chromaCeiling", 0.15))
     lo, hi, fall = float(args.get("lightLow", 0.2)), float(args.get("lightHigh", 0.9)), float(args.get("curve", 1.4))
     cool, warm = np.radians(float(args.get("baseHue", 335))), np.radians(float(args.get("warmBaseHue", 38)))
-    bc, swell = float(args.get("baseChroma", 0.075)), float(args.get("swell", 0.035))
+    bc, swell = float(args.get("baseChroma", 0.09)), float(args.get("swell", 0.035))
     lean0, lean1 = float(args.get("leanFrom", 0.12)), float(args.get("leanTo", 0.68))
     looks = np.array([np.log1p((m.get("looking") or 0) + 4 * (m.get("photos") or 0)) for m in ms])
     lnorm = (looks - looks.min()) / max(1e-6, np.ptp(looks))
@@ -376,7 +376,7 @@ def year_stream_frame(args):
     a = (1 - _smoothstep(1 - feather, 1 + feather, np.abs(yy)))[..., None]
     lab4 = far * (1 - a) + near * a
     # a soft light along the ribbon's core, as if light gathers where the stream is thickest
-    lab4[..., 0] += np.exp(-0.5 * (yy / 0.55) ** 2) * float(args.get("glow", 0.05))
+    lab4[..., 0] += np.exp(-0.5 * (yy / 0.55) ** 2) * float(args.get("glow", 0.08))
 
     # diffuse at work res (chroma carried through, so the melt keeps its colour), then gamut-map and scale up
     sig = (float(args.get("diffuse", 3.5)), 1.2 + 6 * abs(V))

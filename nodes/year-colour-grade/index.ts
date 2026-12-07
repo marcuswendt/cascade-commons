@@ -29,7 +29,7 @@ export const definition = {
     curve: { type: 'float', default: 1.4, label: 'Fall curve', description: 'Gamma of the fall from light to base (the bookmark\'s `fall`); above 1 keeps more light.' },
     baseHue: { type: 'float', default: 335, label: 'Cool base hue (deg)', description: 'Base hue for cool moments (335 = plum); between cool and warm the base turns through magenta.' },
     warmBaseHue: { type: 'float', default: 38, label: 'Warm base hue (deg)', description: 'Base hue for warm moments (38 = ember).' },
-    baseChroma: { type: 'float', default: 0.075, label: 'Base chroma', description: 'Chroma of the deep base.' },
+    baseChroma: { type: 'float', default: 0.09, label: 'Base chroma', description: 'Chroma of the deep base.' },
     swell: { type: 'float', default: 0.035, label: 'Mid chroma swell', description: 'Chroma added through the middle of the fall, so colour rises out of the base.' },
     leanFrom: { type: 'float', default: 0.12, label: 'Hue turn start', description: 'Fall position (0 top, 1 base) where the hue starts turning to the base hue.' },
     leanTo: { type: 'float', default: 0.68, label: 'Hue turn end', description: 'Fall position where the hue has reached the base hue.' },

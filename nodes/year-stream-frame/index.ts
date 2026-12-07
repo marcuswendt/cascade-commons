@@ -35,7 +35,7 @@ export const definition = {
     liftScale: { type: 'float', default: 0.09, label: 'Sun lift', description: 'How far the ribbon core rises for moments with the sun high (share of frame height).' },
     feather: { type: 'float', default: 0.55, label: 'Ribbon feather', description: 'Softness of the ribbon edge.' },
     diffuse: { type: 'float', default: 3.5, label: 'Vertical diffusion (field px)', description: 'Gaussian softening across the stream, in field pixels, so the bands melt.' },
-    glow: { type: 'float', default: 0.05, label: 'Core glow (OKLab L)', description: 'Lightness added along the ribbon core.' },
+    glow: { type: 'float', default: 0.08, label: 'Core glow (OKLab L)', description: 'Lightness added along the ribbon core.' },
     seed: { type: 'int', default: 7, label: 'Seed', description: 'Seed for the slow warps.' },
     out: { type: 'string', default: '', label: 'Output png', description: 'Empty = renders/launch-scene2/_work/stream.<frame>.png.' },
   },
