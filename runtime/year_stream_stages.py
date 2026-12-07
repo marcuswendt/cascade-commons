@@ -5,9 +5,9 @@ vertical colour profile of its photos (the mean colour of each row band, so no p
 fall of light from top to bottom). The stream's pace follows how many moments each month holds.
 
   obs_year_colours   moments list + small previews -> per-moment OKLab row profiles (json)
-  year_colour_grade  amplify and calm the profiles toward the Winter Skies colour space; fill photo-less moments
+  year_colour_grade  grade the profiles into the bookmarked deep colour space; drop out-of-year captures; dim photo-less moments
   year_pace          month counts -> stream layout and a smooth camera path, one sample per frame (json)
-  year_stream_frame  one frame of the stream: a soft far field, a near ribbon of light, photon specks that streak with speed
+  year_stream_frame  one frame of the stream: a soft far field and a near ribbon of light, each moment on its own slant
   margin_label       a small quiet line of text in a frame margin, cross-fading between values
 """
 from __future__ import annotations
@@ -108,7 +108,8 @@ def obs_year_colours(args):
         files = [os.path.join(d, f) for f in sorted(os.listdir(d))] if os.path.isdir(d) else []
         files = [f for f in files if f.lower().endswith((".jpg", ".jpeg", ".png"))]
         return {"id": m["id"], "instant": m["instant"], "month": _month_index(m["instant"]),
-                "photos": len(files), "profile": _profile_of(files, rows)}
+                "photos": len(files), "members": m.get("members", 1), "looking": m.get("lookingSeconds") or 0,
+                "profile": _profile_of(files, rows)}
 
     with cf.ThreadPoolExecutor(8) as ex:
         rec = list(ex.map(fetch, moments))
@@ -120,76 +121,128 @@ def obs_year_colours(args):
 
 
 # ------------------------------------------------------------------ year_colour_grade
+def _hue_toward(h, target, k):
+    """Rotate hue h (rad) toward target (rad) by share k along the shorter arc."""
+    d = (target - h + np.pi) % (2 * np.pi) - np.pi
+    return h + d * k
+
+
+def _hour(instant):
+    return int(instant[11:13]) + int(instant[14:16]) / 60
+
+
 def year_colour_grade(args):
-    """Amplify each profile's chroma under a soft ceiling, lift lightness into a range with a deep but never black base,
-    pull the year's mean hue part-way to a cool-neutral anchor. Moments without a photo take their neighbours' light, paled."""
+    """Grade every moment into the deep colour space of the Winter Skies bookmark (3 Dec 2026, `sky-fall`): one slow
+    fall over each moment's own light rank, from a luminous top to a deep coloured base, never black. The top keeps the
+    moment's own hues with chroma lifted (a floor, so no band stays grey); toward the base the hue turns along the shorter
+    arc to the moment's base (plum for cool moments, magenta between, ember for warm ones), so lows never go olive or
+    grey, and chroma swells through the middle so colour rises out of the base. Captures outside the year are dropped.
+    Moments without a photo are a dim, low-chroma presence in the base. Each moment also gets its data for the drawing:
+    slant (light contrast, leaning with the hour), weight (photos and looking time), lift (sun height from the hour)."""
     src, out = args["json"], args.get("out") or "renders/launch-scene2/moments-graded.json"
     d = _read_json(src)
-    ms = d["moments"]
-    gain, cmax = float(args.get("gain", 1.6)), float(args.get("chromaCeiling", 0.11))
-    lo, hi = float(args.get("lightLow", 0.3)), float(args.get("lightHigh", 0.93))
-    balance, ah, ac = float(args.get("balance", 0.3)), np.radians(float(args.get("anchorHue", 250))), float(args.get("anchorChroma", 0.01))
-    known = [i for i, m in enumerate(ms) if m["profile"]]
-    P = {i: np.array(ms[i]["profile"]) for i in known}
-    if args.get("sortByLight", True):  # each moment's own bands, re-ordered brightest first: a fall of light, no horizon left
-        P = {i: p[np.argsort(-p[:, 0], kind="stable")] for i, p in P.items()}
-    mean_ab = np.mean([P[i][:, 1:].mean(0) for i in known], axis=0)
-    shift = balance * (np.array([ac * np.cos(ah), ac * np.sin(ah)]) - mean_ab)
+    y0, y1 = args.get("since", "2025-12-01"), args.get("until", "2026-12-01")
+    ms = [m for m in d["moments"] if y0 <= m["instant"] < y1]
+    gain, cfloor, cmax = float(args.get("gain", 2.0)), float(args.get("chromaFloor", 0.03)), float(args.get("chromaCeiling", 0.15))
+    lo, hi, fall = float(args.get("lightLow", 0.2)), float(args.get("lightHigh", 0.9)), float(args.get("curve", 1.4))
+    cool, warm = np.radians(float(args.get("baseHue", 335))), np.radians(float(args.get("warmBaseHue", 38)))
+    bc, swell = float(args.get("baseChroma", 0.075)), float(args.get("swell", 0.035))
+    lean0, lean1 = float(args.get("leanFrom", 0.12)), float(args.get("leanTo", 0.68))
+    looks = np.array([np.log1p((m.get("looking") or 0) + 4 * (m.get("photos") or 0)) for m in ms])
+    lnorm = (looks - looks.min()) / max(1e-6, np.ptp(looks))
+    tops = np.array([max(np.array(m["profile"])[:, 0]) if m["profile"] else np.nan for m in ms])
+    tlo, thi = np.nanpercentile(tops, 5), np.nanpercentile(tops, 95)
     graded = []
     for i, m in enumerate(ms):
+        hr = _hour(m["instant"])
+        sun = float(np.clip(np.sin(np.pi * (hr - 5) / 15), -0.3, 1))     # a rough sun height from the hour
         if m["profile"]:
-            lab, filled = P[i].copy(), False
-        else:  # no photo: the light of the moments either side, paled toward white
-            prev = max([k for k in known if k < i], default=None)
-            nxt = min([k for k in known if k > i], default=None)
-            parts = [P[k] for k in (prev, nxt) if k is not None]
-            lab = np.mean(parts, axis=0)
-            lab[:, 0] = lab[:, 0] * 0.6 + 0.4 * 0.9
-            lab[:, 1:] *= 0.35
-            filled = True
-        ab = lab[:, 1:] + shift
-        c = np.hypot(ab[:, 0], ab[:, 1])
-        c2 = cmax * np.tanh(gain * c / cmax)
-        ab *= (c2 / np.maximum(c, 1e-6))[:, None]
-        L = lo + (hi - lo) * np.clip(lab[:, 0], 0, 1) ** 0.85
-        g = np.concatenate([L[:, None], ab], axis=1)
-        graded.append({**{k: m[k] for k in ("id", "instant", "month")}, "filled": filled, "profile": g.round(5).tolist()})
+            lab = np.array(m["profile"])
+            if args.get("sortByLight", True):  # brightest first: a fall of light, no horizon left
+                lab = lab[np.argsort(-lab[:, 0], kind="stable")]
+            L, ab = lab[:, 0], lab[:, 1:]
+            contrast = float(np.ptp(L))
+            t = np.clip((L.max() - L) / max(contrast, 0.08), 0, 1)        # 0 at the moment's brightest band, 1 at its darkest
+            c = np.hypot(ab[:, 0], ab[:, 1])
+            mean_ab = (ab * c[:, None]).sum(0) / max(c.sum(), 1e-6)
+            mh = np.arctan2(mean_ab[1], mean_ab[0])
+            h = np.where(c > 0.012, np.arctan2(ab[:, 1], ab[:, 0]), mh)    # grey bands take the moment's own mean hue
+            warmth = float(np.clip((np.cos(mh - np.radians(70)) + 0.2) / 1.2, 0, 1)) * min(1, np.hypot(*mean_ab) / 0.02)
+            base_h = _hue_toward(cool, warm, _smoothstep(0.25, 0.75, warmth))
+            # the top: the moment's own light; darker moments keep a lower top
+            top = lo + 0.25 + (hi - lo - 0.25) * float(np.clip((L.max() - tlo) / max(thi - tlo, 1e-3), 0, 1)) ** 0.7
+            Lg = top - (top - lo) * t ** fall
+            k = _smoothstep(lean0, lean1, t)
+            hg = _hue_toward(h, base_h, k)
+            # yellow-greens are held lower: at depth they read as olive, not light
+            hcap = cmax * (1 - 0.4 * np.exp(-0.5 * (((h - np.radians(115) + np.pi) % (2 * np.pi) - np.pi) / np.radians(28)) ** 2))
+            cown = np.minimum(hcap, cfloor + gain * c)
+            cg = cown * (1 - k) + bc * k + swell * 4 * t * (1 - t)
+            g = np.stack([Lg, cg * np.cos(hg), cg * np.sin(hg)], 1)
+            # the angle from the data: steeper for a moment with more contrast in its light, leaning back through the day
+            # (morning forward, evening back), a little more for warm light. Continuous, so neighbours never fold hard
+            slant = 0.2 + 1.0 * min(contrast, 0.7) * float(np.clip((13 - hr) / 5, -1, 1)) + 0.15 * warmth
+            filled = False
+        else:  # no photo: a dim, low-chroma presence in the cool base
+            r = np.linspace(0, 1, d["rows"])
+            g = np.stack([lo + 0.1 - 0.08 * r, 0.03 * np.cos(cool) + 0 * r, 0.03 * np.sin(cool) + 0 * r], 1)
+            slant, filled = 0.15, True
+        graded.append({"id": m["id"], "instant": m["instant"], "month": m["month"], "filled": filled,
+                       "slant": round(slant, 4), "weight": round(float(lnorm[i]), 4), "lift": round(sun, 4),
+                       "profile": g.round(5).tolist()})
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w") as f:
         json.dump({"rows": d["rows"], "moments": graded}, f)
-    return {"json": out, "filled": sum(1 for g in graded if g["filled"])}
+    return {"json": out, "count": len(graded), "filled": sum(1 for g in graded if g["filled"])}
 
 
 # ------------------------------------------------------------------ year_pace
 def year_pace(args):
-    """Each month gets the same screen time; a moment's width in the stream shrinks with its month's count
-    (width = k / count^exponent), so a busy month both crowds and rushes. The camera path through the month
-    boundaries is a monotone cubic, so the speed eases from month to month instead of jumping."""
+    """Each month gets the same screen time and a stream length of k * count^(1 - exponent), so a busy month both
+    crowds and rushes. Inside a month the moments sit by when they happened (blended with even spacing by `cluster`):
+    a day with many moments becomes a dense knot, a quiet stretch opens out. A moment's width follows the room around it
+    and its weight (photos, looking time). The camera path through the month boundaries is a monotone cubic."""
+    from datetime import datetime
     from scipy.interpolate import PchipInterpolator
     src, out = args["json"], args.get("out") or "renders/launch-scene2/pace.json"
     ms = _read_json(src)["moments"]
     dur, fps = float(args.get("seconds", 60)), float(args.get("fps", 30))
     expo, peak = float(args.get("widthExponent", 0.45)), float(args.get("peakSpeed", 0.4))
+    cluster = float(args.get("cluster", 0.6))
     counts = np.bincount([m["month"] for m in ms], minlength=12).astype(float)
     T = dur / 12
-    # k so the busiest month crosses `peak` frame widths per second
     k = peak * T / (counts.max() ** (1 - expo))
-    widths = np.array([k / counts[m["month"]] ** expo for m in ms])
-    edges = np.concatenate([[0], np.cumsum(widths)])
-    centres = (edges[:-1] + edges[1:]) / 2
-    total = float(edges[-1])
-    bounds = [float(edges[np.searchsorted([m["month"] for m in ms], mo)]) for mo in range(12)] + [total]
-    # the stream is a loop (Nov runs into Dec), so the path continues one month either side for smooth ends
+    mlen = np.array([k * max(c, 1) ** (1 - expo) for c in counts])
+    bounds = np.concatenate([[0], np.cumsum(mlen)])
+    total = float(bounds[-1])
+    ts = lambda s: datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+    centres, widths = np.zeros(len(ms)), np.zeros(len(ms))
+    for mo in range(12):
+        idx = [i for i, m in enumerate(ms) if m["month"] == mo]
+        if not idx:
+            continue
+        n = len(idx)
+        tt = np.array([ts(ms[i]["instant"]) for i in idx])
+        tn = (tt - tt.min()) / max(np.ptp(tt), 1) if n > 1 else np.array([0.5])
+        even = (np.arange(n) + 0.5) / n
+        p = (1 - cluster) * even + cluster * (0.5 / n + tn * (1 - 1 / n))     # 0..1 within the month
+        p = np.maximum.accumulate(p)
+        gaps = np.diff(np.concatenate([[p[0] - 0.5 / n], p, [p[-1] + 0.5 / n]]))
+        room = np.maximum((gaps[:-1] + gaps[1:]) / 2, 0.55 / n)
+        wt = np.array([ms[i].get("weight", 0.5) for i in idx])
+        centres[idx] = bounds[mo] + p * mlen[mo]
+        widths[idx] = room * mlen[mo] * (0.6 + 0.9 * wt)
     tk = np.arange(-1, 14) * T
-    xk = np.concatenate([[bounds[0] - (bounds[12] - bounds[11])], bounds, [total + bounds[1] - bounds[0]]])
+    xk = np.concatenate([[bounds[0] - mlen[11]], bounds, [total + mlen[0]]])
     path = PchipInterpolator(tk, xk)
     n = int(round(dur * fps))
     t = np.arange(n) / fps
     X, V = path(t), path.derivative()(t)
     with open(out, "w") as f:
         json.dump({"seconds": dur, "fps": fps, "frames": n, "total": total, "centres": centres.round(6).tolist(),
-                   "widths": widths.round(6).tolist(), "monthBounds": bounds, "counts": counts.tolist(),
-                   "x": X.round(6).tolist(), "speed": V.round(6).tolist()}, f)
+                   "widths": widths.round(6).tolist(), "slants": [m.get("slant", 0.22) for m in ms],
+                   "lifts": [m.get("lift", 0) for m in ms], "weights": [m.get("weight", 0.5) for m in ms],
+                   "monthBounds": bounds.tolist(), "counts": counts.tolist(), "x": X.round(6).tolist(), "speed": V.round(6).tolist()}, f)
     spd = {MONTHS[m]: round(float(V[int((m + 0.5) * T * fps)]), 3) for m in range(12)}
     return {"json": out, "frames": n, "total": round(total, 3), "speedMidMonth": spd}
 
@@ -204,47 +257,47 @@ def _vnoise1(x, seed):
     return (h(i) * (1 - u) + h(i + 1) * u) * 2 - 1
 
 
+def _with_chroma(lab):
+    """OKLab (..., 3) -> (..., 4) with chroma carried alongside, so blends can keep it."""
+    return np.concatenate([lab, np.hypot(lab[..., 1], lab[..., 2])[..., None]], -1)
+
+
+def _restore_chroma(lab4):
+    """Undo the grey of a blend: rescale (a, b) to the blended chroma. Mixing two hues keeps its colour, never mud."""
+    c = np.hypot(lab4[..., 1], lab4[..., 2])
+    s = lab4[..., 3] / np.maximum(c, 1e-5)
+    s = np.minimum(s, 4.0)
+    return np.stack([lab4[..., 0], lab4[..., 1] * s, lab4[..., 2] * s], -1)
+
+
+def _gamut_map(lab, iters=10):
+    """Reduce chroma at fixed lightness and hue until the colour is in sRGB (bisection), as the bookmark grade does."""
+    lo, hi = np.zeros(lab.shape[:-1]), np.ones(lab.shape[:-1])
+    ok = lambda s: np.all((_oklab_to_lin(np.stack([lab[..., 0], lab[..., 1] * s, lab[..., 2] * s], -1)) > -5e-4) &
+                          (_oklab_to_lin(np.stack([lab[..., 0], lab[..., 1] * s, lab[..., 2] * s], -1)) < 1.0005), -1)
+    full = ok(hi)
+    for _ in range(iters):
+        mid = (lo + hi) / 2
+        good = ok(mid)
+        lo, hi = np.where(good, mid, lo), np.where(good, hi, mid)
+    s = np.where(full, 1.0, lo)
+    return np.stack([lab[..., 0], lab[..., 1] * s, lab[..., 2] * s], -1)
+
+
 def _column_profiles(s, centres, widths, prof, total, soft):
     """Per screen column at stream position s, the Gaussian blend of nearby moments' profiles (the stream loops)."""
     d = (s[:, None] - centres[None, :] + total / 2) % total - total / 2
     w = np.exp(-0.5 * (d / (soft * widths[None, :])) ** 2) + 1e-12
     w /= w.sum(1, keepdims=True)
-    return np.einsum("cm,mrk->crk", w, prof)  # (cols, rows, 3)
+    return np.einsum("cm,mrk->crk", w, prof)  # (cols, rows, 4)
 
 
-def _fill(cols, ys, rows):
-    """Sample per-column profiles at fractional row positions ys (H, C) in 0..1 -> (H, C, 3)."""
-    r = np.clip(ys, 0, 1) * (rows - 1)
-    i0 = np.floor(r).astype(int)
-    i1 = np.minimum(i0 + 1, rows - 1)
-    f = (r - i0)[..., None]
-    C = np.arange(cols.shape[0])[None, :]
-    return cols[C, i0] * (1 - f) + cols[C, i1] * f
-
-
-_TILES = {}
-
-
-def _speck_tile(h, w, seed, density):
-    key = (h, w, seed, density)
-    if key not in _TILES:
-        rng = np.random.default_rng(seed)
-        t = np.zeros((h, w), np.float32)
-        n = int(h * w * density)
-        t[rng.integers(0, h, n), rng.integers(0, w, n)] = rng.uniform(0.3, 1.0, n).astype(np.float32)
-        _TILES.clear()
-        _TILES[key] = t
-    return _TILES[key]
-
-
-def _box_x(a, n):
-    """Horizontal box blur of width n (>=1) with wrap, via cumulative sums."""
-    n = max(1, int(n))
-    if n == 1:
-        return a
-    p = np.concatenate([a[:, -n:], a], axis=1)
-    c = np.cumsum(p, axis=1, dtype=np.float64)
-    return ((c[:, n:] - c[:, :-n]) / n).astype(np.float32)
+def _blend_attr(s, centres, widths, vals, total, spread=1.5, floor=0.07):
+    """A per-moment value (slant, lift, weight) at stream positions s, blended like the colour but never over less than
+    `floor` frame widths, so the shape bends smoothly where neighbours differ instead of folding."""
+    d = (s[:, None] - centres[None, :] + total / 2) % total - total / 2
+    w = np.exp(-0.5 * (d / np.maximum(spread * widths[None, :], floor)) ** 2) + 1e-12
+    return (w * vals[None, :]).sum(1) / w.sum(1)
 
 
 def year_stream_frame(args):
@@ -255,7 +308,7 @@ def year_stream_frame(args):
     frame = int(args.get("frame", 1)) - 1
     frame = max(0, min(frame, pace["frames"] - 1))
     rows = moments["rows"]
-    prof = np.array([m["profile"] for m in moments["moments"]])  # (N, rows, 3) OKLab
+    prof = _with_chroma(np.array([m["profile"] for m in moments["moments"]]))  # (N, rows, 4) OKLab + chroma
     centres, widths, total = np.array(pace["centres"]), np.array(pace["widths"]), pace["total"]
     X, V = pace["x"][frame], pace["speed"][frame]
     t = frame / pace["fps"]
@@ -263,17 +316,25 @@ def year_stream_frame(args):
     w, h = int(args.get("workWidth", 480)), int(args.get("workWidth", 480)) * H // W
     u = (np.arange(w) + 0.5) / w - 0.5          # -0.5..0.5 frame widths
     y = (np.arange(h) + 0.5) / h                 # 0..1 top to bottom
-    aspect = W / H
-
-    shear = float(args.get("shear", 0.22))
+    n_m = len(centres)
+    slants = np.array(pace.get("slants") or [0.22] * n_m)
+    lifts = np.array(pace.get("lifts") or [0.0] * n_m)
+    weights = np.array(pace.get("weights") or [0.5] * n_m)
+    shear = float(args.get("shear", 1.0))
 
     def layer(sp, soft):
         """Per-pixel blended profile lookup at stream positions sp (h, w): columns on a fine grid, linear between them."""
         lo_, hi_ = float(sp.min()) - 0.01, float(sp.max()) + 0.01
-        n = max(8, int((hi_ - lo_) * w) + 2)
+        n = max(8, int((hi_ - lo_) * w * 1.5) + 2)
         grid = np.linspace(lo_, hi_, n)
         cols = _column_profiles(grid % total, centres, widths, prof, total, soft)
-        return cols, (sp - lo_) / (hi_ - lo_) * (n - 1)
+        attrs = {k: _blend_attr(grid % total, centres, widths, v, total) for k, v in (("slant", slants), ("lift", lifts), ("weight", weights))}
+        return cols, (sp - lo_) / (hi_ - lo_) * (n - 1), attrs
+
+    def at(arr, ci):
+        c0 = np.clip(np.floor(ci).astype(int), 0, len(arr) - 2)
+        f = ci - c0
+        return arr[c0] * (1 - f) + arr[c0 + 1] * f
 
     def sample(cols, ci, ys):
         c0 = np.clip(np.floor(ci).astype(int), 0, cols.shape[0] - 2)
@@ -287,50 +348,44 @@ def year_stream_frame(args):
         return top * (1 - g) + bot * g
 
     U, Y = u[None, :] + 0 * y[:, None], y[:, None] + 0 * u[None, :]
-    # far field: the same stream seen deeper, slower and softer, darker and calmer. Pale above, the deep base below (never black)
-    par = float(args.get("parallax", 0.55))
-    sf = X * par + U * 1.4 + shear * 0.6 * (0.5 - Y)
-    fcols, fci = layer(sf, float(args.get("farSoft", 2.2)))
-    far = sample(fcols, fci, Y + 0.05 * _vnoise1(sf * 1.3 + Y * 0.7 + t * 0.03, seed + 3))
-    far[..., 0] = far[..., 0] * float(args.get("farLight", 0.72)) + 0.06
-    far[..., 1:] *= 0.9
 
-    # near: the stream itself on a slant, like high cirrus streaming across the sky. Each moment's bands, brightest first,
-    # run from the ribbon's core out to its edges, so the stream glows at its centre with the moment's own light
-    sp = X + U + shear * (0.5 - Y)
-    ncols, nci = layer(sp, float(args.get("soft", 0.7)))
-    yc = 0.5 + 0.07 * _vnoise1(sp * 1.1, seed) + 0.03 * _vnoise1(sp * 3.1 + 5, seed + 1)
-    half = float(args.get("ribbon", 0.3)) * (1 + 0.18 * _vnoise1(sp * 0.9 + 11, seed + 2))
+    def slanted(base, depth):
+        """Stream positions on each moment's own slant, blended between neighbours."""
+        sl = _blend_attr(base[0] % total, centres, widths, slants, total)[None, :]   # per column: base is the same down a column
+        return base + sl * shear * depth * (0.5 - Y)
+
+    # far field: the same stream seen deeper, slower and softer, showing each moment's deep end: its coloured base at the
+    # frame edges, rising toward a little of its light in the middle. Never black, never a flat edge.
+    par = float(args.get("parallax", 0.55))
+    sf = slanted(X * par + U * 1.4, 0.6)
+    fcols, fci, _ = layer(sf, float(args.get("farSoft", 2.2)))
+    frow = 1 - float(args.get("farRise", 0.35)) * np.exp(-0.5 * ((Y - 0.5) / 0.3) ** 2) + 0.08 * _vnoise1(sf * 1.3 + Y * 0.9 + t * 0.03, seed + 3)
+    far = sample(fcols, fci, frow)
+    far[..., 0] *= float(args.get("farLight", 0.88))
+
+    # near: the stream itself, each moment on its own slant, its bands (brightest first) running from the ribbon's core
+    # out to its edges. The core sits higher for moments with the sun high, and the ribbon is wider for moments looked at longer
+    sp = slanted(X + U, 1.0)
+    ncols, nci, attrs = layer(sp, float(args.get("soft", 0.7)))
+    lift, wgt = at(attrs["lift"], nci), at(attrs["weight"], nci)
+    yc = 0.5 - float(args.get("liftScale", 0.09)) * lift + 0.06 * _vnoise1(sp * 1.1, seed) + 0.03 * _vnoise1(sp * 3.1 + 5, seed + 1)
+    half = float(args.get("ribbon", 0.3)) * (0.7 + 0.6 * wgt) * (1 + 0.15 * _vnoise1(sp * 0.9 + 11, seed + 2))
     yy = (Y - yc) / half                                          # -1..1 across the ribbon
     near = sample(ncols, nci, np.abs(yy) + 0.05 * _vnoise1(sp * 2.0 + Y * 2.5, seed + 4))
     feather = float(args.get("feather", 0.55))
-    a = 1 - _smoothstep(1 - feather, 1 + feather, np.abs(yy))
-    lab = far * (1 - a[..., None]) + near * a[..., None]
+    a = (1 - _smoothstep(1 - feather, 1 + feather, np.abs(yy)))[..., None]
+    lab4 = far * (1 - a) + near * a
     # a soft light along the ribbon's core, as if light gathers where the stream is thickest
-    lab[..., 0] += np.exp(-0.5 * (yy / 0.55) ** 2) * float(args.get("glow", 0.05))
+    lab4[..., 0] += np.exp(-0.5 * (yy / 0.55) ** 2) * float(args.get("glow", 0.05))
 
-    # diffuse at work res, then up to full size
-    lab = np.stack([gaussian_filter(lab[..., k], (float(args.get("diffuse", 3.5)), 1.2 + 6 * abs(V)), mode="nearest") for k in range(3)], -1)
+    # diffuse at work res (chroma carried through, so the melt keeps its colour), then gamut-map and scale up
+    sig = (float(args.get("diffuse", 3.5)), 1.2 + 6 * abs(V))
+    lab4 = np.stack([gaussian_filter(lab4[..., k], sig, mode="nearest") for k in range(4)], -1)
+    lab = _gamut_map(_restore_chroma(lab4))
     rgb = _lin_to_srgb(_oklab_to_lin(lab))
     img = np.asarray(Image.fromarray((rgb * 255 + 0.5).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
 
-    # photons: specks fixed in the stream (they travel with it, so nothing flickers), drawn out into streaks by the speed
-    dens = float(args.get("specks", 0.006))
-    if dens > 0:
-        tw = W * 2
-        tile = _speck_tile(H, tw, seed, dens)
-        off = X * W
-        i0 = int(np.floor(off))
-        fr = off - i0
-        idx = (np.arange(W) + i0) % tw
-        sp = tile[:, idx] * (1 - fr) + tile[:, (idx + 1) % tw] * fr
-        streak = 1 + abs(V) * W / pace["fps"] * float(args.get("streak", 4.0))
-        sp = _box_x(sp, streak) * streak ** 0.6
-        sp = gaussian_filter(sp, 1.1) * 7.0   # a soft dot about 3 px across, peak near 1
-        band = 0.35 + 0.65 * np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32)[..., None] / 255
-        lift = np.clip(sp, 0, 1)[..., None] * band * float(args.get("speckLight", 0.55))
-        img = img + (1 - img) * lift
-    # a fine dither so the gradients never band on the projector
+    # a fine dither so the gradients never band on the projector (sub-quantisation, invisible as texture)
     rng = np.random.default_rng(seed * 100003 + frame)
     img = img + (rng.random((H, W, 1), dtype=np.float32) - 0.5) / 255
     out = args.get("out") or f"renders/launch-scene2/_work/stream.{frame + 1:04d}.png"

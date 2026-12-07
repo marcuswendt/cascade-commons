@@ -22,11 +22,8 @@
     230
    ],
    "source": "project",
-   "comment": "Winter Skies bookmark grade on the profiles: amplified chroma under a soft ceiling, deep non-black base, cool-neutral pull",
-   "props": {
-    "gain": 2.0,
-    "chromaCeiling": 0.13
-   }
+   "comment": "Deep space after the Winter Skies bookmark: each moment's own hues, chroma lifted with a floor, stretched from a plum base (never black) to luminous; lows lean to the base hue. Drops the stray 2016 capture; photo-less moments dim and low-chroma",
+   "props": {}
   },
   {
    "id": "pace",
@@ -46,15 +43,14 @@
     420
    ],
    "source": "project",
-   "comment": "Near ribbon of each moment's light over a slower, darker far field; photon specks streak with speed",
+   "comment": "Near ribbon of each moment's light over its own deep end; slant per moment from its light contrast and warmth, width from looking time; no overlay texture",
    "props": {
     "frame": {
      "value": 1,
      "expression": "$F"
     },
-    "specks": 0.0025,
-    "speckLight": 0.22,
-    "streak": 1.5
+    "shear": 0.7,
+    "soft": 0.9
    }
   },
   {
@@ -96,7 +92,7 @@
     "frames": "renders/launch-scene2/frames/label.%04d.png",
     "fps": 30,
     "crf": 17,
-        "out": "renders/launch-scene2/launch-scene2-year-passes-preview.mp4"
+    "out": "renders/launch-scene2/launch-scene2-year-passes-preview.mp4"
    }
   }
  ],
