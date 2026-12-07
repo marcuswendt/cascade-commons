@@ -52,8 +52,9 @@
      "value": 1,
      "expression": "$F"
     },
-    "specks": 0.003,
-    "speckLight": 0.5
+    "specks": 0.0025,
+    "speckLight": 0.22,
+    "streak": 1.5
    }
   },
   {
@@ -95,7 +96,7 @@
     "frames": "renders/launch-scene2/frames/label.%04d.png",
     "fps": 30,
     "crf": 17,
-    "out": "renders/launch-scene2/launch-scene2-year-passes-preview.mp4"
+        "out": "renders/launch-scene2/launch-scene2-year-passes-preview.mp4"
    }
   }
  ],

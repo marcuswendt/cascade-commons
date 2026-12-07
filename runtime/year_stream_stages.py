@@ -326,7 +326,7 @@ def year_stream_frame(args):
         sp = tile[:, idx] * (1 - fr) + tile[:, (idx + 1) % tw] * fr
         streak = 1 + abs(V) * W / pace["fps"] * float(args.get("streak", 4.0))
         sp = _box_x(sp, streak) * streak ** 0.6
-        sp = gaussian_filter(sp, 0.9) * 5.0   # a soft dot about 2 px across, peak near 1
+        sp = gaussian_filter(sp, 1.1) * 7.0   # a soft dot about 3 px across, peak near 1
         band = 0.35 + 0.65 * np.asarray(Image.fromarray((a * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32)[..., None] / 255
         lift = np.clip(sp, 0, 1)[..., None] * band * float(args.get("speckLight", 0.55))
         img = img + (1 - img) * lift
