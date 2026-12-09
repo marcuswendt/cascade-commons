@@ -286,3 +286,47 @@ STAGES.update(_PRINT_STAGES)
 from year_stream_stages import STAGES as _YEAR_STAGES  # noqa: E402  obs_year_colours … margin_label (launch film scene 2, 7 Dec 2026)
 
 STAGES.update(_YEAR_STAGES)
+
+from film_stages import STAGES as _FILM_STAGES  # noqa: E402  film_moments … perimeter_frame (launch film skeleton, 9 Dec 2026)
+
+STAGES.update(_FILM_STAGES)
+
+from study_grainsky import STAGES as _SG_STAGES  # noqa: E402  grain_sky (launch film study timelapse, 9 Dec 2026)
+from study_timelapse import STAGES as _STL_STAGES  # noqa: E402  timelapse_plan, centred_fact
+
+STAGES.update(_SG_STAGES)
+STAGES.update(_STL_STAGES)
+from study_stripes import STAGES as _SST_STAGES  # noqa: E402  time_slices, stripe_scroll, stripes_readout (launch film study stripes, 9 Dec 2026)
+
+STAGES.update(_SST_STAGES)
+from study_sort import STAGES as _SSO_STAGES  # noqa: E402  stripe_sort_orders, stripe_reorder, sort_readout (launch film study sort, 9 Dec 2026)
+
+STAGES.update(_SSO_STAGES)
+from study_cloud import STAGES as _SCL_STAGES  # noqa: E402  point_chart, cloud_plan (launch film study cloud, 9 Dec 2026)
+
+STAGES.update(_SCL_STAGES)
+from study_sky import STAGES as _SSK_STAGES  # noqa: E402  sky_bands, sky_wall (launch film study sky, 9 Dec 2026)
+
+STAGES.update(_SSK_STAGES)
+from study_table import STAGES as _STB_STAGES  # noqa: E402  type_table_sheet, table_scroll (launch film study table, 9 Dec 2026)
+
+STAGES.update(_STB_STAGES)
+from study_calendar import STAGES as _SCA_STAGES  # noqa: E402  calendar_grid, calendar_plan (launch film study calendar, 9 Dec 2026)
+
+STAGES.update(_SCA_STAGES)
+from study_clock import STAGES as _SCK_STAGES  # noqa: E402  clock_plan, clock_frame (launch film study clock, 9 Dec 2026)
+
+STAGES.update(_SCK_STAGES)
+from study_map import STAGES as _SMP_STAGES  # noqa: E402  route_plot, map_plan (launch film study map, 9 Dec 2026)
+
+STAGES.update(_SMP_STAGES)
+
+from sequence_conform import STAGES as _SQC_STAGES  # noqa: E402  sequence_conform (general: stills + clips on one timeline, 9 Dec 2026)
+from sequence_timelapse import STAGES as _SQT_STAGES  # noqa: E402  sequence_timelapse_plan, sequence_timelapse_type (launch film sequence)
+
+STAGES.update(_SQC_STAGES)
+STAGES.update(_SQT_STAGES)
+
+from sequence_book import STAGES as _SQB_STAGES  # noqa: E402  sequence_book_look, sequence_book_type, pdf_page_render, image_sample_ink (book look, 9 Dec 2026)
+
+STAGES.update(_SQB_STAGES)
