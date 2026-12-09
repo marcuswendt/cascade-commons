@@ -33,7 +33,8 @@ export const definition = {
     silver: { type: 'string', default: '#a7abb0', label: 'Silver (hex)', description: 'Event and weather colour (on-screen PANTONE 877).' },
     frame: { type: 'int', default: 0, label: 'Frame number', description: 'Names the output file.' },
     prefix: { type: 'string', default: 'book', label: 'File prefix', description: 'Output name prefix.' },
-    outDir: { type: 'string', default: '', label: 'Output folder', description: 'Empty = renders/launch-film-sequence-book/_work.' },
+    outDir: { type: 'string', default: '', label: 'Output folder (in the project)', description: 'Empty = renders/launch-film-sequence-book/_work.' },
+    copyDir: { type: 'string', default: '', label: 'Copy folder (outside the project)', description: 'Also save each frame here (e.g. a delivery folder); Cascade outputs themselves must stay in the project.' },
     out: { type: 'string', default: '', label: 'Output png (overrides folder)', description: 'Explicit output file.' },
   },
 } as const satisfies NodeDefinition;

@@ -363,8 +363,12 @@ def sequence_book_type(args):
     od = args.get("outDir") or os.path.join("renders", "launch-film-sequence-book", "_work")
     path = args.get("out") or os.path.join(od, "%s.%05d.png" % (args.get("prefix") or "book", f))
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8)).save(path, compress_level=1)
-    return {"image": {"path": os.path.abspath(path), "size": [W, H], "channels": "rgb", "depth": "u8", "space": "srgb"}}
+    pim = Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8))
+    pim.save(path, compress_level=1)
+    if args.get("copyDir"):                 # a second copy outside the project (Cascade outputs must stay inside it)
+        os.makedirs(args["copyDir"], exist_ok=True)
+        pim.save(os.path.join(args["copyDir"], os.path.basename(path)), compress_level=1)
+    return {"image": {"path": os.path.relpath(path), "size": [W, H], "channels": "rgb", "depth": "u8", "space": "srgb"}}
 
 
 # ============================================================================================ general helpers
@@ -379,7 +383,7 @@ def pdf_page_render(args):
     from PIL import Image
     with Image.open(out) as im:
         w, h = im.size
-    return {"image": {"path": os.path.abspath(out), "size": [w, h], "channels": "rgb", "depth": "u8", "space": "srgb"}}
+    return {"image": {"path": os.path.relpath(out), "size": [w, h], "channels": "rgb", "depth": "u8", "space": "srgb"}}
 
 
 def image_sample_ink(args):
