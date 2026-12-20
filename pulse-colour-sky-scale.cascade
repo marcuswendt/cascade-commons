@@ -1,0 +1,38 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "FIELD sky scale: locked vs natural"
+  },
+  "nodes": [
+    {
+      "id": "locked",
+      "module": "project.sky-scale",
+      "position": [40, 40],
+      "source": "project"
+    },
+    {
+      "id": "natural",
+      "module": "project.sky-scale",
+      "position": [300, 40],
+      "source": "project",
+      "props": {
+        "mode": "natural"
+      }
+    },
+    {
+      "id": "sheet",
+      "module": "cascade.image.ContactSheet",
+      "position": [40, 230],
+      "source": "stdlib",
+      "props": {
+        "columns": 1,
+        "gap": 0,
+        "filename": "sky-scale-r1.png"
+      }
+    }
+  ],
+  "connections": [
+     [["locked", 0, "image"], ["sheet", 0, "images"]],
+     [["natural", 0, "image"], ["sheet", 0, "images"]]
+  ]
+}
