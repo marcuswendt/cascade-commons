@@ -1,6 +1,6 @@
 """Still-image look library for commons (numpy + opencv + scipy). General image operations on float32 sRGB arrays (H, W, 3, 0..1):
 OKLab conversions, still-image gradient domain (method 06), region masks, tone alignment, soft-light volume, three-layer dissolve,
-photograin. Ported from Observatory film-sim/scripts (dissolve3, photograin, foreground, print47) and evolved-reduction (t_align_vikos).
+photograin. Ported from earlier film-sim study scripts (dissolve3, photograin, foreground, print47) and evolved-reduction (t_align_vikos).
 Every operation works at any size; pixel parameters are given at a 5712 px wide reference and scale with the image width."""
 from __future__ import annotations
 
@@ -234,7 +234,7 @@ def photograin(rgb, M, d, strength=1.0, p=0.6, dx=0.03, dy=0.01, lum_mix=0.6, am
 
 
 # =================================================================== p47 recipe (25 Nov 2026): faithful port of the Vikos p47 plate
-# Ported from Observatory film-sim/scripts: photograin.py (OKLab, refl), foreground.py (field), horizon.py (run), print47.py (geometry),
+# Ported from earlier film-sim study scripts: photograin.py (OKLab, refl), foreground.py (field), horizon.py (run), print47.py (geometry),
 # print46_arrival.py lines 76-103 (the round 7 F_E-tuned volume). Sizes are in SOURCE pixels (5712 x 4284 frame) so a layer at any
 # resolution keeps the same stroke size; `px` = layer pixels per source pixel.
 _OK1 = np.array([[0.4122214708, 0.5363325363, 0.0514459929], [0.2119034982, 0.6806995451, 0.1073969566], [0.0883024619, 0.2817188376, 0.6299787005]], np.float32)

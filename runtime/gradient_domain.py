@@ -1,6 +1,6 @@
 """gradient_domain: method 06 (screened Poisson / DCT gradient domain, OKLab) applied to every frame of a clip.
 
-Ported from Observatory/_attachments/evolved-reduction/scripts/t_gdstudy_lib.py (gd06, 'method 06 generalised').
+Ported from an earlier gradient-domain study script (gd06, 'method 06 generalised').
 Regions are built from the frame itself (fixed horizon for a locked camera): sky / cloud-fog / sea / land.
 
 Temporal stability (fixed parameters on every frame, plus):

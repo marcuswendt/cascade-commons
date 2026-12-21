@@ -1,4 +1,4 @@
-"""r06-P colour-sampling grain (from Observatory film-sim/scripts/photograin.py, same maths, numpy only).
+"""r06-P colour-sampling grain (from an earlier film-sim study script, same maths, numpy only).
 A share p of pixels takes one real colour from a Laplace-thrown position (dx of W sideways, dy of H vertically).
 In OKLab: hue and chroma come from the thrown pixel; lightness is the original's, with lum_mix of the thrown lightness."""
 import hashlib
