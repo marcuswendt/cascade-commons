@@ -22,8 +22,7 @@ The shared Cascade project every Cairn agent can reach (mounted at Home, 2026-11
   - It has no project defaults.
   - Promote by moving the node, never copying it. Projects that used the old id keep working through a node map in their `cascade.json`.
 - **Graphs:** a project's graphs, renders and assets live in its project too. Commons graphs are examples of commons nodes, plus genuinely cross-space jobs (pebbles, posters).
-- **Known debt:** the 113 Spring butterfly work (`bfly-*`, `line-flower-*`, `lib/butterfly-*.ts` and the `c113-*` graphs) is single-project and belongs in its own project. It should move there, agreed with the 113 Spring threads first. Until then, add nothing more to it here.
-- **Shared node:** `pen-paper` is the one commons node that two projects use (113 Spring and `human-first-plotter`), so it stays in commons.
+- **Shared node:** `pen-paper` is the one commons node that two projects use (113 Spring, which imports it through `nodes.from`, and `human-first-plotter`), so it stays in commons.
 
 - **One graph per job.** `pebbles-<space>.cascade`, `poster-<topic>.cascade`. Outputs go under `renders/<job>/`. Never edit another job's graph without being asked.
 - **Run it with the project's own CLI**: `npm run check:graph`, `npm run run`, or `node_modules/.bin/cascade <command> <graph> --json`. The `cascade` on PATH may be a stale Studio-only launcher; never run bare `cascade` (it starts Studio and blocks).
