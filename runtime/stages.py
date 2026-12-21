@@ -107,46 +107,7 @@ def nano_banana(args):
     return {"image": _image_ref(out), "generated": True, "model": model}
 
 
-def pebble_form(args):
-    """A seeded, shaded pebble silhouette on paper: the procedural form for nano_banana to dress.
-    Superellipse outline with low-frequency radial noise, lit from the top left, soft contact shadow."""
-    import numpy as np
-    from PIL import Image, ImageFilter
-    size = int(args.get("size") or 1024)
-    seed = int(args.get("seed") or 0)
-    out = args.get("out") or f"renders/pebbles/form-{seed}.png"
-    rng = np.random.default_rng(seed)
-    aspect = float(args.get("aspect") or 0.72)
-    rough = float(args.get("rough") or 0.06)
-    k = 2.0 + 1.5 * float(args.get("squareness") if args.get("squareness") is not None else 0.4)
-    yy, xx = (np.mgrid[0:size, 0:size] + 0.5) / size * 2 - 1
-    ang = np.arctan2(yy, xx)
-    wobble = np.zeros_like(ang)
-    for f in range(2, 6):  # low-frequency outline noise, seeded
-        wobble += rng.normal(0, rough / f) * np.cos(f * ang + rng.uniform(0, 2 * np.pi))
-    rot = rng.uniform(-0.5, 0.5)
-    xr, yr = xx * np.cos(rot) + yy * np.sin(rot), -xx * np.sin(rot) + yy * np.cos(rot)
-    rx, ry = 0.62, 0.62 * aspect
-    d = (np.abs(xr / rx) ** k + np.abs(yr / ry) ** k) ** (1 / k) - wobble  # <1 inside
-    inside = d < 1
-    h = np.sqrt(np.clip(1 - np.minimum(d, 1) ** 2, 0, 1))  # dome height
-    gy, gx = np.gradient(h)
-    n = np.stack([-gx * size * 0.35, -gy * size * 0.35, np.ones_like(h)], -1)
-    n /= np.linalg.norm(n, axis=-1, keepdims=True)
-    light = np.array([-0.5, -0.6, 0.62]); light /= np.linalg.norm(light)
-    shade = np.clip((n @ light) * 0.75 + 0.25, 0, 1)
-    paper = np.array([245, 241, 234], float)
-    shadow = Image.fromarray((inside * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(size * 0.03))
-    s = np.roll(np.roll(np.asarray(shadow, float) / 255, int(size * 0.025), 0), int(size * 0.02), 1)
-    img = paper * (1 - 0.28 * s)[..., None]
-    stone = (70 + 150 * shade)[..., None] * np.array([1.0, 0.98, 0.95])
-    img = np.where(inside[..., None], stone, img)
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-    Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).save(out)
-    return {"image": _image_ref(out)}
-
-
-STAGES = {"nano_banana": nano_banana, "pebble_form": pebble_form}
+STAGES = {"nano_banana": nano_banana}
 
 from video_stages import STAGES as _VIDEO_STAGES  # noqa: E402  fal_video, video_grain, video_contact_sheet
 
