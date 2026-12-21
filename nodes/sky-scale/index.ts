@@ -25,7 +25,7 @@ export const definition = {
   inputs: {},
   outputs: {
     image: { kind: 'data', type: 'image', description: 'The sheet: one row per family, grades 10 (light) to 100 (dark) left to right.' },
-    tokens: { kind: 'data', type: 'object', description: '{ mode, families: [{ id, label, side, pair, grades: { "10": hex, ... }, physics }] }' },
+    tokens: { kind: 'data', type: 'object', description: '{ mode, families: [{ id, label, side, pair, grades: { "10": hex, ... } (neutrals add 85, 95, 105), physics }] }' },
   },
   props: {
     mode: { type: 'string', control: 'select', options: ['locked', 'natural'], default: 'locked', label: 'Lightness', description: 'locked: one lightness per grade across all families. natural: each family keeps its physical brightness.' },
@@ -101,6 +101,11 @@ const FAMILIES: Fam[] = [
     spec: (p) => mix(scatter(transmit(lerp(4, 8, p), 0.3, lerp(60, 120, p)), 0.6, 0.3, 0.2), transmit(35, 1.2).map((x, i) => x * MIE[i]), lerp(0.9, 0.6, p)) },
   { id: 'venus', label: 'Venus', side: 'hot', pair: 'twilight', filter: 1, physics: 'Belt of Venus: reddened sun (air mass 22 to 32) scattered back by haze, over blue skylight',
     spec: (p) => mix(transmit(lerp(22, 32, p), 1.2).map((x, i) => x * MIE[i]), sky(), lerp(1.1, 0.3, p)) },
+  // Alpenglow: the last sun, below the horizon for the valley but not the peaks, its light crossing air mass 40-55 so
+  // only red survives, lands on snow that is also lit by the blue-hour sky. Redder than Sunset, less blue than Venus:
+  // crimson (Ensemble's icon, r167, 21 Dec 2026).
+  { id: 'alpenglow', label: 'Alpenglow', side: 'hot', pair: 'ozone', filter: 1.5, physics: 'Alpenglow: the last sun (air mass 40 to 55, haze 1.5) on snow, with a trace of blue-hour skylight: crimson',
+    spec: (p) => mix(transmit(lerp(40, 55, p), 1.5), sky(), lerp(0.015, 0.005, p)) },
   { id: 'airglow', label: 'Airglow', side: 'emission', pair: '', filter: 1, physics: 'Oxygen emission at 557.7 nm (airglow, aurora): sodium 589 nm warms the pale end to spring green, the night sky cools the dark end to blue-green',
     spec: (p) => WL.map((l, i) => Math.exp(-0.5 * ((l - 557.7) / 8) ** 2) + lerp(0.18, 0, p) * Math.exp(-0.5 * ((l - 589) / 8) ** 2) + lerp(0, 0.5, p) * sky()[i] / 0.15) },
   // Neutrals, IBM-style three temperatures. Cloud droplets (~10 um) scatter every wavelength alike, which is why clouds
@@ -113,13 +118,19 @@ const FAMILIES: Fam[] = [
 
 const GRADES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 const LOCKED = [0.97, 0.91, 0.83, 0.74, 0.65, 0.555, 0.452, 0.36, 0.27, 0.19]; // grade 70 = FIELD Blue's lightness
-  return { WL, xyz, xyzToLin, linToOklab, oklabToLin, dec, hexOf, maxChroma, transmit, planck, lerp, FAMILIES, GRADES, LOCKED };
+// Neutrals carry half-steps at the dark end (85, 95, 105): dark mode stacks base, sheet, hover, field and thumb within
+// L 0.15-0.36, which three full grades cannot hold (Pulse screen test, 20 Dec 2026). Half-steps are neutral-only, so the
+// locked rule (same grade, same lightness, every family) still holds for 10-100.
+const NEUTRAL_GRADES = [10, 20, 30, 40, 50, 60, 70, 80, 85, 90, 95, 100, 105];
+const HALF: Record<number, number> = { 85: 0.315, 95: 0.23, 105: 0.15 };
+const lockedL = (g: number) => HALF[g] ?? LOCKED[GRADES.indexOf(g)];
+  return { WL, xyz, xyzToLin, linToOklab, oklabToLin, dec, hexOf, maxChroma, transmit, planck, lerp, FAMILIES, GRADES, NEUTRAL_GRADES, lockedL };
 }
 type Fam = { id: string; label: string; side: 'cold' | 'hot' | 'neutral' | 'emission'; note?: string; pair: string; physics: string; filter: number; spec: (p: number) => number[] };
 
 export async function execute(context: NodeExecutionContext<typeof definition>) {
   const P = context.props;
-  const { WL, xyz, xyzToLin, linToOklab, oklabToLin, dec, hexOf, maxChroma, transmit, planck, lerp, FAMILIES, GRADES, LOCKED } = model();
+  const { WL, xyz, xyzToLin, linToOklab, oklabToLin, dec, hexOf, maxChroma, transmit, planck, lerp, FAMILIES, GRADES, NEUTRAL_GRADES, lockedL } = model();
   const wbX = xyz(WL.map((l) => planck(l, P.whiteBalance))), wbRgb = xyzToLin(wbX), wbY = wbX[1];
   const balance = (s: number[]): V3 => { const c = xyzToLin(xyz(s)); return [c[0] / (wbRgb[0] / wbY), c[1] / (wbRgb[1] / wbY), c[2] / (wbRgb[2] / wbY)]; };
   const sunY = xyz(transmit(1.15, 1))[1];
@@ -127,19 +138,21 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
   const anchorH = Math.atan2(anchorLab[2], anchorLab[1]);
 
   const tokens: { mode: string; whiteBalance: number; filter: number; families: unknown[] } = { mode: P.mode, whiteBalance: P.whiteBalance, filter: P.filter, families: [] };
-  const rows: { fam: Fam; hexes: string[]; labs: V3[] }[] = [];
+  const rows: { fam: Fam; grades: number[]; hexes: string[]; labs: V3[] }[] = [];
   for (const fam of FAMILIES) {
-    const phys = GRADES.map((_, gi) => { const p = gi / (GRADES.length - 1), s = fam.spec(p), c = balance(s); return { lab: linToOklab(c.map((x) => Math.max(0, x)) as V3), Y: xyz(s)[1] }; });
+    const grades = fam.side === 'neutral' ? NEUTRAL_GRADES : GRADES;
+    const pOf = (g: number) => (g - 10) / 90;
+    const phys = grades.map((g) => { const p = pOf(g), s = fam.spec(p), c = balance(s); return { lab: linToOklab(c.map((x) => Math.max(0, x)) as V3), Y: xyz(s)[1] }; });
     // Hue rotation so the anchor grade's physical hue lands on the anchor colour.
     let rot = 0;
-    const ai = GRADES.indexOf(P.anchorGrade);
+    const ai = grades.indexOf(P.anchorGrade);
     if (fam.id === P.anchorFamily && ai >= 0) rot = anchorH - Math.atan2(phys[ai].lab[2], phys[ai].lab[1]);
     // Natural: the family's physical lightness under one exposure for the whole sky (the high sun's light = L 0.97).
-    let Ls = LOCKED;
+    let Ls = grades.map(lockedL);
     if (P.mode === 'natural') {
       const Ymid = Math.max(1e-9, phys[4].Y / sunY), L0 = Math.min(0.9, Math.max(0.22, Math.cbrt(Ymid) * 0.97 * (fam.side === 'hot' ? 1 : 1.35)));
       const hi = Math.min(0.975, L0 + 0.28), lo = Math.max(0.16, L0 - 0.38);
-      Ls = GRADES.map((_, gi) => lerp(hi, lo, gi / (GRADES.length - 1)));
+      Ls = grades.map((g) => Math.max(0.12, lerp(hi, lo, pOf(g))));
     }
     const labs: V3[] = phys.map(({ lab }, gi) => {
       const h = Math.atan2(lab[2], lab[1]) + rot, C0 = Math.hypot(lab[1], lab[2]), L = Ls[gi];
@@ -148,13 +161,13 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
       return [L, C * Math.cos(h), C * Math.sin(h)];
     });
     const hexes = labs.map((l) => hexOf(oklabToLin(l)));
-    rows.push({ fam, hexes, labs });
-    tokens.families.push({ id: fam.id, label: fam.label, side: fam.side, pair: fam.pair, physics: fam.physics, grades: Object.fromEntries(GRADES.map((g, i) => [String(g), hexes[i]])) });
+    rows.push({ fam, grades, hexes, labs });
+    tokens.families.push({ id: fam.id, label: fam.label, side: fam.side, pair: fam.pair, physics: fam.physics, grades: Object.fromEntries(grades.map((g, i) => [String(g), hexes[i]])) });
   }
 
   // Sheet: label column, then ten swatches per row; header with grade numbers.
   const cw = Math.max(40, P.cell | 0), ch = Math.round(cw * 0.75), lw = 230, pad = 36, top = 104;
-  const W = pad * 2 + lw + cw * GRADES.length, H = top + ch * rows.length + (rows.some((x) => x.fam.side === 'neutral') ? 56 : 0) + 70;
+  const W = pad * 2 + lw + cw * (GRADES.length + 1), H = top + ch * rows.length + (rows.some((x) => x.fam.side === 'neutral') ? 56 : 0) + 70;
   const { canvas, context: g } = surface(W, H);
   g.fillStyle = '#f4f3f0'; g.fillRect(0, 0, W, H);
   const font = (w: number, s: number) => `${w} ${s}px Inter, "Helvetica Neue", Helvetica, Arial, sans-serif`;
@@ -164,19 +177,23 @@ export async function execute(context: NodeExecutionContext<typeof definition>) 
   g.fillText(P.mode === 'locked' ? 'Same grade, same lightness in every family: 50 grades apart is a contrast pair. Physics sets hue and chroma.' : 'Each family keeps its physical brightness under one exposure: the sun is light, twilight is dark.', pad, 72);
   g.font = font(500, 12); g.fillStyle = '#6b6862';
   GRADES.forEach((gr, i) => g.fillText(String(gr), pad + lw + i * cw + 6, top - 8));
-  rows.forEach(({ fam, hexes, labs }, r) => {
+  rows.forEach(({ fam, grades, hexes, labs }, r) => {
     // Neutrals sit apart from the colour families, under their own heading (IBM keeps its greys off the main grid).
     const first = rows.findIndex((x) => x.fam.side === 'neutral'), y = top + r * ch + (first >= 0 && r >= first ? 56 : 0);
-    if (r === first) { g.fillStyle = '#6b6862'; g.font = font(500, 13); g.fillText('Neutrals · Cloud grey is the grey; Haze is its warm variant', pad, y - 18); }
+    if (r === first) { g.fillStyle = '#6b6862'; g.font = font(500, 13); g.fillText('Neutrals · Cloud grey is the grey; Haze is its warm variant · half-steps 85, 95, 105 hold dark mode', pad, y - 18); }
     g.fillStyle = '#1b1a18'; g.font = font(600, 15); g.fillText(fam.label, pad, y + 24);
     g.fillStyle = '#6b6862'; g.font = font(400, 11.5);
     g.fillText(fam.note ? fam.note : fam.side === 'neutral' ? 'neutral · Mie' : fam.side === 'emission' ? 'emission · O 557.7 nm' : `${fam.side} · pairs ${fam.pair}`, pad, y + 42);
+    // Full grades sit on the grade columns; a neutral's dark end (80-105, six cells) shares the last three columns plus one.
+    const cellX = (gi: number) => (gi < 7 ? gi * cw : 7 * cw + (gi - 7) * (cw * 4 / 6));
+    const cellW = (gi: number) => (fam.side === 'neutral' && gi >= 7 ? cw * 4 / 6 : cw);
     hexes.forEach((hx, i) => {
-      const x = pad + lw + i * cw;
-      g.fillStyle = hx; g.fillRect(x, y, cw, ch);
+      const x = pad + lw + (fam.side === 'neutral' ? cellX(i) : i * cw), w = cellW(i);
+      g.fillStyle = hx; g.fillRect(x, y, w + 0.5, ch);
       g.fillStyle = labs[i][0] > 0.62 ? 'rgba(20,20,20,0.55)' : 'rgba(255,255,255,0.7)'; g.font = font(400, 10);
-      g.fillText(hx, x + 6, y + ch - 8);
-      if (fam.id === P.anchorFamily && GRADES[i] === P.anchorGrade && P.mode === 'locked') { g.font = font(600, 10); g.fillText('FIELD Blue', x + 6, y + 16); }
+      if (fam.side === 'neutral' && i >= 7) { g.font = font(600, 10); g.fillText(String(grades[i]), x + 5, y + 16); g.font = font(400, 9); }
+      g.fillText(hx, x + 5, y + ch - 8);
+      if (fam.id === P.anchorFamily && grades[i] === P.anchorGrade && P.mode === 'locked') { g.font = font(600, 10); g.fillText('FIELD Blue', x + 6, y + 16); }
     });
   });
   g.fillStyle = '#6b6862'; g.font = font(400, 12);
