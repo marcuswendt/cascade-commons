@@ -18,6 +18,8 @@ export const definition = {
     report: { kind: 'data', type: 'string', description: 'Any wing the body failed on (empty when all is well).' },
   },
   props: {
+    whole: {type: "bool", default: false, label: "One leaf", description: "One midrib from the forewing tip to the hindwing tail, shared by both wings, so the closed butterfly reads as one leaf (Kallima). Off: each wing is its own small leaf."},
+    through: {type: "float", default: 0.3, min: 0, max: 1, step: 0.01, label: "Through the base", description: "One leaf: how close the shared midrib passes to the wing root (0 = through the root, 1 = straight tip to tail)."},
     keep: {type: "float", default: 0, min: 0, max: 1, step: 0.05, label: "Keep", description: "Share of the original strokes to keep."},
     midrib: {type: "bool", default: true, label: "Midrib", description: "Draw the midrib."},
     veins: {type: "int", default: 0, min: 0, max: 30, label: "Lateral veins", description: "0 = from the reading's intensity."},

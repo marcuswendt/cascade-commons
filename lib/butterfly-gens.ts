@@ -4,6 +4,7 @@
 // entries (a JavaScript function body taking `w`), so the same text runs on the web canvas. Differences from a library entry:
 //   w.p      the node's props (every number the user can turn)
 //   w.prev   the strokes the wing already has (effects read it; generators may add to it)
+//   w.all    every wing of this butterfly as { part, side, outline }, all in the same root frame (fore and hind share 0,0)
 //   cell helpers from PRE: K cells between K+1 spokes from the root, P(t,f) a point at angle fraction t and radius fraction f
 //   of the wing, arc(), spokes(), tf(x,y), runs()/fill() for strokes inside a mask, out() the outline stroke.
 // Pure maths, no Node APIs.
@@ -106,13 +107,19 @@ if(Math.hypot(x1-x0,y1-y0)>p.markMax)return st;const cx=(x0+x1)/2,cy=(y0+y1)/2;r
   // Effect: Face (Kallima dead leaf). The underside ignores the veins: one midrib, slanted lateral veins, lichen specks.
   face: `const s=[out()],mid=[],B0=w.bounds;
 w.prev.forEach((st,i)=>{if(!isOut(st)&&((i*0.6180339)%1)<p.keep)s.push(st);});
-let tip=o[0],far=0;for(const q of o){const h=Math.hypot(q[0],q[1]);if(h>far){far=h;tip=q;}}
-const ang=Math.atan2(tip[1],tip[0]),nx=-Math.sin(ang),ny=Math.cos(ang),bw=p.bow*far*(w.hind?-1:1);
-for(let i=0;i<=20;i++){const f=0.04+0.92*i/20,b=Math.sin(Math.PI*f)*bw;mid.push([tip[0]*f+nx*b,tip[1]*f+ny*b]);}
-const m=p.veins>0?p.veins:Math.max(5,Math.round(w.n/3));
-if(p.midrib)for(const e of[-1,1])s.push(...w.clipStroke(mid.map(q=>[q[0]+nx*e*p.rib,q[1]+ny*e*p.rib]),0.5));
-for(let i=1;i<m;i++){const f=0.08+0.84*i/m,b=mid[Math.round(f*20)];
-for(const d of[-1,1]){const L=p.reach*(1-0.45*f),q=[b];let x=b[0],y=b[1];for(let j=0;j<5;j++){const a=ang+d*(p.slant-p.curve*j/4);x+=Math.cos(a)*L/5;y+=Math.sin(a)*L/5;q.push([x,y]);}s.push(...w.clipStroke(q,f));}}
+const farPt=ol=>{let t=ol[0],h0=0;for(const q of ol){const h=Math.hypot(q[0],q[1]);if(h>h0){h0=h;t=q;}}return[t,h0];};
+let [tip,far]=farPt(o),base=[0,0];
+const sib=pt=>((w.all||[]).find(x=>x.part===pt&&x.side===w.side)||{}).outline;
+if(p.whole&&sib('fore')&&sib('hind')){const[A,fa]=farPt(sib('fore')),[Z]=farPt(sib('hind'));base=[Z[0]*0.97,Z[1]*0.97];tip=[A[0]*0.97,A[1]*0.97];far=fa;}
+const dx=tip[0]-base[0],dy=tip[1]-base[1],ang=Math.atan2(dy,dx),nx=-Math.sin(ang),ny=Math.cos(ang),one=p.whole&&base[0]!==0;
+if(!one)base=[tip[0]*0.04,tip[1]*0.04];
+const bw=2*p.bow*far*(one?1:w.hind?-1:1),C=one?[(tip[0]+base[0])/2*p.through+nx*bw,(tip[1]+base[1])/2*p.through+ny*bw]:[(tip[0]+base[0])/2+nx*bw,(tip[1]+base[1])/2+ny*bw];
+for(let i=0;i<=20;i++){const f=i/20,g=1-f;mid.push([g*g*base[0]+2*g*f*C[0]+f*f*tip[0],g*g*base[1]+2*g*f*C[1]+f*f*tip[1]]);}
+const tang=k=>{const a=mid[Math.max(0,k-1)],b=mid[Math.min(20,k+1)];return Math.atan2(b[1]-a[1],b[0]-a[0]);};
+const m=(p.veins>0?p.veins:Math.max(5,Math.round(w.n/3)))*(p.whole?2:1);
+if(p.midrib)for(const e of[-1,1])s.push(...w.clipStroke(mid.map((q,k)=>{const a=tang(k);return[q[0]-Math.sin(a)*e*p.rib,q[1]+Math.cos(a)*e*p.rib];}),0.5));
+for(let i=1;i<m;i++){const f=0.08+0.84*i/m,k=Math.round(f*20),b=mid[k],la=tang(k);
+for(const d of[-1,1]){const L=p.reach*(1-0.45*(one?Math.abs(f-0.5)*2:f)),q=[b];let x=b[0],y=b[1];for(let j=0;j<5;j++){const a=la+d*(p.slant-p.curve*j/4);x+=Math.cos(a)*L/5;y+=Math.sin(a)*L/5;q.push([x,y]);}s.push(...w.clipStroke(q,f));}}
 for(let c=0;c<p.blotches;c++){const cx=(w.rand()-0.5)*0.7*B0.w+(B0.x0+B0.x1)/2,cy=(w.rand()-0.5)*0.7*B0.h+(B0.y0+B0.y1)/2,r=far*p.blotchSize*(0.6+0.8*w.rand());if(!w.inside(cx,cy))continue;
 for(let k=1;k<=3;k++){const rr=r*k/3,ph=w.rand()*6.28,q=[];for(let j=0;j<=28;j++){const a=j/28*6.2832,wob=1+0.22*Math.sin(3*a+ph)+0.12*Math.sin(5*a+2*ph);q.push([cx+Math.cos(a)*rr*wob,cy+Math.sin(a)*rr*wob]);}s.push(...w.clipStroke(q,0.7));}}
 let n=0,t=0;const B=w.bounds,want=Math.round(w.n*p.specks);while(n<want&&t++<3000){const x=B.x0+B.w*w.rand(),y=B.y0+B.h*w.rand();if(w.inside(x,y)){s.push(...w.clipStroke([[x,y],[x+0.005,y+0.003]],0.8));n++;}}
@@ -134,7 +141,7 @@ export function applyBody(input: unknown, name: string, props: Record<string, un
     if (!inRange(only, i)) return f;
     const wings = (f.wings as Wing[] ?? []).map((wg) => {
       const prev = (wg.strokes ?? []) as Stroke[];
-      const w = { ...patternInput(f, wg, density), p: props, prev };
+      const w = { ...patternInput(f, wg, density), p: props, prev, all: (f.wings as Wing[] ?? []).map((x) => ({ part: x.part, side: x.side, outline: x.outline })) };
       try {
         const v = run(w);
         if (!Array.isArray(v) || !v.length || v.length > 4000) throw new Error(`returned ${Array.isArray(v) ? v.length : typeof v} strokes`);
