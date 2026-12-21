@@ -10,7 +10,7 @@
       "position": [40, 40],
       "source": "stdlib",
       "props": {
-        "file": "renders/nike-ntl-facade/cornice.png"
+        "file": "tests/fixtures/photo.png"
       }
     },
     {

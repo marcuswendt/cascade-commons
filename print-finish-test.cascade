@@ -13,7 +13,7 @@
       ],
       "source": "stdlib",
       "props": {
-        "file": "renders/nike-ntl-facade/stone.png"
+        "file": "tests/fixtures/photo.png"
       }
     },
     {
