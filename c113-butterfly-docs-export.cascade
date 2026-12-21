@@ -1,0 +1,48 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "c113-butterfly-docs-export"
+  },
+  "nodes": [
+    {
+      "id": "image",
+      "module": "cascade.image.Image",
+      "position": [40, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/c113-butterfly-nodes/sheet.0001.png"
+      }
+    },
+    {
+      "id": "image-2",
+      "module": "cascade.image.Image",
+      "position": [300, 40],
+      "source": "stdlib",
+      "props": {
+        "file": "renders/c113-butterfly-vocabulary/sheet.0001.png"
+      }
+    },
+    {
+      "id": "resize",
+      "module": "cascade.image.Resize",
+      "position": [40, 230],
+      "source": "stdlib",
+      "props": {
+        "scale": 0.5
+      }
+    },
+    {
+      "id": "resize-2",
+      "module": "cascade.image.Resize",
+      "position": [300, 230],
+      "source": "stdlib",
+      "props": {
+        "scale": 0.5
+      }
+    }
+  ],
+  "connections": [
+     [["image", 0, "image"], ["resize", 0, "image"]],
+     [["image-2", 0, "image"], ["resize-2", 0, "image"]]
+  ]
+}
