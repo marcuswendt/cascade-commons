@@ -1,0 +1,8 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden pen-strokes" },
+  "nodes": [
+    { "id": "node", "module": "project.pen-strokes", "position": [40, 40], "source": "project", "props": { "width": 256, "height": 320, "seed": 7 } }
+  ],
+  "connections": []
+}
