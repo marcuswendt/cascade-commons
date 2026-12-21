@@ -104,14 +104,17 @@ return s;`,
 return w.prev.map(st=>{if(isOut(st))return st;const xs=st.pts.map(q=>q[0]),ys=st.pts.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
 if(Math.hypot(x1-x0,y1-y0)>p.markMax)return st;const cx=(x0+x1)/2,cy=(y0+y1)/2;return{pts:st.pts.map(([x,y])=>[cx+(x-cx)*f,cy+(y-cy)*f]),u:st.u};});`,
   // Effect: Face (Kallima dead leaf). The underside ignores the veins: one midrib, slanted lateral veins, lichen specks.
-  face: `const s=[out()],tm=w.hind?0.88:0.12,mid=[],B0=w.bounds;
+  face: `const s=[out()],mid=[],B0=w.bounds;
 w.prev.forEach((st,i)=>{if(!isOut(st)&&((i*0.6180339)%1)<p.keep)s.push(st);});
-for(let i=0;i<=20;i++){const f=0.04+0.93*i/20;mid.push(P(tm+(0.5-tm)*(1-f)*0.5,f));}
-const m=p.veins>0?p.veins:Math.max(5,Math.round(w.n/3)),ang=Math.atan2(mid[20][1],mid[20][0]),nx=-Math.sin(ang),ny=Math.cos(ang);
+let tip=o[0],far=0;for(const q of o){const h=Math.hypot(q[0],q[1]);if(h>far){far=h;tip=q;}}
+const ang=Math.atan2(tip[1],tip[0]),nx=-Math.sin(ang),ny=Math.cos(ang),bw=p.bow*far*(w.hind?-1:1);
+for(let i=0;i<=20;i++){const f=0.04+0.92*i/20,b=Math.sin(Math.PI*f)*bw;mid.push([tip[0]*f+nx*b,tip[1]*f+ny*b]);}
+const m=p.veins>0?p.veins:Math.max(5,Math.round(w.n/3));
 if(p.midrib)for(const e of[-1,1])s.push(...w.clipStroke(mid.map(q=>[q[0]+nx*e*p.rib,q[1]+ny*e*p.rib]),0.5));
 for(let i=1;i<m;i++){const f=0.08+0.84*i/m,b=mid[Math.round(f*20)];
 for(const d of[-1,1]){const L=p.reach*(1-0.45*f),q=[b];let x=b[0],y=b[1];for(let j=0;j<5;j++){const a=ang+d*(p.slant-p.curve*j/4);x+=Math.cos(a)*L/5;y+=Math.sin(a)*L/5;q.push([x,y]);}s.push(...w.clipStroke(q,f));}}
-for(let c=0;c<p.blotches;c++){const cx=(w.rand()-0.5)*0.7*B0.w+(B0.x0+B0.x1)/2,cy=(w.rand()-0.5)*0.7*B0.h+(B0.y0+B0.y1)/2,r=0.05+0.06*w.rand(),dg=w.rand()*180;s.push(...fill(dg,0.011,(x,y)=>Math.hypot(x-cx,y-cy)<r,0.7));}
+for(let c=0;c<p.blotches;c++){const cx=(w.rand()-0.5)*0.7*B0.w+(B0.x0+B0.x1)/2,cy=(w.rand()-0.5)*0.7*B0.h+(B0.y0+B0.y1)/2,r=far*p.blotchSize*(0.6+0.8*w.rand());if(!w.inside(cx,cy))continue;
+for(let k=1;k<=3;k++){const rr=r*k/3,ph=w.rand()*6.28,q=[];for(let j=0;j<=28;j++){const a=j/28*6.2832,wob=1+0.22*Math.sin(3*a+ph)+0.12*Math.sin(5*a+2*ph);q.push([cx+Math.cos(a)*rr*wob,cy+Math.sin(a)*rr*wob]);}s.push(...w.clipStroke(q,0.7));}}
 let n=0,t=0;const B=w.bounds,want=Math.round(w.n*p.specks);while(n<want&&t++<3000){const x=B.x0+B.w*w.rand(),y=B.y0+B.h*w.rand();if(w.inside(x,y)){s.push(...w.clipStroke([[x,y],[x+0.005,y+0.003]],0.8));n++;}}
 return s;`,
 };
