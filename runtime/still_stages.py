@@ -36,6 +36,10 @@ def _key(name, args):
 
 def _img(args, key):
     ref = args[key]
+    if not ref.get('npy'):  # a native Cascade image ref ({"path": ...}) rather than a still-pipeline handle
+        from PIL import Image, ImageOps
+        with Image.open(_abs(ref['path'], args.get('base'))) as im:
+            return np.asarray(ImageOps.exif_transpose(im).convert('RGB'), np.float32) / 255
     return np.load(ref['npy'], mmap_mode='r').astype(np.float32) if ref['npy'].endswith('.npy') else None
 
 

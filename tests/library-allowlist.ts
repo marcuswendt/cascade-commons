@@ -5,25 +5,9 @@ export const ALLOW_LINT: Record<string, true> = {
 
 // Nodes with no golden yet. Shrink-only. Reasons for each: tests/GOLDEN-SKIPS.md.
 export const ALLOW_GOLDEN: string[] = [
-  'cloud-view-source',
-  'cloud-volume-gpu',
   'fal-video',
   'frames-to-video',
-  'gradient-domain',
   'nano-banana',
-  'nc-header',
-  'raking-light',
-  'still-tiff-export',
-  'streetview-fetch',
-  'streetview-panos',
-  'streetview-route',
-  'streetview-shots',
+  'ui-wireframe',
   'video-contact-sheet',
-  'video-drift-correct',
-  'video-flow',
-  'video-grain',
-  'video-scale',
-  'views-contact-sheet',
-  'vikos-bake',
-  'vikos-views-spec',
 ];

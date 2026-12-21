@@ -159,6 +159,8 @@ def image_export_tiff(args):
     r = {'file': out, 'size': [W, H], 'bits': bits, 'dpi': args.get('dpi', 300), 'channels': 3, 'alpha': False, 'icc': 'sRGB', **info}
     if args.get('image', {}).get('preview'):
         r['preview'] = args['image']['preview']
+    elif args['image'].get('path'):  # a native image ref is its own preview
+        r['preview'] = args['image']
     return r
 
 

@@ -2,7 +2,7 @@
   "version": "0.2",
   "metadata": { "name": "golden upres-magnific" },
   "nodes": [
-    { "id": "src", "module": "project.still-load", "position": [40, 40], "source": "project", "props": { "src": "fixtures/photo.png" } },
+    { "id": "src", "module": "cascade.image.Image", "position": [40, 40], "source": "stdlib", "props": { "file": "fixtures/photo.png" } },
     { "id": "node", "module": "project.upres-magnific", "position": [300, 40], "source": "project", "props": { "enabled": false, "width": 320 } }
   ],
   "connections": [
