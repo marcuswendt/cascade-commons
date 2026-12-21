@@ -152,10 +152,6 @@ from video_stages import STAGES as _VIDEO_STAGES  # noqa: E402  fal_video, video
 
 STAGES.update(_VIDEO_STAGES)
 
-from view_stages import STAGES as _VIEW_STAGES  # noqa: E402  vikos_views_spec, vikos_view_guide, views_contact_sheet, video_scale
-
-STAGES.update(_VIEW_STAGES)
-
 from still_stages import STAGES as _STILL_STAGES  # noqa: E402  still_load … still_contact_sheet (kitchen print, 25 Nov 2026)
 
 STAGES.update(_STILL_STAGES)

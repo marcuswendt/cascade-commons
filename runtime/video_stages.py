@@ -279,45 +279,5 @@ def gradient_domain_video(args):
     return gradient_domain.gradient_domain_video(args)
 
 
-def video_flow(args):
-    """Optical-flow check per region and an A/B contact sheet (scripts/vikos-flow.py; opencv imported lazily).
-    args: clips [path], out_json, contact_out, contact [labelA, pathA, labelB, pathB]"""
-    import importlib.util
-    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    spec = importlib.util.spec_from_file_location("vikos_flow", os.path.join(here, "scripts", "vikos-flow.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    res = [mod.flow(p) for p in args.get("clips", [])]
-    if args.get("out_json"):
-        with open(args["out_json"], "w") as f:
-            json.dump(res, f, indent=1)
-    c = args.get("contact")
-    if c and args.get("contact_out"):
-        mod.contact(args["contact_out"], c[1], c[0], c[3], c[2])
-    return {"flow": [r["overall_px_per_s"] for r in res]}
-
-
-def video_drift_correct(args):
-    """Replace a clip's net cloud drift by the motion spec's vectors (scripts/vikos-drift.py).
-    args: src, out, bank [vx,vy], near, fog, report, mask_dump, contact [labelA, pathA, labelB, pathB], contact_out"""
-    import importlib.util
-    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    spec = importlib.util.spec_from_file_location("vikos_drift", os.path.join(here, "scripts", "vikos-drift.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    info = {}
-    if args.get("src") and args.get("out"):
-        if args.get("mask"):
-            info["geometry"] = mod.set_geometry(args["mask"], int(args.get("skyMargin") or 24))
-        info.update(mod.correct(args["src"], args["out"], tuple(args["bank"]), tuple(args["near"]), tuple(args["fog"]),
-                           report=args.get("report") or None, mask_dump=args.get("mask_dump") or None,
-                           static_terrain=bool(args.get("static_terrain"))))
-    c = args.get("contact")
-    if c and args.get("contact_out"):
-        mod.contact_times(args["contact_out"], c[1], c[0], c[3], c[2])
-    return info
-
-
 STAGES = {"fal_video": fal_video, "video_grain": video_grain, "video_contact_sheet": video_contact_sheet, "poster_sheet": poster_sheet,
-          "gradient_domain_video": gradient_domain_video, "video_flow": video_flow,
-          "video_drift_correct": video_drift_correct}
+          "gradient_domain_video": gradient_domain_video}
