@@ -1,0 +1,29 @@
+{
+  "version": "0.2",
+  "metadata": {
+    "name": "Commons",
+    "created": "2026-11-01T12:00:00Z"
+  },
+  "annotations": [
+    {
+      "id": "readme",
+      "type": "Text",
+      "position": [420, 40],
+      "content": "Shared Cascade project for every Cairn agent. One .cascade graph per job (pebbles.cascade, poster-x.cascade); this one is the Nano Banana smoke graph.\n\nnano-banana is paid per call and off until enabled. It never overwrites out, so a re-cook is free. Feed it a procedural render through reference to dress real geometry. Rules: AGENTS.md."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "nano-banana",
+      "module": "project.nano-banana",
+      "position": [80, 80],
+      "source": "project",
+      "props": {
+        "enabled": false,
+        "prompt": "",
+        "out": "renders/smoke/nano-banana.png"
+      }
+    }
+  ],
+  "connections": []
+}

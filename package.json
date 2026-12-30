@@ -1,0 +1,18 @@
+{
+  "name": "commons",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "bun test --timeout 60000 tests",
+    "hooks": "git config core.hooksPath .githooks",
+    "validate": "cascade validate index.cascade",
+    "check:graph": "cascade check index.cascade",
+    "run": "cascade run index.cascade"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "cascade": "npm:@field/cascade@0.27.0",
+    "typescript": "^6.0.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden print-export: STL, because a 3MF's compressed bytes can change with Node's zlib; tests/print.test.ts reads the 3MF" },
+  "nodes": [
+    { "id": "plate", "module": "cascade.geo.Box", "position": [0, 0], "source": "stdlib", "inputs": { "size": [80, 6, 50] } },
+    { "id": "hole", "module": "cascade.geo.Tube", "position": [260, 0], "source": "stdlib", "inputs": { "radius": [5, 5], "height": 20, "center": [10, 0, 8], "columns": 24 } },
+    { "id": "cut", "module": "cascade.geo.Boolean", "position": [130, 180], "source": "stdlib", "props": { "operation": "subtract" } },
+    { "id": "node", "module": "project.print-export", "position": [130, 360], "source": "project", "props": { "out": "renders/print/plate.stl", "format": "stl" } }
+  ],
+  "connections": [
+    [["plate", 0, "geometry"], ["cut", 0, "a"]],
+    [["hole", 0, "geometry"], ["cut", 0, "b"]],
+    [["cut", 0, "geometry"], ["node", 0, "geometry"]]
+  ]
+}

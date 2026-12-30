@@ -1,0 +1,8 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden still-contact-sheet" },
+  "nodes": [
+    { "id": "node", "module": "project.still-contact-sheet", "position": [300, 100], "source": "project", "props": { "items": "one|fixtures/photo.png\ntwo|fixtures/depth.png", "tileWidth": 128, "columns": 2, "out": "renders/sheet.png" } }
+  ],
+  "connections": []
+}

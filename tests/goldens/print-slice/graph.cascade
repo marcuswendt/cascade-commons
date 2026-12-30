@@ -1,0 +1,15 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden print-slice: the resolved config only; Slice is off, so PrusaSlicer never runs" },
+  "nodes": [
+    {
+      "id": "node", "module": "project.print-slice", "position": [40, 40], "source": "project",
+      "props": {
+        "printer": "Test Printer 0.4", "print": "0.20mm TEST", "filament": "Test PLA",
+        "settings": "fill_density = 20%", "profiles": "fixtures/print-profile.ini",
+        "out": "renders/print/model.gcode", "slice": false
+      }
+    }
+  ],
+  "connections": []
+}

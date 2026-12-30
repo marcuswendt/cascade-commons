@@ -1,0 +1,27 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden print-check: a 0.5 mm fin marked red, the underside of a ledge orange" },
+  "nodes": [
+    { "id": "base", "module": "cascade.geo.Box", "position": [0, 0], "source": "stdlib", "inputs": { "size": [40, 4, 30], "center": [0, 2, 0] } },
+    { "id": "fin", "module": "cascade.geo.Box", "position": [260, 0], "source": "stdlib", "inputs": { "size": [30, 20, 0.5], "center": [0, 13, 10] } },
+    { "id": "post", "module": "cascade.geo.Box", "position": [520, 0], "source": "stdlib", "inputs": { "size": [6, 32, 8], "center": [-15, 19, -8] } },
+    { "id": "ledge", "module": "cascade.geo.Box", "position": [780, 0], "source": "stdlib", "inputs": { "size": [30, 4, 8], "center": [-3, 33, -8] } },
+    { "id": "join1", "module": "cascade.geo.Boolean", "position": [130, 180], "source": "stdlib", "props": { "operation": "union" } },
+    { "id": "join2", "module": "cascade.geo.Boolean", "position": [650, 180], "source": "stdlib", "props": { "operation": "union" } },
+    { "id": "join3", "module": "cascade.geo.Boolean", "position": [390, 360], "source": "stdlib", "props": { "operation": "union" } },
+    { "id": "node", "module": "project.print-check", "position": [390, 540], "source": "project", "props": { "minWall": 0.8, "maxOverhang": 45 } },
+    { "id": "camera", "module": "cascade.core.Camera", "position": [650, 540], "source": "stdlib", "inputs": { "translate": [60, -25, -85], "lookat": [0, 16, 0] }, "props": { "lookAt": true, "resolution": [256, 192] } },
+    { "id": "render", "module": "cascade.geo.Render", "position": [390, 720], "source": "stdlib", "props": { "size": [256, 192], "background": [1, 1, 1, 1] } }
+  ],
+  "connections": [
+    [["base", 0, "geometry"], ["join1", 0, "a"]],
+    [["fin", 0, "geometry"], ["join1", 0, "b"]],
+    [["post", 0, "geometry"], ["join2", 0, "a"]],
+    [["ledge", 0, "geometry"], ["join2", 0, "b"]],
+    [["join1", 0, "geometry"], ["join3", 0, "a"]],
+    [["join2", 0, "geometry"], ["join3", 0, "b"]],
+    [["join3", 0, "geometry"], ["node", 0, "geometry"]],
+    [["node", 0, "geometry"], ["render", 0, "scene"]],
+    [["camera", 0, "camera"], ["render", 0, "camera"]]
+  ]
+}

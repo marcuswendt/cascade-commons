@@ -1,0 +1,13 @@
+{
+  "version": "0.2",
+  "metadata": { "name": "golden weighted-blend" },
+  "nodes": [
+    { "id": "ramp", "module": "cascade.image.Ramp", "position": [40, 40], "source": "stdlib", "props": { "type": "horizontal", "resolution": [128, 96] } },
+    { "id": "checks", "module": "cascade.image.Checkers", "position": [40, 200], "source": "stdlib", "props": { "resolution": [128, 96], "size": 16 } },
+    { "id": "node", "module": "project.weighted-blend", "position": [300, 100], "source": "project", "props": { "weight_a": 1, "weight_b": 0.5 } }
+  ],
+  "connections": [
+    [["ramp", 0, "image"], ["node", 0, "a"]],
+    [["checks", 0, "image"], ["node", 0, "b"]]
+  ]
+}
