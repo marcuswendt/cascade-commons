@@ -18,6 +18,7 @@ npm install -g @field/cascade
 git clone https://github.com/marcuswendt/cascade-commons ~/Documents/Cascade/commons
 cd ~/Documents/Cascade/commons
 npm install
+cascade doctor --fix   # sets up Python for the nodes that need it
 cascade .
 ```
 
